@@ -51,7 +51,7 @@
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:var(--sans);background:var(--bg);color:var(--ink);min-height:100vh;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 button{font-family:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:6px}
 ::selection{background:#CFE3D6}
@@ -59,12 +59,12 @@ button{font-family:inherit;color:inherit}
 
 /* ── TOP BAR ── */
 .topbar{position:sticky;top:0;z-index:100;height:64px;display:flex;align-items:center;gap:24px;padding:0 max(20px,calc((100vw - 1200px)/2));background:rgba(246,241,231,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(217,205,180,.6)}
-.logo{display:flex;align-items:center;gap:10px;cursor:pointer;white-space:nowrap;font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer;white-space:nowrap;color:var(--ink)}
 .logo-sym{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--green);color:#F6F1E7;font-family:var(--glyph);font-size:22px;line-height:1;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
-.logo small{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-2);margin-left:2px}
+.logo small{color:var(--brass-2);margin-left:2px}
 .topnav{display:flex;align-items:center;gap:2px;flex:1;overflow-x:auto}
 .topnav::-webkit-scrollbar{display:none}
-.tnb{background:transparent;border:0;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap;transition:background .2s var(--ease),color .2s var(--ease)}
+.tnb{background:transparent;border:0;padding:8px 14px;border-radius:999px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap;transition:background .2s var(--ease),color .2s var(--ease)}
 .tnb:hover{color:var(--ink);background:rgba(22,32,27,.05)}
 .tnb.on{color:var(--green);background:var(--green-soft)}
 .topnav .tnb[data-p="play"]{margin-left:auto;background:var(--ink);color:#F6F1E7;padding:10px 20px;box-shadow:var(--sh-1)}
@@ -77,21 +77,21 @@ button{font-family:inherit;color:inherit}
 @keyframes pageIn{from{opacity:0;transform:translate3d(0,6px,0)}to{opacity:1;transform:none}}
 
 /* Заголовки разделов */
-.section-kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-2);margin-bottom:12px}
+.section-kicker{display:inline-flex;align-items:center;gap:8px;color:var(--brass-2);margin-bottom:12px}
 .section-kicker::before{content:'';width:18px;height:1.5px;background:currentColor}
-.section-title{font-family:var(--display);font-size:30px;font-weight:700;letter-spacing:-.015em;line-height:1.15;color:var(--ink);margin-bottom:8px}
-.section-lead{font-size:16px;color:var(--muted);max-width:620px;margin-bottom:28px}
+.section-title{color:var(--ink);margin-bottom:8px}
+.section-lead{color:var(--muted);max-width:620px;margin-bottom:28px}
 .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:8px}
 .page-head{position:relative;margin-bottom:32px;padding:40px;border-radius:var(--r-xl);background:var(--paper);border:1px solid var(--line);box-shadow:var(--sh-1);overflow:hidden}
 .page-head::after{content:attr(data-glyph);position:absolute;right:28px;bottom:-34px;font-family:var(--glyph);font-size:200px;line-height:1;color:var(--green);opacity:.06;pointer-events:none}
-.page-head h1{font-family:var(--display);font-size:44px;font-weight:700;letter-spacing:-.02em;line-height:1.08;margin-bottom:12px}
-.page-head p{font-size:16px;color:var(--muted);max-width:640px}
+.page-head h1{margin-bottom:12px}
+.page-head p{color:var(--muted);max-width:640px}
 
 /* ── BUTTONS ── */
-.hero-play-btn,.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--brass);color:#fff;border:0;border-radius:999px;padding:16px 28px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(184,134,59,.35),inset 0 -2px 0 rgba(0,0,0,.12);transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .2s}
+.hero-play-btn,.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--brass);color:#fff;border:0;border-radius:999px;padding:16px 28px;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(184,134,59,.35),inset 0 -2px 0 rgba(0,0,0,.12);transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .2s}
 .hero-play-btn:hover,.btn-primary:hover{background:#C6944A;transform:translate3d(0,-1px,0);box-shadow:0 14px 30px rgba(184,134,59,.42)}
 .hero-play-btn:active,.btn-primary:active{transform:translateY(0)}
-.hero-secondary-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:transparent;color:var(--ink);border:1.5px solid var(--line-2);border-radius:999px;padding:14.5px 24px;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;transition:all .2s var(--ease)}
+.hero-secondary-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:transparent;color:var(--ink);border:1.5px solid var(--line-2);border-radius:999px;padding:14.5px 24px;font-weight:700;cursor:pointer;text-decoration:none;transition:all .2s var(--ease)}
 .hero-secondary-btn:hover{border-color:var(--ink);background:var(--paper)}
 .btn-arrow{transition:transform .2s var(--ease)}
 button:hover .btn-arrow{transform:translateX(3px)}
@@ -102,18 +102,18 @@ button:hover .btn-arrow{transform:translateX(3px)}
 .hero-dark{position:relative;background:radial-gradient(1200px 600px at 85% 10%,rgba(184,134,59,.16),transparent 60%),radial-gradient(900px 500px at 0% 100%,rgba(124,154,132,.22),transparent 60%),linear-gradient(160deg,#173F31 0%,#0F2E23 55%,#0B241B 100%);color:#F6F1E7;overflow:hidden;margin:0 auto;max-width:1240px;border-radius:0 0 var(--r-xl) var(--r-xl)}
 .hero-dark::before{content:'';position:absolute;inset:0;background-image:linear-gradient(45deg,rgba(255,255,255,.025) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.025) 75%),linear-gradient(45deg,rgba(255,255,255,.025) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.025) 75%);background-size:56px 56px;background-position:0 0,28px 28px;mask-image:linear-gradient(90deg,#000 0%,transparent 70%);-webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 70%)}
 .hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding:72px 56px 64px}
-.hero-pill{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:999px;background:rgba(246,241,231,.08);border:1px solid rgba(246,241,231,.14);font-size:13px;font-weight:600;color:#E9E2D2;margin-bottom:26px}
-.hero-pill b{background:var(--brass);color:#fff;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px}
-.hero-title{font-family:var(--display);font-size:clamp(38px,5.2vw,64px);font-weight:700;line-height:1.04;letter-spacing:-.025em;margin-bottom:22px;color:#FBF7EE}
-.hero-title em{font-style:normal;color:#E2B872}
-.hero-sub{font-size:18px;line-height:1.65;color:rgba(246,241,231,.74);max-width:520px;margin-bottom:34px}
+.hero-pill{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:999px;background:rgba(246,241,231,.08);border:1px solid rgba(246,241,231,.14);font-weight:600;color:#E9E2D2;margin-bottom:26px}
+.hero-pill b{background:var(--brass);color:#fff;padding:3px 9px;border-radius:999px}
+.hero-title{margin-bottom:22px;color:#FBF7EE}
+.hero-title em{color:#E2B872}
+.hero-sub{color:rgba(246,241,231,.74);max-width:520px;margin-bottom:34px}
 .home-hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .hero-dark .hero-secondary-btn{color:#F6F1E7;border-color:rgba(246,241,231,.28)}
 .hero-dark .hero-secondary-btn:hover{background:rgba(246,241,231,.08);border-color:rgba(246,241,231,.6)}
 .hero-stats{display:flex;gap:36px;margin-top:44px;padding-top:28px;border-top:1px solid rgba(246,241,231,.12)}
 .hero-stats div{display:flex;flex-direction:column}
-.hero-stats strong{font-family:var(--display);font-size:34px;font-weight:700;line-height:1;color:#FBF7EE}
-.hero-stats span{font-size:13px;color:rgba(246,241,231,.6);margin-top:6px}
+.hero-stats strong{color:#FBF7EE}
+.hero-stats span{color:rgba(246,241,231,.6);margin-top:6px}
 
 .hero-visual{position:relative;justify-self:center;width:100%;max-width:440px}
 .hero-board-frame{position:relative;padding:14px;border-radius:22px;background:linear-gradient(145deg,#3A2A1C,#24190F);box-shadow:var(--sh-3),inset 0 1px 0 rgba(255,255,255,.08);transform:rotate(-2deg)}
@@ -134,7 +134,7 @@ button:hover .btn-arrow{transform:translateX(3px)}
 @keyframes boardIn{from{opacity:0;transform:translate3d(0,24px,0) scale(.96)}to{opacity:1;transform:none}}
 
 /* Trust strip */
-.trust-strip{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 34px;padding:26px 20px 0;color:var(--muted);font-size:14px;font-weight:600}
+.trust-strip{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 34px;padding:26px 20px 0;color:var(--muted);font-weight:600}
 .trust-strip span{display:inline-flex;align-items:center;gap:8px}
 .trust-strip span::before{content:'✓';display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--green-soft);color:var(--green);font-size:11px;font-weight:800}
 
@@ -143,11 +143,10 @@ button:hover .btn-arrow{transform:translateX(3px)}
 .home-action-card{grid-column:span 2;position:relative;text-align:left;display:flex;flex-direction:column;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;cursor:pointer;box-shadow:var(--sh-1);transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s;overflow:hidden}
 .home-action-card:nth-child(4),.home-action-card:nth-child(5){grid-column:span 3}
 .home-action-card:hover{box-shadow:var(--sh-2);border-color:var(--line-2)}
-.home-action-card .ic{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--green-soft);color:var(--green);font-family:var(--glyph);font-size:26px;line-height:1;margin-bottom:12px}
+.home-action-card .ic{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--green-soft);color:var(--green);font-family:var(--glyph);line-height:1;margin-bottom:12px}
 .home-action-card:nth-child(2) .ic{background:var(--brass-soft);color:var(--brass-2)}
 .home-action-card:nth-child(4) .ic{background:#EDE7F3;color:#5B4A7A}
-.home-action-card strong{font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:-.01em}
-.home-action-card span{font-size:14.5px;line-height:1.6;color:var(--muted)}
+.home-action-card span{line-height:1.6;color:var(--muted)}
 .home-action-card .go{margin-top:12px;font-size:14px;font-weight:700;color:var(--green)}
 .home-action-card.featured{background:var(--ink);border-color:var(--ink);color:#F6F1E7}
 .home-action-card.featured span{color:rgba(246,241,231,.7)}
@@ -156,16 +155,16 @@ button:hover .btn-arrow{transform:translateX(3px)}
 
 .roadmap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:step;position:relative}
 .road-step{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px 24px;box-shadow:var(--sh-1)}
-.road-step b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#F6F1E7;font-family:var(--display);font-size:17px;font-weight:700;margin-bottom:18px}
+.road-step b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#F6F1E7;margin-bottom:18px}
 .road-step:nth-child(4) b{background:var(--brass)}
-.road-step strong{display:block;font-family:var(--display);font-size:20px;font-weight:700;margin-bottom:8px}
-.road-step span{font-size:14px;line-height:1.6;color:var(--muted)}
+.road-step strong{display:block;margin-bottom:8px}
+.road-step span{line-height:1.6;color:var(--muted)}
 .road-step:not(:last-child)::after{content:'';position:absolute;top:47px;right:-17px;width:18px;height:1.5px;background:var(--line-2)}
 
 .cta-band{position:relative;margin-top:80px;border-radius:var(--r-xl);padding:56px;background:linear-gradient(120deg,var(--brass-soft),#EFE1C4);border:1px solid #E7D3AE;display:flex;align-items:center;justify-content:space-between;gap:32px;overflow:hidden}
 .cta-band::after{content:'♞';position:absolute;right:240px;bottom:-60px;font-family:var(--glyph);font-size:240px;line-height:1;color:var(--brass);opacity:.12;pointer-events:none}
-.cta-band h2{font-family:var(--display);font-size:38px;line-height:1.1;letter-spacing:-.02em;margin-bottom:10px}
-.cta-band p{color:var(--ink-2);opacity:.75;font-size:16px;max-width:520px}
+.cta-band h2{margin-bottom:10px}
+.cta-band p{color:var(--ink-2);opacity:.75;max-width:520px}
 .cta-band .btn-primary{background:var(--ink);box-shadow:var(--sh-2);flex-shrink:0;position:relative;z-index:1}
 .cta-band .btn-primary:hover{background:var(--green)}
 .site-footer{max-width:1200px;margin:56px auto 0;padding:28px 20px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:13px}
@@ -178,11 +177,11 @@ button:hover .btn-arrow{transform:translateX(3px)}
 .course-card::before{content:'';position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--green),var(--brass));transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
 .course-card:hover{box-shadow:var(--sh-2);border-color:var(--line-2)}
 .course-card:hover::before{transform:scaleX(1)}
-.cc-icon{display:grid;place-items:center;width:60px;height:60px;border-radius:16px;background:linear-gradient(150deg,var(--sq-light),#E4D7BC);font-family:var(--glyph);font-size:38px;line-height:1;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(22,32,27,.06)}
+.cc-icon{display:grid;place-items:center;width:60px;height:60px;border-radius:16px;background:linear-gradient(150deg,var(--sq-light),#E4D7BC);font-family:var(--glyph);line-height:1;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(22,32,27,.06)}
 .course-card:nth-child(even) .cc-icon{background:linear-gradient(150deg,#8EAA95,var(--sq-dark));color:#FFFDF6}
-.cc-title{font-family:var(--display);font-size:21px;font-weight:700;letter-spacing:-.01em;margin-bottom:4px}
-.cc-desc{font-size:14px;color:var(--muted);line-height:1.55}
-.cc-steps{display:inline-flex;align-self:flex-start;margin-top:auto;font-size:12px;font-weight:700;color:var(--green);background:var(--green-soft);padding:4px 10px;border-radius:999px}
+.cc-title{margin-bottom:4px}
+.cc-desc{color:var(--muted);line-height:1.55}
+.cc-steps{display:inline-flex;align-self:flex-start;margin-top:auto;font-weight:700;color:var(--green);background:var(--green-soft);padding:4px 10px;border-radius:999px}
 .cc-start{display:flex;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px dashed var(--line)}
 .cc-start span:first-child{font-size:14px!important;font-weight:700;color:var(--ink)!important}
 .cc-arrow{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font-size:15px;transition:transform .25s var(--ease),background .25s}
@@ -192,16 +191,16 @@ button:hover .btn-arrow{transform:translateX(3px)}
 /* Lessons header */
 .lessons-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
 .lessons-meta{display:flex;gap:8px;flex-wrap:wrap;margin:-8px 0 32px}
-.lessons-meta span{background:var(--paper);border:1px solid var(--line);color:var(--ink-2);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600}
-.list-title{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:16px}
+.lessons-meta span{background:var(--paper);border:1px solid var(--line);color:var(--ink-2);border-radius:999px;padding:8px 14px}
+.list-title{color:var(--faint);margin-bottom:16px}
 
 /* ═════════ LESSON / PUZZLE PLAYER ═════════ */
 #lesson-page,#puzzle-page{display:none;max-width:1200px;margin:0 auto;padding:28px 20px 80px}
 #lesson-page.on{display:block;animation:pageIn .4s var(--ease)}
 .lp-header{display:flex;align-items:center;gap:16px;margin-bottom:24px;padding:12px 12px 12px 12px;background:var(--paper);border:1px solid var(--line);border-radius:999px;box-shadow:var(--sh-1)}
-.back-btn{display:flex;align-items:center;gap:6px;background:var(--paper-2);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;color:var(--ink-2);cursor:pointer;transition:all .2s}
+.back-btn{display:flex;align-items:center;gap:6px;background:var(--paper-2);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600;color:var(--ink-2);cursor:pointer;transition:all .2s}
 .back-btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
-.lp-title{flex:1;font-family:var(--display);font-size:20px;font-weight:700;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lp-title{flex:1;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lp-progress-wrap{display:flex;align-items:center;gap:12px;padding-right:10px}
 .lp-step-count{font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 .progress-track{height:8px;width:160px;background:var(--line);border-radius:999px;overflow:hidden}
@@ -220,9 +219,9 @@ button:hover .btn-arrow{transform:translateX(3px)}
 .pw{color:#FFFDF6;-webkit-text-stroke:.9px #16201B;text-shadow:0 2px 3px rgba(0,0,0,.28)}
 .pb{color:#141A16;text-shadow:0 2px 2px rgba(0,0,0,.18)}
 .rank-labels{position:absolute;left:-20px;top:6px;bottom:0;display:flex;flex-direction:column}
-.rank-lbl{display:flex;align-items:center;justify-content:flex-end;font-size:11px;font-weight:700;color:var(--faint);font-family:var(--mono)}
+.rank-lbl{display:flex;align-items:center;justify-content:flex-end;font-weight:700;color:var(--faint);font-family:var(--mono)}
 .file-labels{display:flex;margin-top:6px;padding-left:6px}
-.file-lbl{text-align:center;font-size:11px;font-weight:700;color:var(--faint);font-family:var(--mono)}
+.file-lbl{text-align:center;font-weight:700;color:var(--faint);font-family:var(--mono)}
 .board-svg{position:absolute;top:6px;left:6px;pointer-events:none;z-index:10}
 .mdot{position:absolute;width:30%;height:30%;border-radius:50%;background:rgba(22,70,52,.42);z-index:4;pointer-events:none}
 .mcap-ring{position:absolute;inset:3px;border:4px solid rgba(22,70,52,.5);border-radius:50%;z-index:4;pointer-events:none}
@@ -235,16 +234,16 @@ button:hover .btn-arrow{transform:translateX(3px)}
 
 /* PANEL */
 .lp-panel{display:flex;flex-direction:column;gap:14px;min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:30px;box-shadow:var(--sh-1)}
-.step-badge{align-self:flex-start;display:inline-block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--green);background:var(--green-soft);border-radius:999px;padding:5px 12px}
-.step-title{font-family:var(--display);font-size:28px;font-weight:700;letter-spacing:-.015em;line-height:1.2;color:var(--ink)}
-.step-text{font-size:16px;line-height:1.75;color:var(--ink-2)}
+.step-badge{align-self:flex-start;display:inline-block;color:var(--green);background:var(--green-soft);border-radius:999px;padding:5px 12px}
+.step-title{color:var(--ink)}
+.step-text{color:var(--ink-2)}
 .step-hint{padding:14px 16px;background:var(--brass-soft);border:1px solid #EAD6AE;border-radius:14px;font-size:14.5px;color:#6A4A18;line-height:1.6;display:flex;gap:10px;align-items:flex-start}
 .step-success{padding:14px 16px;background:var(--green-soft);border:1px solid #BFD8C8;border-radius:14px;font-size:14.5px;color:var(--green-2);font-weight:600;display:none;align-items:center;gap:10px;animation:pageIn .35s var(--ease)}
 .lp-actions{display:flex;gap:10px;margin-top:10px;align-items:center;flex-wrap:wrap}
-.next-btn{display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:14px 26px;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s var(--ease)}
+.next-btn{display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:14px 26px;font-weight:700;cursor:pointer;transition:all .2s var(--ease)}
 .next-btn:hover:not(:disabled){background:var(--green);transform:translateY(-1px)}
 .next-btn:disabled{opacity:.3;cursor:not-allowed;transform:none}
-.prev-btn{background:transparent;border:1.5px solid var(--line-2);color:var(--ink-2);border-radius:999px;padding:12.5px 18px;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s}
+.prev-btn{background:transparent;border:1.5px solid var(--line-2);color:var(--ink-2);border-radius:999px;padding:12.5px 18px;font-weight:600;cursor:pointer;transition:all .2s}
 .prev-btn:hover:not(:disabled){border-color:var(--ink);color:var(--ink)}
 .prev-btn:disabled{opacity:.3;cursor:not-allowed}
 #pz-hint-btn{border-color:#E3C88F!important;color:var(--brass-2)!important;background:var(--brass-soft)}
@@ -255,7 +254,7 @@ button:hover .btn-arrow{transform:translateX(3px)}
 .congrats-overlay.on{display:flex;animation:pageIn .3s var(--ease)}
 .congrats-card{background:var(--paper);border-radius:var(--r-xl);padding:44px 40px 36px;text-align:center;max-width:420px;box-shadow:var(--sh-3)}
 .congrats-icon{display:grid;place-items:center;width:84px;height:84px;margin:0 auto 18px;border-radius:50%;background:var(--brass-soft);font-size:42px}
-.congrats-title{font-family:var(--display);font-size:30px;font-weight:700;margin-bottom:8px}
+.congrats-title{margin-bottom:8px}
 .congrats-sub{font-size:15px;color:var(--muted);margin-bottom:28px}
 .congrats-btn,.congrats-btn2{border-radius:999px;padding:13px 24px;font-size:14px;font-weight:700;cursor:pointer;margin:4px;transition:all .2s}
 .congrats-btn{background:var(--ink);color:#fff;border:0}.congrats-btn:hover{background:var(--green)}
@@ -263,7 +262,7 @@ button:hover .btn-arrow{transform:translateX(3px)}
 
 /* ═════════ THEORY ═════════ */
 .subnav{position:sticky;top:76px;z-index:20;display:flex;gap:4px;flex-wrap:wrap;margin-bottom:28px;padding:6px;background:rgba(255,253,248,.9);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;width:fit-content;box-shadow:var(--sh-1)}
-.snb{background:transparent;border:0;padding:9px 16px;border-radius:999px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .2s;white-space:nowrap}
+.snb{background:transparent;border:0;padding:9px 16px;border-radius:999px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .2s;white-space:nowrap}
 .snb:hover{color:var(--ink);background:rgba(22,32,27,.05)}
 .snb.on{background:var(--ink);color:#fff}
 .sub-section{display:none}.sub-section.on{display:block;animation:pageIn .35s var(--ease)}
@@ -271,14 +270,14 @@ button:hover .btn-arrow{transform:translateX(3px)}
 .th-block,.term-card,.val-row,.phase-row,.op-card{background:var(--paper);border:1px solid var(--line);box-shadow:var(--sh-1)}
 .th-block{border-radius:var(--r);padding:24px;margin-bottom:16px}
 .th-grid2 .th-block{margin-bottom:0}
-.th-title{font-family:var(--display);font-size:20px;font-weight:700;color:var(--ink);margin-bottom:10px}
-.th-text{font-size:15px;line-height:1.8;color:var(--muted)}
+.th-title{color:var(--ink);margin-bottom:10px}
+.th-text{color:var(--muted)}
 .th-text strong{color:var(--ink)}
 .th-option{display:inline-block;margin:3px 0;font-weight:700;color:var(--green)}
 .term-card{border-radius:var(--r);padding:20px;transition:transform .2s var(--ease),box-shadow .2s}
 .term-card:hover{box-shadow:var(--sh-2)}
-.term-word{font-family:var(--display);font-size:19px;font-weight:700;color:var(--green);margin-bottom:6px}
-.term-def{font-size:14px;line-height:1.7;color:var(--muted)}
+.term-word{color:var(--green);margin-bottom:6px}
+.term-def{line-height:1.7;color:var(--muted)}
 .val-row{display:flex;align-items:center;gap:14px;border-radius:14px;padding:12px 18px}
 .val-piece{font-family:var(--glyph);font-size:30px;width:38px;text-align:center;flex-shrink:0;color:var(--ink)!important}
 .val-name{font-size:15px;font-weight:700;color:var(--ink);width:72px;flex-shrink:0}
@@ -287,25 +286,25 @@ button:hover .btn-arrow{transform:translateX(3px)}
 .val-row:last-child .val-bar{background:linear-gradient(90deg,var(--brass),#E2B872)!important;opacity:1!important}
 .val-pts{font-size:14px;font-weight:800;color:var(--green);width:64px;text-align:right;flex-shrink:0}
 .phase-row{display:flex;gap:24px;border-radius:var(--r-lg);padding:28px;margin-bottom:16px;align-items:flex-start}
-.phase-num-badge{font-family:var(--display);font-size:44px;font-weight:700;line-height:1;color:var(--brass);min-width:60px;flex-shrink:0}
+.phase-num-badge{color:var(--brass);min-width:60px;flex-shrink:0}
 .phase-content{flex:1}
-.phase-name{font-family:var(--display);font-size:22px;font-weight:700;color:var(--ink);margin-bottom:6px}
-.phase-desc{font-size:15px;color:var(--muted);margin-bottom:16px;line-height:1.6}
+.phase-name{color:var(--ink);margin-bottom:6px}
+.phase-desc{color:var(--muted);margin-bottom:16px}
 .phase-rules{display:flex;flex-direction:column;gap:10px}
-.pr-item{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.7;color:var(--muted)}
+.pr-item{display:flex;gap:12px;align-items:flex-start;color:var(--muted)}
 .pr-icon{flex-shrink:0;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--green-soft);color:var(--green);font-size:12px;font-weight:800;margin-top:2px}
 .pr-item strong{color:var(--ink)}
 .op-card{border-radius:var(--r-lg);padding:22px;display:flex;flex-direction:column;gap:6px}
 .op-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
 .op-moves{font-family:var(--mono);font-size:12.5px;font-weight:600;color:var(--green-2);background:var(--green-soft);padding:4px 10px;border-radius:8px}
 .op-color{font-size:11px;font-weight:700;letter-spacing:.06em;padding:3px 10px;border-radius:999px;color:#fff}
-.op-title{font-family:var(--display);font-size:22px;font-weight:700;color:var(--ink)}
-.op-origin{font-size:13px;color:var(--brass-2);font-weight:600}
-.op-text{font-size:14.5px;line-height:1.75;color:var(--muted)}
+.op-title{color:var(--ink)}
+.op-origin{color:var(--brass-2);font-weight:600}
+.op-text{color:var(--muted)}
 .theory-visuals{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:0 0 36px}
 .theory-picture-card,.opening-picture{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;box-shadow:var(--sh-1)}
-.theory-picture-card strong,.opening-picture b{display:block;font-family:var(--display);font-size:18px;color:var(--ink);margin:14px 0 6px}
-.theory-picture-card span,.opening-picture small{display:block;color:var(--muted);font-size:14px;line-height:1.55}
+.theory-picture-card strong,.opening-picture b{display:block;color:var(--ink);margin:14px 0 6px}
+.theory-picture-card span,.opening-picture small{display:block;color:var(--muted);line-height:1.55}
 .mini-board{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:5px solid var(--frame);border-radius:10px;overflow:hidden;max-width:220px}
 .mini-board i{height:46px;display:flex;align-items:center;justify-content:center;font-style:normal;font-family:var(--glyph);font-size:26px;line-height:1;background:var(--sq-light);color:var(--ink)}
 .mini-board i:nth-child(2n),.mini-board i:nth-child(5),.mini-board i:nth-child(7),.mini-board i:nth-child(10),.mini-board i:nth-child(12),.mini-board i:nth-child(13),.mini-board i:nth-child(15){background:var(--sq-dark)}
@@ -313,13 +312,13 @@ button:hover .btn-arrow{transform:translateX(3px)}
 .mini-board .mark{box-shadow:inset 0 0 0 999px rgba(184,134,59,.42);font-family:var(--mono);font-size:13px;font-weight:700}
 .mini-board .danger{box-shadow:inset 0 0 0 999px rgba(181,71,58,.4)}
 .opening-visual-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:0 0 24px}
-.openings-direct-btn{margin-top:14px;display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;font-size:14px;cursor:pointer;transition:background .2s}
+.openings-direct-btn{margin-top:14px;display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;transition:background .2s}
 .openings-direct-btn:hover{background:var(--green)}
 .op-card.opening-with-image{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:center}
 .op-diagram-wrap{display:flex;flex-direction:column;align-items:center;gap:8px}
-.diagram-caption{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.diagram-caption{color:var(--faint)}
 .opening-board{display:grid;grid-template-columns:repeat(8,1fr);width:184px;height:184px;border:5px solid var(--frame);border-radius:10px;overflow:hidden;background:var(--frame);box-shadow:0 10px 24px rgba(22,32,27,.18);flex-shrink:0}
-.opening-board span{display:flex;align-items:center;justify-content:center;font-size:19px;line-height:1;font-family:var(--glyph);min-width:0;min-height:0}
+.opening-board span{display:flex;align-items:center;justify-content:center;font-size:19px;font-family:var(--glyph);min-width:0;min-height:0}
 .opening-board .light{background:var(--sq-light)}.opening-board .dark{background:var(--sq-dark)}
 .opening-board .wp{color:#FFFDF6;-webkit-text-stroke:.5px #16201B;text-shadow:0 1px 2px rgba(0,0,0,.3)}
 .opening-board .bp{color:#141A16}
@@ -329,10 +328,10 @@ button:hover .btn-arrow{transform:translateX(3px)}
 .timeline{position:relative;max-width:820px;padding-left:36px;border-left:2px solid var(--line-2);margin-left:14px}
 .tl-item{position:relative;margin-bottom:22px;padding:22px 24px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-1)}
 .tl-dot{position:absolute;left:-46px;top:28px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:3px solid var(--green)}
-.tl-year{font-family:var(--display);font-size:15px;font-weight:700;color:var(--brass-2);margin-bottom:6px}
+.tl-year{color:var(--brass-2);margin-bottom:6px}
 .tl-era{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:.04em;margin-bottom:8px;background:var(--green-soft)!important;color:var(--green)!important}
-.tl-title{font-family:var(--display);font-size:21px;font-weight:700;color:var(--ink);margin-bottom:8px;line-height:1.25}
-.tl-text{font-size:15px;line-height:1.8;color:var(--muted)}
+.tl-title{color:var(--ink);margin-bottom:8px}
+.tl-text{color:var(--muted)}
 .tl-text strong{color:var(--ink)}
 .tl-text em{color:var(--green);font-style:normal;font-weight:700}
 
@@ -341,8 +340,8 @@ button:hover .btn-arrow{transform:translateX(3px)}
 #play-container{width:100%}
 .play-shell{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-xl);padding:32px;box-shadow:var(--sh-2);overflow:hidden}
 .play-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:28px}
-.play-head h1{font-family:var(--display);font-size:40px;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin-bottom:8px}
-.play-head p{font-size:15px;color:var(--muted);max-width:620px}
+.play-head h1{margin-bottom:8px}
+.play-head p{color:var(--muted);max-width:620px}
 .play-lang{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;font-weight:600;white-space:nowrap}
 .play-lang select{width:auto}
 .play-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,340px);gap:28px;align-items:start}
@@ -353,7 +352,7 @@ button:hover .btn-arrow{transform:translateX(3px)}
 .player-chip.is-human span::before{background:#FFFDF6}
 .player-chip strong{font-family:var(--mono);font-variant-numeric:tabular-nums;color:#fff;background:var(--ink);padding:4px 10px;border-radius:8px;font-size:16px}
 .game-topline .player-chip{width:auto;flex-shrink:0}
-.game-status{flex:1;text-align:center;background:var(--green-soft);border:1px solid #C9DDD0;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:600;color:var(--green-2);line-height:1.4}
+.game-status{flex:1;text-align:center;background:var(--green-soft);border:1px solid #C9DDD0;border-radius:14px;padding:10px 14px;font-weight:600;color:var(--green-2);line-height:1.4}
 .game-board-wrap{position:relative;display:flex;align-items:flex-start;justify-content:center;gap:8px;width:100%;max-width:560px;margin:0 auto}
 .game-board{display:grid;grid-template-columns:repeat(8,1fr);border:6px solid var(--frame);border-radius:10px;overflow:hidden;background:var(--frame);box-shadow:0 20px 44px rgba(22,32,27,.26);touch-action:manipulation;flex:0 0 auto;box-sizing:content-box}
 .game-square{position:relative;display:flex;align-items:center;justify-content:center;user-select:none;cursor:pointer}
@@ -363,19 +362,19 @@ button:hover .btn-arrow{transform:translateX(3px)}
 .game-square.capture::before{content:'';position:absolute;inset:4px;border:4px solid rgba(22,70,52,.5);border-radius:50%;z-index:2}
 .game-piece{position:relative;z-index:3;line-height:1;pointer-events:none;font-family:var(--glyph);text-shadow:0 2px 3px rgba(0,0,0,.22)}
 .game-piece.white{color:#FFFDF6;-webkit-text-stroke:.9px #16201B}.game-piece.black{color:#141A16}
-.game-ranks{display:flex;flex-direction:column;padding-top:6px;color:var(--faint);font-size:11px;font-weight:700;font-family:var(--mono);flex:0 0 16px;min-width:16px}
+.game-ranks{display:flex;flex-direction:column;padding-top:6px;color:var(--faint);font-weight:700;font-family:var(--mono);flex:0 0 16px;min-width:16px}
 .game-rank{display:flex;align-items:center;justify-content:flex-end;padding-right:3px}
-.game-files{display:grid;grid-template-columns:repeat(8,1fr);color:var(--faint);font-size:11px;font-weight:700;font-family:var(--mono);margin-top:6px;text-align:center;padding:0 6px}
+.game-files{display:grid;grid-template-columns:repeat(8,1fr);color:var(--faint);font-weight:700;font-family:var(--mono);margin-top:6px;text-align:center;padding:0 6px}
 .game-panel{display:flex;flex-direction:column;gap:16px}
 .panel-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;box-shadow:var(--sh-1)}
-.panel-title{font-family:var(--display);font-size:19px;font-weight:700;color:var(--ink);margin-bottom:12px}
-.field-label{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin:16px 0 7px}
+.panel-title{color:var(--ink);margin-bottom:12px}
+.field-label{display:block;color:var(--faint);margin:16px 0 7px}
 .panel-card .field-label:first-of-type{margin-top:4px}
-select{width:100%;appearance:none;-webkit-appearance:none;border:1.5px solid var(--line);background:var(--paper-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235E6A63' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--ink);border-radius:12px;padding:12px 40px 12px 14px;font-family:inherit;font-size:15px;font-weight:600;outline:none;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+select{width:100%;appearance:none;-webkit-appearance:none;border:1.5px solid var(--line);background:var(--paper-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235E6A63' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--ink);border-radius:12px;padding:12px 40px 12px 14px;font-family:inherit;font-weight:600;outline:none;cursor:pointer;transition:border-color .2s,box-shadow .2s}
 select:hover{border-color:var(--line-2)}
 select:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(31,92,69,.12)}
 .game-buttons{display:flex;gap:10px;margin-top:22px}
-.primary-game-btn,.ghost-game-btn{border-radius:999px;padding:14px 16px;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s var(--ease);flex:1}
+.primary-game-btn,.ghost-game-btn{border-radius:999px;padding:14px 16px;font-weight:700;cursor:pointer;transition:all .2s var(--ease);flex:1}
 .primary-game-btn{flex:2;background:var(--brass);color:#fff;border:0;box-shadow:0 8px 22px rgba(184,134,59,.32)}
 .primary-game-btn:hover{background:#C6944A;transform:translateY(-1px)}
 .ghost-game-btn{background:transparent;color:var(--ink-2);border:1.5px solid var(--line-2)}
@@ -411,44 +410,39 @@ select:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(31,92,69,.12)}
   .play-head{flex-direction:column}
 }
 @media(max-width:760px){
-  body{padding-bottom:76px;font-size:14.5px}
+  body{padding-bottom:76px}
   .topbar{height:58px;justify-content:center}
   .topbar .topnav{display:none}
   .mobile-nav{position:fixed;left:10px;right:10px;bottom:10px;z-index:300;display:grid;grid-template-columns:repeat(5,1fr);padding:6px;gap:2px;background:rgba(22,32,27,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:22px;box-shadow:0 14px 36px rgba(0,0,0,.3)}
   .mobile-nav .tnb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:16px;padding:7px 2px;font-family:var(--glyph);font-size:20px;line-height:1.1;color:rgba(246,241,231,.6)}
-  .mobile-nav .tnb span{font-family:var(--sans);font-size:10.5px;font-weight:600}
+  .mobile-nav .tnb span{font-family:var(--sans);font-weight:600}
   .mobile-nav .tnb.on{background:rgba(246,241,231,.12);color:#E2B872}
   .page,#lesson-page,#puzzle-page{padding:20px 14px 40px!important}
   #p-home{padding:0 0 30px!important}
   .home-inner{padding:0 14px}
   .hero-dark{border-radius:0 0 26px 26px}
   .hero-grid{padding:36px 20px 40px;gap:40px}
-  .hero-sub{font-size:16px}
   .home-hero-actions{flex-direction:column;align-items:stretch}
   .hero-stats{gap:0;justify-content:space-between}
-  .hero-stats strong{font-size:28px}
-  .hero-stats span{font-size:12px}
   .hero-float.f1{left:-6px;bottom:-22px}
   .hero-float.f2{right:-6px;top:-20px}
   .hero-float{padding:9px 12px;font-size:12px}.hero-float i{width:30px;height:30px;font-size:15px}
   .home-block{padding-top:52px}
-  .section-title{font-size:26px}
   .home-quick-actions,.roadmap-grid,.home-course-strip,.courses-grid,.th-grid2{grid-template-columns:1fr!important}
   .home-action-card,.home-action-card.featured{grid-column:span 1!important;padding:22px}
-  .cta-band{padding:32px 24px;margin-top:56px}.cta-band h2{font-size:30px}.cta-band .btn-primary{width:100%}
-  .page-head{padding:28px 22px;border-radius:var(--r-lg)}.page-head h1{font-size:32px}.page-head p{font-size:15px}
+  .cta-band{padding:32px 24px;margin-top:56px}.cta-band .btn-primary{width:100%}
+  .page-head{padding:28px 22px;border-radius:var(--r-lg)}
   .page-head::after{font-size:140px;right:10px;bottom:-24px}
   .lp-header{border-radius:20px;flex-wrap:wrap;gap:10px}
-  .lp-title{order:3;flex-basis:100%;font-size:18px;white-space:normal;padding:0 6px}
+  .lp-title{order:3;flex-basis:100%;white-space:normal;padding:0 6px}
   .lp-progress-wrap{margin-left:auto}.progress-track{width:90px}
   .lp-board-col{padding:16px 10px 10px}
   .lp-board-col>div{margin-left:16px!important;max-width:calc(100vw - 58px)}
-  .rank-labels{left:-16px}.rank-lbl,.file-lbl{font-size:9.5px}
+  .rank-labels{left:-16px}
   .lp-panel{padding:22px}
-  .step-title{font-size:23px}.step-text{font-size:15px}
   .next-btn{flex:1;justify-content:center}
   .subnav{position:static;border-radius:18px;width:100%}
-  .snb{flex:1 1 auto;padding:8px 12px;font-size:13px}
+  .snb{flex:1 1 auto;padding:8px 12px}
   .phase-row{flex-direction:column;gap:8px;padding:22px}
   .op-card.opening-with-image{grid-template-columns:1fr}
   .opening-board{width:min(260px,100%);height:auto;aspect-ratio:1/1}
@@ -457,36 +451,32 @@ select:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(31,92,69,.12)}
   .mini-board{max-width:100%}
   .timeline{margin-left:6px;padding-left:22px}.tl-dot{left:-32px}.tl-item{padding:18px}
   .play-shell{padding:16px;border-radius:var(--r-lg)}
-  .play-head h1{font-size:30px}
   .play-lang{width:100%;justify-content:space-between}
   .game-area{padding:14px 8px;overflow:hidden}
   .game-topline{flex-direction:column}
   .game-topline .player-chip{width:100%}
-  .game-status{width:100%;font-size:13px}
+  .game-status{width:100%}
   .game-board{border-width:4px}
-  .game-ranks{flex-basis:12px;min-width:12px;font-size:9px;padding-top:4px}
-  .game-files{font-size:9px;padding:0 4px}
+  .game-ranks{flex-basis:12px;min-width:12px;padding-top:4px}
+  .game-files{padding:0 4px}
   .game-buttons{flex-direction:column}
   .move-list{max-height:160px}
 }
 @media(max-width:390px){
-  .hero-title{font-size:34px}
-  .hero-stats strong{font-size:24px}
-  .mobile-nav .tnb span{font-size:9.5px}
 }
 /* ═════════ ИИ-ТРЕНЕР, ОЦЕНКА, FAQ ═════════ */
-.engine-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--paper-2);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--muted)}
+.engine-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--paper-2);border:1px solid var(--line);font-weight:600;color:var(--muted)}
 .engine-badge i{width:8px;height:8px;border-radius:50%;background:var(--faint)}
 .engine-badge.loading i{background:var(--brass);animation:sugPulse 1s infinite}
 .engine-badge.ready{background:var(--green-soft);border-color:#C9DDD0;color:var(--green-2)}
 .engine-badge.ready i{background:#2E9A6A;box-shadow:0 0 0 3px rgba(46,154,106,.2)}
 .play-side{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .eval-strip{width:100%;max-width:520px}
-.eval-top{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.eval-top{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;color:var(--muted);margin-bottom:6px}
 .eval-top b{font-family:var(--mono);font-size:14px;color:var(--ink)}
 .eval-track{height:10px;border-radius:999px;background:#2B3630;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
 .eval-fill{height:100%;width:50%;background:linear-gradient(90deg,#FFFDF6,#F1E8D6);transition:width .6s var(--ease)}
-.coach-line{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;font-size:14px;line-height:1.6;margin-top:8px;border:1px solid transparent}
+.coach-line{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;line-height:1.6;margin-top:8px;border:1px solid transparent}
 .coach-line:first-child{margin-top:0}
 .coach-line .cl-ic{flex-shrink:0;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:12px;font-weight:800;background:rgba(255,255,255,.7)}
 .coach-line.good{background:var(--green-soft);border-color:#C9DDD0;color:var(--green-2)}
@@ -498,10 +488,10 @@ select:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(31,92,69,.12)}
 .coach-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
 .coach-stats:empty{display:none}
 .coach-stats div{text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 4px}
-.coach-stats b{display:block;font-family:var(--display);font-size:20px;line-height:1.1}
-.coach-stats span{font-size:11px;color:var(--muted)}
-.coach-sub{font-size:12.5px;color:var(--muted);margin:-6px 0 12px}
-.toggle{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:14px;font-weight:600;color:var(--ink-2);cursor:pointer;user-select:none}
+.coach-stats b{display:block;line-height:1.1}
+.coach-stats span{color:var(--muted)}
+.coach-sub{color:var(--muted);margin:-6px 0 12px}
+.toggle{display:flex;align-items:center;gap:10px;margin-top:16px;font-weight:600;color:var(--ink-2);cursor:pointer;user-select:none}
 .toggle input{appearance:none;-webkit-appearance:none;width:40px;height:24px;border-radius:999px;background:var(--line-2);position:relative;cursor:pointer;transition:background .2s;flex-shrink:0}
 .toggle input::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s var(--ease)}
 .toggle input:checked{background:var(--green)}
@@ -511,70 +501,13 @@ select:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(31,92,69,.12)}
 .op-list{display:flex;flex-direction:column;gap:16px}
 .faq{display:flex;flex-direction:column;gap:10px;max-width:860px;margin-top:20px}
 .faq details{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-1);overflow:hidden}
-.faq summary{list-style:none;cursor:pointer;padding:20px 24px;font-size:17px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq summary{list-style:none;cursor:pointer;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:'+';display:grid;place-items:center;flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--paper-2);border:1px solid var(--line);font-size:18px;font-weight:500;transition:transform .25s var(--ease)}
 .faq details[open] summary::after{transform:rotate(45deg);background:var(--ink);color:#fff;border-color:var(--ink)}
-.faq details p{padding:0 24px 22px;color:var(--muted);font-size:15px;line-height:1.7;max-width:720px}
+.faq details p{padding:0 24px 22px;color:var(--muted);max-width:720px}
 .site-footer a{text-decoration:none}.site-footer a:hover{color:var(--ink)!important}
-@media(max-width:760px){.play-side{align-items:stretch;width:100%}.coach-stats b{font-size:17px}.faq summary{padding:16px 18px;font-size:15.5px}.faq details p{padding:0 18px 18px}}
-/* ═════════ ТИПОГРАФИКА v3 ═════════
-   Cormorant Garamond — акцент: крупные заголовки и курсивные слова.
-   Inter — всё остальное: текст, интерфейс, кнопки. */
-body{font-size:15.5px;line-height:1.65;font-feature-settings:'cv11','ss01'}
-.hero-title,.section-title,.page-head h1,.play-head h1,.cta-band h2,.step-title,.congrats-title,
-.th-title,.op-title,.tl-title,.phase-name,.hero-stats strong,.phase-num-badge,.road-step b,.coach-stats b,
-.theory-picture-card strong,.opening-picture b{font-family:var(--display);font-weight:600;letter-spacing:-.012em}
-.hero-title{font-size:clamp(46px,6.2vw,82px);line-height:.98;letter-spacing:-.02em}
-.section-title{font-size:clamp(34px,4vw,50px);line-height:1.04;margin-bottom:12px}
-.page-head h1{font-size:clamp(40px,5vw,64px);line-height:1}
-.play-head h1{font-size:clamp(36px,4.4vw,54px);line-height:1}
-.cta-band h2{font-size:clamp(34px,4vw,52px);line-height:1.02}
-.step-title{font-size:34px;line-height:1.08}
-.congrats-title{font-size:38px}
-.th-title{font-size:25px;line-height:1.15}
-.op-title,.tl-title{font-size:27px;line-height:1.12}
-.phase-name{font-size:27px}
-.theory-picture-card strong,.opening-picture b{font-size:23px;line-height:1.15}
-.hero-stats strong{font-size:50px;font-weight:600}
-.phase-num-badge{font-size:56px;font-style:italic;font-weight:500}
-.coach-stats b{font-size:26px}
-.road-step b{font-size:22px;font-style:italic;font-weight:600}
-/* курсивный акцент */
-.hero-title em,.section-title em,.page-head h1 em,.play-head h1 em,.cta-band h2 em,.step-title em{font-style:italic;font-weight:500;color:var(--green)}
-.hero-title em{color:#E2B872}
-.cta-band h2 em{color:var(--brass-2)}
-/* интерфейсные заголовки — Inter */
-.cc-title,.home-action-card strong,.road-step strong,.panel-title,.lp-title,.term-word,.logo{font-family:var(--sans);letter-spacing:-.015em}
-.cc-title{font-size:18px;font-weight:600}
-.home-action-card strong{font-size:19px;font-weight:600}
-.road-step strong{font-size:17px;font-weight:600}
-.panel-title{font-size:16px;font-weight:600}
-.lp-title{font-size:17px;font-weight:600}
-.term-word{font-size:16px;font-weight:600}
-/* логотип: акцентный курсив */
-.logo{font-family:var(--display);font-style:italic;font-weight:600;font-size:25px;letter-spacing:-.01em}
-.logo small{font-family:var(--sans);font-style:normal;font-size:12.5px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted);margin-left:0}
-/* подписи без капслока */
-.section-kicker{font-family:var(--display);font-style:italic;font-size:21px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--brass-2);margin-bottom:6px}
-.section-kicker::before{width:22px;height:1px}
-.hero-dark .section-kicker{color:#E2B872}
-.list-title,.field-label{font-size:13px;letter-spacing:0;text-transform:none;font-weight:600;color:var(--muted)}
-.diagram-caption{font-family:var(--display);font-style:italic;font-size:15px;letter-spacing:0;text-transform:none;font-weight:500;color:var(--muted)}
-.step-badge{letter-spacing:0;text-transform:none;font-size:12.5px;font-weight:600}
-.hero-pill b{letter-spacing:0;text-transform:none;font-size:12px}
-.tl-year{font-family:var(--display);font-style:italic;font-size:20px;font-weight:600;color:var(--brass-2)}
-.hero-stats span{font-size:14px}
-.cc-desc,.home-action-card span,.road-step span{font-size:14.5px}
-.faq summary{font-weight:600;font-size:16.5px}
-@media(max-width:760px){
-  .hero-title{font-size:44px}
-  .hero-stats strong{font-size:36px}
-  .step-title{font-size:28px}
-  .op-title,.tl-title,.phase-name{font-size:23px}
-  .logo{font-size:22px}
-}
-@media(max-width:390px){.hero-title{font-size:39px}}
+@media(max-width:760px){.play-side{align-items:stretch;width:100%}.faq summary{padding:16px 18px}.faq details p{padding:0 18px 18px}}
 /* ═════════ ДВИЖЕНИЕ v3 ═════════ */
 .course-card,.home-action-card,.term-card,.road-step,.faq details{transition:box-shadow .45s var(--ease),border-color .45s var(--ease)}
 .hero-play-btn,.btn-primary,.hero-secondary-btn,.next-btn,.prev-btn,.tnb,.snb,.back-btn,.primary-game-btn,.ghost-game-btn{transition:background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),box-shadow .3s var(--ease),transform .3s var(--ease)}
@@ -597,10 +530,10 @@ body{font-size:15.5px;line-height:1.65;font-feature-settings:'cv11','ss01'}
 .piece-origins{margin-bottom:24px}
 .origins-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .origin-card{display:flex;gap:16px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;box-shadow:var(--sh-1)}
-.origin-glyph{display:grid;place-items:center;flex-shrink:0;width:58px;height:58px;border-radius:16px;background:linear-gradient(150deg,#8EAA95,var(--sq-dark));color:#FFFDF6;font-family:var(--glyph);font-size:36px;line-height:1}
-.origin-name{font-family:var(--display);font-size:25px;font-weight:600;line-height:1.1;margin-bottom:6px}
-.origin-name span{font-style:italic;font-weight:500;font-size:19px;color:var(--brass-2)}
-.origin-card p{font-size:14.5px;line-height:1.65;color:var(--muted)}
+.origin-glyph{display:grid;place-items:center;flex-shrink:0;width:58px;height:58px;border-radius:16px;background:linear-gradient(150deg,#8EAA95,var(--sq-dark));color:#FFFDF6;font-family:var(--glyph);line-height:1}
+.origin-name{font-family:var(--display);font-weight:600;margin-bottom:6px}
+.origin-name span{font-style:italic;font-weight:500;color:var(--brass-2)}
+.origin-card p{color:var(--muted)}
 .logo-sym{background:linear-gradient(145deg,#21573F,#0E2C21);color:#E2B872}
 .games-intro{margin-bottom:24px}
 .games-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}
@@ -608,15 +541,15 @@ body{font-size:15.5px;line-height:1.65;font-feature-settings:'cv11','ss01'}
 .gl-item{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;cursor:pointer;transition:border-color .35s var(--ease),background-color .35s var(--ease),box-shadow .35s var(--ease)}
 .gl-item:hover{border-color:var(--line-2);box-shadow:var(--sh-1)}
 .gl-item.on{background:var(--ink);border-color:var(--ink);color:#F6F1E7}
-.gl-year{font-family:var(--display);font-style:italic;font-size:17px;color:var(--brass-2)}
+.gl-year{font-family:var(--display);font-style:italic;color:var(--brass-2)}
 .gl-item.on .gl-year{color:#E2B872}
-.gl-title{font-family:var(--display);font-size:22px;font-weight:600;line-height:1.1}
-.gl-players{font-size:12.5px;color:var(--muted)}
+.gl-title{font-family:var(--display);font-weight:600}
+.gl-players{color:var(--muted)}
 .gl-item.on .gl-players{color:rgba(246,241,231,.65)}
 .game-viewer{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;box-shadow:var(--sh-1)}
 .gv-head{margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
-.gv-title{font-family:var(--display);font-size:36px;font-weight:600;line-height:1.05}
-.gv-meta{font-size:14px;color:var(--muted);margin-top:4px}
+.gv-title{font-family:var(--display);font-weight:600}
+.gv-meta{color:var(--muted);margin-top:4px}
 .gv-body{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:24px;align-items:start}
 .opening-board.gv-board{width:100%;height:auto;aspect-ratio:1/1}
 .opening-board.gv-board span{font-size:clamp(22px,3.6vw,40px)}
@@ -628,10 +561,10 @@ body{font-size:15.5px;line-height:1.65;font-feature-settings:'cv11','ss01'}
 .gv-controls .gv-play:hover{background:var(--green);border-color:var(--green)}
 .gv-progress{height:4px;border-radius:999px;background:var(--line);margin-top:14px;overflow:hidden}
 .gv-progress div{height:100%;width:0;background:var(--brass);transition:width .5s var(--ease)}
-.gv-count{font-size:12.5px;color:var(--faint);margin-top:6px;text-align:right;font-variant-numeric:tabular-nums}
+.gv-count{color:var(--faint);margin-top:6px;text-align:right;font-variant-numeric:tabular-nums}
 .gv-comment{min-height:150px;padding:20px;border-radius:var(--r);background:var(--paper-2);border:1px solid var(--line)}
-.gv-comment b{display:block;font-family:var(--display);font-size:26px;font-weight:600;margin-bottom:6px}
-.gv-comment p{font-size:15.5px;line-height:1.7;color:var(--ink-2)}
+.gv-comment b{display:block;font-family:var(--display);font-weight:600;margin-bottom:6px}
+.gv-comment p{color:var(--ink-2)}
 .gv-comment p.muted{color:var(--muted);font-size:14px}
 .gv-moves{margin-top:14px;max-height:300px;overflow:auto;display:flex;flex-wrap:wrap;gap:4px 2px;align-content:flex-start;padding:4px}
 .gv-num{font-size:13px;color:var(--faint);padding:5px 2px 5px 8px;font-variant-numeric:tabular-nums}
@@ -640,7 +573,7 @@ body{font-size:15.5px;line-height:1.65;font-feature-settings:'cv11','ss01'}
 .gv-mv.on{background:var(--ink);color:#fff}
 .gv-mv.has-note::after{content:'';position:absolute;top:3px;right:2px;width:5px;height:5px;border-radius:50%;background:var(--brass)}
 @media(max-width:1080px){.games-layout{grid-template-columns:1fr}.games-list{position:static;flex-direction:row;overflow-x:auto;padding-bottom:4px}.gl-item{min-width:210px}}
-@media(max-width:760px){.gv-body{grid-template-columns:1fr}.game-viewer{padding:16px}.gv-title{font-size:28px}.gv-comment{min-height:0}.gv-comment b{font-size:22px}}
+@media(max-width:760px){.gv-body{grid-template-columns:1fr}.game-viewer{padding:16px}.gv-comment{min-height:0}}
 /* тонкие линии-разделители между разделами (по мотивам ГЭС-2 и ИТП) */
 .home-block{padding-top:28px;margin-top:72px;border-top:1px solid var(--line-2)}
 .home-block:first-child{margin-top:56px}
@@ -652,7 +585,7 @@ body{font-size:15.5px;line-height:1.65;font-feature-settings:'cv11','ss01'}
 .mini-board{grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:220px}
 .mini-board i{height:auto!important;aspect-ratio:1/1;overflow:hidden}
 /* ═══════════════════════════════════════════════
-   СИСТЕМА ПРОПОРЦИЙ
+   ТИПОГРАФИКА И ПРОПОРЦИИ
    Шрифты: модульная шкала 1.25 (большая терция) от 16px
      Inter:     12 · 13 · 14 · 16 · 18
      Cormorant: 20 · 25 · 31 · 39 · 49 · 61 · 76
@@ -668,7 +601,48 @@ body{font-size:15.5px;line-height:1.65;font-feature-settings:'cv11','ss01'}
   --d-1:20px;--d-2:25px;--d-3:31px;--d-4:39px;--d-5:49px;--d-6:61px;--d-7:76px;
   --measure:68ch;
 }
-body{font-size:var(--t-body);line-height:1.6}
+body{font-size:var(--t-body);line-height:1.6;font-feature-settings:'cv11','ss01'}
+
+/* ── Типографика: единственное место, где задаются шрифты ──
+   Cormorant Garamond — акцент: крупные заголовки, подписи, курсивные слова.
+   Inter — всё остальное: текст, интерфейс, кнопки.
+   Семейства и начертания ниже, размеры — в шкалах «акцентного шрифта» и «Inter». */
+.hero-title,.section-title,.page-head h1,.play-head h1,.cta-band h2,.step-title,.congrats-title,
+.th-title,.op-title,.tl-title,.phase-name,.hero-stats strong,.phase-num-badge,.road-step b,.coach-stats b,
+.theory-picture-card strong,.opening-picture b{font-family:var(--display);font-weight:600;letter-spacing:-.012em}
+.hero-title{letter-spacing:-.02em}
+.section-title{margin-bottom:12px}
+.hero-stats strong{font-weight:600}
+.phase-num-badge{font-style:italic;font-weight:500}
+.road-step b{font-style:italic;font-weight:600}
+/* курсивный акцент */
+.hero-title em,.section-title em,.page-head h1 em,.play-head h1 em,.cta-band h2 em,.step-title em{font-style:italic;font-weight:500;color:var(--green)}
+.hero-title em{color:#E2B872}
+.cta-band h2 em{color:var(--brass-2)}
+/* интерфейсные заголовки — Inter */
+.cc-title,.home-action-card strong,.road-step strong,.panel-title,.lp-title,.term-word,.logo{font-family:var(--sans);letter-spacing:-.015em}
+.cc-title{font-weight:600}
+.home-action-card strong{font-weight:600}
+.road-step strong{font-weight:600}
+.panel-title{font-weight:600}
+.lp-title{font-weight:600}
+.term-word{font-weight:600}
+/* логотип: акцентный курсив */
+.logo{font-family:var(--display);font-style:italic;font-weight:600;font-size:25px;letter-spacing:-.01em}
+.logo small{font-family:var(--sans);font-style:normal;font-size:12.5px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted);margin-left:0}
+/* подписи без капслока */
+.section-kicker{font-family:var(--display);font-style:italic;font-weight:500;letter-spacing:0;text-transform:none;color:var(--brass-2);margin-bottom:6px}
+.section-kicker::before{width:22px;height:1px}
+.hero-dark .section-kicker{color:#E2B872}
+.list-title,.field-label{letter-spacing:0;text-transform:none;font-weight:600;color:var(--muted)}
+.diagram-caption{font-family:var(--display);font-style:italic;letter-spacing:0;text-transform:none;font-weight:500;color:var(--muted)}
+.step-badge{letter-spacing:0;text-transform:none;font-weight:600}
+.hero-pill b{letter-spacing:0;text-transform:none;font-size:12px}
+.tl-year{font-family:var(--display);font-style:italic;font-weight:600;color:var(--brass-2)}
+.faq summary{font-weight:600}
+@media(max-width:760px){
+  .logo{font-size:22px}
+}
 
 /* сетка: левые края совпадают у шапки, героя и контента */
 .topbar{padding:0 max(20px,calc((100vw - 1160px)/2));height:64px}
@@ -790,6 +764,117 @@ button.hero-pill:hover{background:rgba(246,241,231,.14);border-color:rgba(246,24
   .cf-chip{flex-shrink:0;min-height:44px}
   .cf-sort{width:100%;justify-content:space-between}.cf-sort select{min-width:0;flex:1}
 }
+/* ═════════ ШАХ, РЕЗУЛЬТАТ, ФЕЙЕРВЕРК ═════════ */
+.game-square.in-check::after{content:'';position:absolute;inset:0;background:radial-gradient(circle,rgba(205,48,34,1) 0%,rgba(214,64,48,.75) 45%,rgba(214,64,48,.15) 80%);animation:checkPulse 1.1s var(--ease) infinite;z-index:1}
+@keyframes checkPulse{0%,100%{opacity:.75}50%{opacity:1}}
+.game-area{position:relative}
+.game-toast{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top) + var(--s3));z-index:120;width:max-content;display:flex;align-items:center;gap:var(--s3);max-width:min(440px,calc(100vw - 32px));padding:var(--s3) var(--s4);border-radius:var(--r);box-shadow:0 18px 40px rgba(22,32,27,.25);opacity:0;transform:translate3d(-50%,-12px,0) scale(.96);pointer-events:none;transition:opacity .35s var(--ease),transform .45s var(--ease)}
+.game-toast.show{opacity:1;transform:translate3d(-50%,0,0) scale(1)}
+.game-toast.danger{background:#7A2A1E;color:#FFF4F1}
+.game-toast.good{background:var(--ink);color:#F6F1E7}
+.game-toast .gt-ic{display:grid;place-items:center;flex-shrink:0;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.14);font-size:18px}
+.game-toast b{display:block;font-family:var(--display);font-size:var(--d-2);font-weight:600;line-height:1.1}
+.game-toast small{display:block;font-size:var(--t-sm);opacity:.82;margin-top:2px}
+.result-overlay{position:fixed;inset:0;z-index:450;display:flex;align-items:center;justify-content:center;padding:var(--s5);background:rgba(11,36,27,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility 0s linear .4s}
+.result-overlay.on{opacity:1;visibility:visible;transition:opacity .4s var(--ease)}
+.result-card{width:100%;max-width:440px;background:var(--paper);border-radius:var(--r-xl);padding:var(--s7) var(--s6) var(--s6);text-align:center;box-shadow:var(--sh-3);transform:translate3d(0,16px,0) scale(.97);transition:transform .55s var(--ease)}
+.result-overlay.on .result-card{transform:none}
+.result-icon{display:grid;place-items:center;width:88px;height:88px;margin:0 auto var(--s5);border-radius:50%;background:var(--brass-soft);font-size:44px;font-family:var(--glyph)}
+.result-overlay.loss .result-icon{background:var(--paper-2)}
+.result-title{font-family:var(--display);font-size:var(--d-4);font-weight:600;line-height:1.05;margin-bottom:var(--s3)}
+.result-title em{font-style:italic;font-weight:500;color:var(--green)}
+.result-sub{color:var(--muted);font-size:var(--t-body);margin:0 auto var(--s5);max-width:34ch}
+.result-stats{display:flex;justify-content:center;gap:var(--s4);margin-bottom:var(--s5)}
+.result-stats:empty{display:none}
+.result-stats span{display:flex;flex-direction:column;min-width:96px;padding:var(--s3) var(--s4);border-radius:var(--r);background:var(--paper-2);border:1px solid var(--line);font-size:var(--t-sm);color:var(--muted)}
+.result-stats b{font-family:var(--display);font-size:var(--d-3);font-weight:600;color:var(--ink);line-height:1.1}
+.result-actions{display:flex;gap:var(--s3);justify-content:center;flex-wrap:wrap}
+.result-actions .next-btn{justify-content:center}
+.fx-canvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:500;pointer-events:none}
+@media(max-width:760px){.result-actions{flex-direction:column}.result-actions button{width:100%;justify-content:center}}
+/* ═════════ ШАПКА НА ТЕЛЕФОНЕ — ПЛОТНАЯ ═════════ */
+@media(max-width:760px){
+  .topbar{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid var(--line-2);box-shadow:0 6px 18px rgba(22,32,27,.06);padding-top:env(safe-area-inset-top);height:calc(58px + env(safe-area-inset-top))}
+}
+/* ═════════ ТЕСТ РЕЙТИНГА ЭЛО ═════════ */
+.elo-promo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:var(--s7);align-items:center;padding:var(--s7);border-radius:var(--r-xl);background:var(--green-2);color:#F6F1E7;position:relative;overflow:hidden}
+.elo-promo::after{content:'\2655';position:absolute;right:-30px;bottom:-90px;font-family:var(--glyph);font-size:340px;line-height:1;color:rgba(255,255,255,.04);pointer-events:none}
+.elo-promo .section-kicker{color:#E2B872}.elo-promo .section-title{color:#FFFDF8}.elo-promo .section-title em{color:#E2B872}
+.elo-promo .section-lead{color:rgba(246,241,231,.78);margin-bottom:var(--s5)}
+.elo-promo-actions,.elo-actions{display:flex;align-items:center;gap:var(--s4);flex-wrap:wrap}
+.elo-last{font-size:var(--t-sm);color:var(--muted)}.elo-promo .elo-last{color:rgba(246,241,231,.75)}.elo-last b{font-weight:700}
+.elo-ladder{list-style:none;margin:0;padding:0;position:relative;z-index:1;border-left:1px solid rgba(226,184,114,.35)}
+.elo-ladder li{display:flex;align-items:baseline;gap:var(--s3);padding:7px 0 7px var(--s4);position:relative}
+.elo-ladder li::before{content:'';position:absolute;left:-4px;top:50%;width:7px;height:7px;margin-top:-3px;border-radius:50%;background:#E2B872}
+.elo-ladder b{font-family:var(--display);font-size:var(--d-2);font-weight:600;min-width:52px;color:#FFFDF8}
+.elo-ladder span{font-size:var(--t-sm);color:rgba(246,241,231,.75)}
+.elo-ladder li:first-child b{color:#E2B872}
+.elo-chip{display:inline-flex;align-items:baseline;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid #E3C88F;background:var(--brass-soft);color:var(--brass-2);font-size:var(--t-sm);cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.elo-chip b{font-family:var(--display);font-size:var(--d-1);font-weight:600;color:var(--ink)}
+.elo-chip:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(184,134,59,.2)}
+.elo-intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:var(--s5);align-items:start}
+.elo-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-xl);padding:var(--s6);box-shadow:var(--sh-1)}
+.elo-h{font-family:var(--display);font-size:var(--d-3);font-weight:600;line-height:1.1;margin-bottom:var(--s3)}
+.elo-h em{font-style:italic;font-weight:500;color:var(--green)}
+.elo-h3{font-family:var(--display);font-size:var(--d-2);font-weight:600;margin-bottom:var(--s4)}
+.elo-card p{color:var(--muted);line-height:1.65;margin-bottom:var(--s4);max-width:var(--measure)}
+.elo-note{font-size:var(--t-sm)}
+.elo-rules{list-style:none;padding:0;margin:0 0 var(--s4);display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.elo-rules li{padding:var(--s3) var(--s4);border-radius:var(--r);background:var(--paper-2);border:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.elo-rules b{font-family:var(--display);font-size:var(--d-4);font-weight:600;line-height:1;color:var(--green)}
+.elo-rules span{font-size:var(--t-sm);color:var(--muted);line-height:1.35}
+.elo-scale{position:relative;height:440px;margin:16px 0 16px 4px;border-left:2px solid var(--line-2)}
+.elo-scale-row{position:absolute;left:0;right:0;top:var(--p);transform:translateY(-50%);display:flex;align-items:center;gap:var(--s3);padding-left:var(--s4)}
+.elo-scale-row::before{content:'';position:absolute;left:-5px;width:8px;height:8px;border-radius:50%;background:var(--paper);border:2px solid var(--brass)}
+.elo-scale-row b{font-family:var(--display);font-size:var(--d-1);font-weight:600;min-width:46px}
+.elo-scale-row span{font-size:var(--t-sm);font-weight:600;line-height:1.2}
+.elo-scale-row small{display:block;font-weight:400;color:var(--faint);font-size:12px}
+.elo-scale-you{position:absolute;right:0;top:var(--p);transform:translateY(-50%);display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--green);color:#fff;font-size:var(--t-sm);font-weight:700;box-shadow:0 8px 20px rgba(31,92,69,.3);animation:eloPop .6s var(--ease) both .2s}
+.elo-scale-you i{width:8px;height:8px;border-radius:50%;background:#E2B872}
+@keyframes eloPop{from{opacity:0;transform:translate3d(12px,-50%,0)}to{opacity:1;transform:translate3d(0,-50%,0)}}
+.elo-q{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,400px);gap:var(--s5);align-items:start}
+.elo-board-wrap{padding:12px;border-radius:var(--r-lg);background:var(--frame);box-shadow:var(--sh-2)}
+.elo-board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;width:100%;border-radius:8px;overflow:hidden;container-type:inline-size;animation:pageIn .4s var(--ease)}
+.elo-sq{position:relative;aspect-ratio:1;display:grid;place-items:center;user-select:none}
+.elo-sq.l{background:var(--sq-light)}.elo-sq.d{background:var(--sq-dark)}
+.elo-sq.own{cursor:pointer}
+.elo-sq.sel{box-shadow:inset 0 0 0 999px rgba(226,184,114,.55)}
+.elo-sq.hl{box-shadow:inset 0 0 0 999px rgba(94,138,64,.42)}
+.elo-sq .piece{font-size:34px;font-size:10cqw}
+.elo-sq i.dot{position:absolute;width:30%;height:30%;border-radius:50%;background:rgba(22,32,27,.25);z-index:2}
+.elo-sq i.cap{position:absolute;inset:6%;border-radius:50%;border:4px solid rgba(22,32,27,.25);z-index:2}
+.elo-sq:has(i){cursor:pointer}
+.elo-sq em{position:absolute;font-style:normal;font-size:11px;font-weight:700;opacity:.65;z-index:1}
+.elo-sq em.rk{left:4px;top:3px}.elo-sq em.fl{right:5px;bottom:2px}
+.elo-sq.l em{color:var(--sq-dark)}.elo-sq.d em{color:var(--sq-light)}
+.elo-progress{display:flex;flex-direction:column;gap:var(--s2);margin-bottom:var(--s4);font-size:var(--t-sm);color:var(--muted);font-weight:600}
+.elo-dots{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
+.elo-dots i{height:6px;border-radius:3px;background:var(--line);transition:background .3s var(--ease)}
+.elo-dots i.ok{background:var(--green)}.elo-dots i.no{background:#D9B98A}.elo-dots i.now{background:var(--brass)}
+.elo-meta{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);margin-bottom:var(--s3);font-size:var(--t-sm)}
+.elo-turn{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.elo-turn i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink)}
+.elo-turn.w i{background:#FFFDF6}.elo-turn.b i{background:var(--ink)}
+.elo-rate{color:var(--brass-2);font-weight:600}
+.elo-task{color:var(--ink)!important;font-size:var(--t-lead)}
+.elo-fb{padding:var(--s3) var(--s4);border-radius:var(--r);margin-bottom:var(--s3);animation:pageIn .35s var(--ease)}
+.elo-fb b{display:block;font-family:var(--display);font-size:var(--d-2);font-weight:600;margin-bottom:2px}
+.elo-fb p{margin:0!important;font-size:var(--t-body);color:inherit!important}
+.elo-fb.ok{background:var(--green-soft);border:1px solid #BFD8C8;color:var(--green-2)}
+.elo-fb.no{background:var(--brass-soft);border:1px solid #EAD6AE;color:#6A4A18}
+.elo-story{font-size:var(--t-sm)!important;border-left:2px solid var(--brass);padding-left:var(--s3);animation:pageIn .45s var(--ease)}
+.elo-big{display:flex;flex-direction:column;align-items:flex-start;margin-bottom:var(--s4)}
+.elo-big small{font-size:var(--t-sm);color:var(--muted);font-weight:600}
+.elo-big b{font-family:var(--display);font-size:var(--d-7);font-weight:600;line-height:1;color:var(--green);animation:eloPop2 .7s var(--ease) both}
+.elo-big span{font-family:var(--display);font-style:italic;font-size:var(--d-3);color:var(--brass-2)}
+@keyframes eloPop2{from{opacity:0;transform:translate3d(0,10px,0) scale(.96)}to{opacity:1;transform:none}}
+.elo-list{list-style:none;padding:0;margin:var(--s5) 0 0;display:grid;grid-template-columns:1fr 1fr;gap:6px var(--s4)}
+.elo-list li{display:flex;align-items:center;gap:var(--s2);font-size:var(--t-sm);padding:6px 0;border-bottom:1px solid var(--line)}
+.elo-list i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;font-style:normal;font-size:12px;flex-shrink:0}
+.elo-list li.ok i{background:var(--green-soft);color:var(--green)}.elo-list li.no i{background:var(--paper-2);color:var(--faint)}
+.elo-list span{flex:1}.elo-list b{color:var(--faint);font-weight:600}
+@media(max-width:900px){.elo-promo,.elo-intro,.elo-q{grid-template-columns:1fr}.elo-side{order:-1}.elo-promo{padding:var(--s6) var(--s5);gap:var(--s5)}}
+@media(max-width:760px){.elo-card{padding:var(--s5)}.elo-rules{grid-template-columns:1fr}.elo-rules li{flex-direction:row;align-items:center;gap:var(--s3)}.elo-list{grid-template-columns:1fr}.elo-board-wrap{padding:8px;margin:0 -4px}.elo-actions .btn-primary,.elo-promo-actions .btn-primary{width:100%}.elo-scale{height:400px}.play-side{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -882,9 +967,29 @@ button.hero-pill:hover{background:rgba(246,241,231,.14);border-color:rgba(246,24
       <h2 class="section-title">Частые <em>вопросы</em></h2>
       <div class="faq">
         <details open><summary>Мне нужно регистрироваться?</summary><p>Нет. Открыли страницу и сразу учитесь: уроки, задачи и игра доступны без аккаунта.</p></details>
-        <details><summary>Насколько силён ИИ?</summary><p>На уровне «Мастер» ИИ играет как сильный мастер: обыграть его очень непросто. На лёгком уровне он нарочно допускает ошибки, чтобы новичку было интересно. Без интернета включается простой режим: соперник слабее, но играть можно.</p></details>
+        <details><summary>Насколько силён ИИ?</summary><p>Примерная сила уровней по шкале Эло: лёгкий ≈800, средний ≈1300, сложный ≈1800, «Мастер» 2500+. На уровне «Мастер» ИИ играет как сильный мастер: обыграть его очень непросто. На лёгком уровне он нарочно допускает ошибки, чтобы новичку было интересно. Без интернета включается простой режим: соперник слабее, но играть можно.</p></details>
         <details><summary>Подойдёт ли ребёнку?</summary><p>Да. Уроки короткие, с подсказками и стрелками на доске, а тренер объясняет ходы простыми словами.</p></details>
         <details><summary>Я совсем не умею играть. С чего начать?</summary><p>С курса «Король» в разделе «Уроки», затем по порядку все фигуры. После этого переходите к задачам «Мат в 1 ход» и первой партии на лёгком уровне.</p></details>
+      </div>
+    </section>
+
+    <section class="home-block">
+      <div class="elo-promo">
+        <div class="elo-promo-text">
+          <div class="section-kicker">Тест на пять минут</div>
+          <h2 class="section-title">Какой у вас <em>рейтинг</em>?</h2>
+          <p class="section-lead">Двенадцать позиций: от первых матов из учебника до комбинаций Морфи, Андерсена и Фишера. По ответам посчитаем ваш рейтинг по шкале Эло, той же, по которой играют все шахматисты мира.</p>
+          <div class="elo-promo-actions"><button class="btn-primary" onclick="showPage('elo')">Узнать свой рейтинг</button><span class="elo-last" id="home-elo-last"></span></div>
+        </div>
+        <ol class="elo-ladder" aria-label="Шкала рейтинга Эло">
+          <li><b>2882</b><span>Магнус Карлсен, рекорд 2014 года</span></li>
+          <li><b>2500</b><span>Гроссмейстер</span></li>
+          <li><b>2300</b><span>Мастер ФИДЕ</span></li>
+          <li><b>2000</b><span>Эксперт</span></li>
+          <li><b>1600</b><span>Клубный игрок</span></li>
+          <li><b>1200</b><span>Любитель</span></li>
+          <li><b>800</b><span>Новичок</span></li>
+        </ol>
       </div>
     </section>
 
@@ -1292,6 +1397,11 @@ button.hero-pill:hover{background:rgba(246,241,231,.14);border-color:rgba(246,24
 </div>
 
 <!-- PLAY PAGE -->
+<div id="p-elo" class="page">
+  <div class="page-head" data-glyph="&#9819;"><div class="section-kicker">Тест уровня</div><h1>Ваш <em>рейтинг Эло</em></h1><p>Двенадцать позиций по нарастающей: от матов, с которых начинают все ученики, до комбинаций чемпионов. В каждой нужно найти один ход.</p></div>
+  <div id="elo-app"></div>
+</div>
+
 <div id="p-play" class="page">
   <div id="play-container">
     <section class="play-shell">
@@ -1301,7 +1411,7 @@ button.hero-pill:hover{background:rgba(246,241,231,.14);border-color:rgba(246,24
           <h1>Партия <em>с ИИ-тренером</em></h1>
           <p data-i18n="playLead">ИИ-тренер играет с вами и учит: разбирает каждый ход, предупреждает об угрозах и подсказывает лучший план.</p>
         </div>
-        <div class="play-side"><div class="engine-badge loading" id="engine-badge"><i></i><span>ИИ-тренер загружается…</span></div>
+        <div class="play-side"><button class="elo-chip" id="elo-chip" onclick="showPage('elo')"></button><div class="engine-badge loading" id="engine-badge"><i></i><span>ИИ-тренер загружается…</span></div>
         <div class="play-lang">
           <label for="lang-select" data-i18n="language">Язык</label>
           <select id="lang-select">
@@ -1313,6 +1423,7 @@ button.hero-pill:hover{background:rgba(246,241,231,.14);border-color:rgba(246,24
 
       <div class="play-layout">
         <div class="game-area">
+          <div class="game-toast" id="game-toast" role="status" aria-live="polite"></div>
           <div class="game-topline">
             <div class="player-chip is-bot"><span data-i18n="computer">Компьютер</span><strong id="bot-timer">05:00</strong></div>
             <div id="game-status" class="game-status" data-i18n="statusReady">Выбери настройки и нажми «Играть».</div>
@@ -1343,7 +1454,7 @@ button.hero-pill:hover{background:rgba(246,241,231,.14);border-color:rgba(246,24
               <option value="easy" data-i18n="easy">Лёгкий</option>
               <option value="normal" selected data-i18n="normal">Средний</option>
               <option value="hard" data-i18n="hard">Сложный</option>
-              <option value="master" data-i18n="master">Мастер (полная сила)</option>
+              <option value="master" data-i18n="master">Мастер · 2500+</option>
             </select>
 
             <label class="field-label" for="time-select" data-i18n="timeControl">Контроль времени</label>
@@ -1383,6 +1494,17 @@ button.hero-pill:hover{background:rgba(246,241,231,.14);border-color:rgba(246,24
 
       </div>
     </section>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="result-overlay" id="result-overlay" role="dialog" aria-modal="true" aria-labelledby="result-title">
+  <div class="result-card">
+    <div class="result-icon" id="result-icon"></div>
+    <h2 class="result-title" id="result-title"></h2>
+    <p class="result-sub" id="result-sub"></p>
+    <div class="result-stats" id="result-stats"></div>
+    <div class="result-actions"><button class="next-btn" onclick="newGameFromResult()">Новая партия</button><button class="prev-btn" onclick="closeResult()">Посмотреть доску</button></div>
   </div>
 </div>
 
@@ -1696,6 +1818,7 @@ document.getElementById('back-btn').addEventListener('click',function(){
    CONGRATS
 ══════════════════════════════════════════ */
 function showCongrats(){
+  fireworks(2);
   markDone(currentCourse.id);
   var idx=COURSES.findIndex(function(c){return c.id===currentCourse.id;});
   var nextCourse=COURSES[idx+1];
@@ -1741,6 +1864,7 @@ function showPage(p){
   document.querySelectorAll('.page').forEach(function(pg){pg.classList.remove('on');});
   document.querySelectorAll('.tnb').forEach(function(b){b.classList.remove('on');});
   var pageEl=document.getElementById('p-'+p); if(pageEl)pageEl.classList.add('on');
+  if(p==='elo'&&typeof window.eloShow==='function')window.eloShow();
   document.querySelectorAll('.tnb[data-p="'+p+'"]').forEach(function(btn){btn.classList.add('on');});
 }
 document.querySelectorAll('.tnb').forEach(function(btn){
@@ -1802,8 +1926,8 @@ renderCourseList(); refreshHomeCourses();
    PLAY MODE — lightweight chess game, default quality: low
 ══════════════════════════════════════════ */
 var I18N={
-  ru:{playKicker:'Игра против компьютера',playTitle:'Играть в шахматы',playLead:'ИИ-тренер играет с вами и учит: разбирает каждый ход, предупреждает об угрозах и подсказывает лучший план.',language:'Язык',computer:'Компьютер',you:'Ты',statusReady:'Выбери настройки и нажми «Играть».',settings:'Настройки партии',playAs:'Играть за',white:'Белых',black:'Чёрных',random:'Случайно',difficulty:'Уровень сложности',easy:'Лёгкий',normal:'Средний',hard:'Сложный',master:'Мастер (полная сила)',timeControl:'Контроль времени',noTimer:'Без таймера',quality:'Режим загрузки',playBtn:'Играть',resetBtn:'Сброс',moves:'Ходы',yourMove:'Твой ход.',botMove:'Компьютер думает…',check:'Шах!',mateYouWin:'Мат! Ты выиграл.',mateBotWins:'Мат. Компьютер выиграл.',draw:'Ничья.',timeWin:'Время вышло. Ты выиграл.',timeLose:'Время вышло. Компьютер выиграл.',illegal:'Так ходить нельзя.',started:'Партия началась.'},
-  en:{playKicker:'Play against the computer',playTitle:'Play chess',playLead:'An AI coach plays and teaches you: it reviews every move, warns about threats and suggests the best plan.',language:'Language',computer:'Computer',you:'You',statusReady:'Choose settings and press “Play”.',settings:'Game settings',playAs:'Play as',white:'White',black:'Black',random:'Random',difficulty:'Difficulty',easy:'Easy',normal:'Normal',hard:'Hard',master:'Master (full strength)',timeControl:'Time control',noTimer:'No timer',quality:'Loading mode',playBtn:'Play',resetBtn:'Reset',moves:'Moves',yourMove:'Your move.',botMove:'Computer is thinking…',check:'Check!',mateYouWin:'Checkmate! You win.',mateBotWins:'Checkmate. Computer wins.',draw:'Draw.',timeWin:'Time is up. You win.',timeLose:'Time is up. Computer wins.',illegal:'Illegal move.',started:'Game started.'}
+  ru:{playKicker:'Игра против компьютера',playTitle:'Играть в шахматы',playLead:'ИИ-тренер играет с вами и учит: разбирает каждый ход, предупреждает об угрозах и подсказывает лучший план.',language:'Язык',computer:'Компьютер',you:'Ты',statusReady:'Выбери настройки и нажми «Играть».',settings:'Настройки партии',playAs:'Играть за',white:'Белых',black:'Чёрных',random:'Случайно',difficulty:'Уровень сложности',easy:'Лёгкий · ≈800',normal:'Средний · ≈1300',hard:'Сложный · ≈1800',master:'Мастер · 2500+',timeControl:'Контроль времени',noTimer:'Без таймера',quality:'Режим загрузки',playBtn:'Играть',resetBtn:'Сброс',moves:'Ходы',yourMove:'Твой ход.',botMove:'Компьютер думает…',check:'Шах!',mateYouWin:'Мат! Ты выиграл.',mateBotWins:'Мат. Компьютер выиграл.',draw:'Ничья.',timeWin:'Время вышло. Ты выиграл.',timeLose:'Время вышло. Компьютер выиграл.',illegal:'Так ходить нельзя.',started:'Партия началась.'},
+  en:{playKicker:'Play against the computer',playTitle:'Play chess',playLead:'An AI coach plays and teaches you: it reviews every move, warns about threats and suggests the best plan.',language:'Language',computer:'Computer',you:'You',statusReady:'Choose settings and press “Play”.',settings:'Game settings',playAs:'Play as',white:'White',black:'Black',random:'Random',difficulty:'Difficulty',easy:'Easy · ≈800',normal:'Normal · ≈1300',hard:'Hard · ≈1800',master:'Master · 2500+',timeControl:'Time control',noTimer:'No timer',quality:'Loading mode',playBtn:'Play',resetBtn:'Reset',moves:'Moves',yourMove:'Your move.',botMove:'Computer is thinking…',check:'Check!',mateYouWin:'Checkmate! You win.',mateBotWins:'Checkmate. Computer wins.',draw:'Draw.',timeWin:'Time is up. You win.',timeLose:'Time is up. Computer wins.',illegal:'Illegal move.',started:'Game started.'}
 };
 var lang='ru';
 var game=null, humanColor='w', botColor='b', selectedGameSq=null, gameLegal=[], gameActive=false, timerId=null;
@@ -1873,6 +1997,7 @@ function renderGameBoard(){
       if(sugFrom===sq){var sf=document.createElement('div');sf.style.cssText='position:absolute;inset:0;background:rgba(74,130,180,.4);animation:sugPulse 1.5s ease-in-out infinite;pointer-events:none;z-index:4';cell.appendChild(sf);}
       if(sugTo===sq){var st2=document.createElement('div');st2.style.cssText='position:absolute;inset:0;background:rgba(74,130,180,.38);pointer-events:none;z-index:4';cell.appendChild(st2);var sta=document.createElement('div');sta.style.cssText='position:absolute;bottom:3px;right:5px;font-size:14px;color:rgba(30,100,180,.9);z-index:5;pointer-events:none;line-height:1';sta.textContent='★';cell.appendChild(sta);}
       var piece=game?game.get(sq):null;
+      if(piece&&piece.type==='k'&&game.in_check()&&piece.color===game.turn())cell.className+=' in-check';
       if(piece){
         var sp=document.createElement('span'); sp.className='game-piece '+(piece.color==='w'?'white':'black');
         sp.style.fontSize=(size*.74)+'px'; sp.innerHTML=PC[piece.color==='w'?piece.type.toUpperCase():piece.type]; cell.appendChild(sp);
@@ -1924,7 +2049,7 @@ function startGame(){
   game=new Chess(); gameActive=true; selectedGameSq=null; gameLegal=[]; sugFrom=null; sugTo=null;
   var base=parseInt(document.getElementById('time-select').value,10); humanSeconds=base; botSeconds=base; activeClock='w';
   var cc=document.getElementById('coach-card'); if(cc)cc.style.display='none';
-  document.getElementById('move-list').innerHTML=''; coachReset(); updateTimers(); startClock(); renderGameBoard(); setStatus(t('started')+' '+t('yourMove')); if(humanColor==='w')updateCoach(false);
+  document.getElementById('move-list').innerHTML=''; window.__resultShown=false; window.__toastFen=null; closeResult(); coachReset(); updateTimers(); startClock(); renderGameBoard(); setStatus(t('started')+' '+t('yourMove')); if(humanColor==='w')updateCoach(false);
   if(humanColor==='b')setTimeout(botMove, botDelay());
 }
 function resetGame(){
@@ -1935,6 +2060,7 @@ function resetGame(){
   var ml=document.getElementById('move-list'); if(ml)ml.innerHTML='';
   var cc=document.getElementById('coach-card'); if(cc)cc.style.display='none';
   if(typeof coachReset==='function')coachReset();
+  window.__resultShown=false; window.__toastFen=null;
   updateTimers(); renderGameBoard();
   setStatus(typeof Chess==='undefined'?'chess.js не загрузился. Игра и задачи требуют подключения к библиотеке.':t('statusReady'));
 }
@@ -1942,8 +2068,8 @@ function startClock(){stopClock(); var base=parseInt(document.getElementById('ti
   if(!gameActive||!game||game.game_over())return;
   if(game.turn()===humanColor){humanSeconds--;} else {botSeconds--;}
   updateTimers();
-  if(humanSeconds<=0){gameActive=false;stopClock();setStatus(t('timeLose'));}
-  if(botSeconds<=0){gameActive=false;stopClock();setStatus(t('timeWin'));}
+  if(humanSeconds<=0){gameActive=false;stopClock();setStatus(t('timeLose'));showResult('loss','time');}
+  if(botSeconds<=0){gameActive=false;stopClock();setStatus(t('timeWin'));showResult('win','time');}
 },1000);}
 function stopClock(){if(timerId){clearInterval(timerId);timerId=null;}}
 function fmt(sec){if(sec===0&&parseInt(document.getElementById('time-select').value,10)===0)return '∞'; sec=Math.max(0,sec); var m=Math.floor(sec/60),s=sec%60; return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
@@ -1955,9 +2081,12 @@ function afterMove(move,isHumanMove){
 }
 function updateStatus(){
   if(!game){setStatus(t('statusReady'));return;}
-  if(game.in_checkmate()){gameActive=false;stopClock();setStatus(game.turn()===humanColor?t('mateBotWins'):t('mateYouWin'));return;}
-  if(game.in_draw()||game.in_stalemate()||game.in_threefold_repetition()||game.insufficient_material()){gameActive=false;stopClock();setStatus(t('draw'));return;}
+  if(game.in_checkmate()){gameActive=false;stopClock();var lost=game.turn()===humanColor;setStatus(lost?t('mateBotWins'):t('mateYouWin'));showResult(lost?'loss':'win','mate');return;}
+  if(game.in_draw()||game.in_stalemate()||game.in_threefold_repetition()||game.insufficient_material()){gameActive=false;stopClock();setStatus(t('draw'));showResult('draw',game.in_stalemate()?'stalemate':'draw');return;}
   var msg=game.turn()===humanColor?t('yourMove'):t('botMove'); if(game.in_check())msg+=' '+t('check'); setStatus(msg);
+  if(game.in_check()&&window.__toastFen!==game.fen()){window.__toastFen=game.fen();
+    if(game.turn()===humanColor)showToast('danger','&#9888;','Шах вашему королю!','Уйдите королём, закройтесь или возьмите атакующую фигуру.');
+    else showToast('good','&#9812;','Вы объявили шах!','Соперник обязан защищаться.');}
 }
 
 /* ══ УМНЫЙ ТРЕНЕР И УСИЛЕННЫЙ ЛОКАЛЬНЫЙ БОТ ══
@@ -2280,6 +2409,211 @@ function coachLine(el,cls,icon,html){
 function coachHide(el){el.style.display='none'; el.innerHTML='';}
 function moveSanFromFen(fen,mv){try{var c=new Chess(fen); var m=c.move(mv); return m?m.san:'';}catch(e){return '';}}
 
+
+/* ══ ШАХ, РЕЗУЛЬТАТ, ФЕЙЕРВЕРК ══ */
+var toastTimer=null;
+function showToast(type,icon,title,text){
+  var el=document.getElementById('game-toast'); if(!el)return;
+  if(el.parentNode!==document.body)document.body.appendChild(el);
+  el.className='game-toast '+type; el.innerHTML='<span class="gt-ic">'+icon+'</span><span><b>'+title+'</b><small>'+text+'</small></span>';
+  el.getBoundingClientRect(); el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){el.classList.remove('show');},2600);
+}
+function showResult(kind,reason){
+  if(window.__resultShown)return; window.__resultShown=true;
+  var ov=document.getElementById('result-overlay'); if(!ov)return;
+  var moves=game?Math.ceil(game.history().length/2):0;
+  var acc=COACH&&COACH.stats&&COACH.stats.total?Math.round(100*(COACH.stats.best+COACH.stats.good+0.5*COACH.stats.inacc)/COACH.stats.total):null;
+  var T={
+    win:{icon:'&#127942;',title:reason==='time'?'Победа по времени!':'Победа! <em>Мат</em>',sub:reason==='time'?'У соперника закончилось время.':'Вы поставили мат на '+moves+'-м ходу.'},
+    loss:{icon:'&#9818;',title:reason==='time'?'Время вышло':'Мат. <em>Победил ИИ</em>',sub:'Посмотрите список ходов: ошибки отмечены знаками ? и ??. Так видно, где партия пошла не так.'},
+    draw:{icon:'&#189;',title:reason==='stalemate'?'Пат. <em>Ничья</em>':'<em>Ничья</em>',sub:reason==='stalemate'?'У соперника нет ходов, но его король не под шахом.':'Ни одна сторона не может победить.'}
+  }[kind];
+  document.getElementById('result-icon').innerHTML=T.icon;
+  document.getElementById('result-title').innerHTML=T.title;
+  document.getElementById('result-sub').textContent=T.sub;
+  document.getElementById('result-stats').innerHTML=(moves?'<span><b>'+moves+'</b>ходов</span>':'')+(acc!=null?'<span><b>'+acc+'%</b>точность</span>':'');
+  var eg=eloAfterGame(kind==='win'?1:(kind==='draw'?.5:0));
+  if(eg)document.getElementById('result-stats').innerHTML+='<span><b>'+eg.r+'</b>рейтинг '+(eg.delta>=0?'+':'&#8722;')+Math.abs(eg.delta)+'</span>';
+  ov.className='result-overlay on '+kind;
+  if(kind==='win')fireworks(3);
+}
+function closeResult(){var ov=document.getElementById('result-overlay'); if(ov)ov.className='result-overlay';}
+window.closeResult=closeResult;
+window.newGameFromResult=function(){closeResult(); startGame();};
+function fireworks(level){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var c=document.createElement('canvas'); c.className='fx-canvas'; c.setAttribute('aria-hidden','true'); document.body.appendChild(c);
+  var dpr=Math.min(2,window.devicePixelRatio||1), W=innerWidth, H=innerHeight;
+  c.width=W*dpr; c.height=H*dpr; var x=c.getContext('2d'); x.scale(dpr,dpr);
+  var colors=['#E2B872','#F0CF8E','#FFFDF6','#9CC3A8','#3E8A6A','#C6944A'];
+  var rockets=[], parts=[], G=0.12, launches=level>=3?8:(level===2?4:2), start=performance.now();
+  for(var k=0;k<launches;k++)setTimeout(launch,k*(level>=3?320:240));
+  function launch(){var h=H*(0.4+Math.random()*0.25); rockets.push({x:W*(0.15+Math.random()*0.7),y:H+10,vx:(Math.random()-.5)*1.6,vy:-Math.sqrt(2*G*h),c:colors[Math.random()*colors.length|0]});}
+  function burst(r){var n=level>=2?70:45; for(var i=0;i<n;i++){var a=Math.PI*2*i/n+Math.random()*.2, sp=1.6+Math.random()*3.4;
+    parts.push({x:r.x,y:r.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,decay:.009+Math.random()*.01,c:Math.random()<.75?r.c:colors[Math.random()*colors.length|0],s:2+Math.random()*2});}}
+  (function frame(now){
+    x.clearRect(0,0,W,H);
+    for(var i=rockets.length-1;i>=0;i--){var r=rockets[i]; r.x+=r.vx; r.y+=r.vy; r.vy+=G;
+      x.strokeStyle=r.c; x.globalAlpha=.9; x.lineWidth=2; x.beginPath(); x.moveTo(r.x,r.y); x.lineTo(r.x-r.vx*3,r.y-r.vy*3); x.stroke();
+      if(r.vy>=-0.6){burst(r); rockets.splice(i,1);}}
+    for(var j=parts.length-1;j>=0;j--){var p=parts[j]; p.vx*=.985; p.vy=p.vy*.985+.045; p.x+=p.vx; p.y+=p.vy; p.life-=p.decay;
+      if(p.life<=0){parts.splice(j,1);continue;}
+      x.globalAlpha=Math.max(0,p.life); x.fillStyle=p.c; x.beginPath(); x.arc(p.x,p.y,p.s,0,Math.PI*2); x.fill();}
+    x.globalAlpha=1;
+    if(now-start<launches*400+400||rockets.length||parts.length)requestAnimationFrame(frame); else c.remove();
+  })(start);
+}
+window.fireworks=fireworks;
+
+/* ══ ТЕСТ РЕЙТИНГА ЭЛО ══ */
+var ELO_KEY='chess-academy-elo';
+var ELO_TEST=[
+ {r:500,title:'Ферзь и король',fen:'2k5/3Q4/2K5/8/8/8/8/8 w - - 0 1',ok:['d7c7','d7e8'],task:'Поставьте мат в один ход.',best:'Ферзь c7 или e8, мат.',story:'С этого мата начинают все шахматные школы: ферзь подходит к королю вплотную, а свой король его защищает.'},
+ {r:700,title:'Последняя горизонталь',fen:'6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1',ok:['a1a8'],task:'Поставьте мат в один ход.',best:'Ладья a8, мат.',story:'Короля запирают его же пешки. Опытные игроки заранее делают ему «форточку» ходом h3 или h6.'},
+ {r:850,title:'Детский мат',fen:'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4',ok:['h5f7'],task:'Поставьте мат в один ход.',best:'Ферзь берёт на f7, мат.',story:'Самая короткая ловушка для новичков. Слабое место в начале партии — пешка f7: её защищает только король.'},
+ {r:1000,title:'Вилка конём',fen:'r3N2k/8/8/1q6/8/8/8/4K3 w - - 0 1',ok:['e8c7'],task:'Выиграйте материал одним ходом.',best:'Конь c7: нападение сразу на ферзя и ладью.',story:'Конь — главный мастер вилок. Его удар нельзя закрыть, поэтому одна из двух фигур обязательно пропадёт.'},
+ {r:1150,title:'Ловушка Легаля, 1750',fen:'rn1qkbnr/ppp2p1p/3p2p1/4N3/2B1P3/2N5/PPPP1PPP/R1BbK2R w KQkq - 0 6',ok:['c4f7'],task:'Чёрные только что взяли ферзя. Белые ставят мат в два хода. Найдите первый ход.',best:'Слон берёт f7 с шахом, затем конь d5, мат.',story:'Легаль де Кермюр, учитель Филидора, поймал соперника в парижском кафе «Регентство». Ловушка срабатывает до сих пор.'},
+ {r:1300,title:'Мат Анастасии',fen:'5r1k/4Nppp/8/7Q/8/4R3/5PPP/6K1 w - - 0 1',ok:['h5h7'],task:'Мат в два хода. Найдите первый ход.',best:'Ферзь жертвует собой на h7, затем ладья h3, мат.',story:'Узор назван по роману Вильгельма Гейнзе «Анастасия и шахматная игра» (1803). Конь отнимает поля у короля, ладья матует по краю.'},
+ {r:1450,title:'Спёртый мат',fen:'r6k/6pp/7N/8/8/1Q6/8/6K1 w - - 0 1',ok:['b3g8'],task:'Мат в два хода. Найдите первый ход.',best:'Ферзь g8, шах! Ладья вынуждена взять, и конь f7 ставит мат.',story:'Жертву ферзя ради мата конём описал ещё Луис Лусена в 1497 году. Её называют матом Филидора — по имени лучшего игрока XVIII века.'},
+ {r:1550,title:'Партия в опере, 1858',fen:'4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16',ok:['b3b8'],task:'Белые ставят мат в два хода. Найдите первый ход.',best:'Ферзь b8, шах! Конь берёт, и ладья d8 ставит мат.',story:'Пол Морфи сыграл эту партию в ложе парижской оперы против герцога Брауншвейгского и графа Изуара. Её показывают каждому, кто учится развивать фигуры.'},
+ {r:1700,title:'Наследие Филидора',fen:'5rk1/5Npp/8/8/2Q5/8/8/6K1 w - - 0 1',ok:['f7h6'],task:'Мат в три хода. Найдите первый ход.',best:'Конь h6, двойной шах. Затем ферзь g8 и конь f7, мат.',story:'Двойной шах, жертва ферзя и мат конём. Эту трёхходовку разбирают во всех классических сборниках комбинаций.'},
+ {r:1850,title:'Бессмертная партия, 1851',fen:'r1bk2nr/p2p1pNp/n2B4/1p1NP2P/6P1/3P1Q2/P1P1K3/q5b1 w - - 1 22',ok:['f3f6'],task:'Белые ставят мат в два хода. Найдите первый ход.',best:'Ферзь f6, шах! Конь берёт, и слон e7 ставит мат.',story:'Андерсен отдал обе ладьи, слона и ферзя и всё равно поставил мат тремя лёгкими фигурами. Партию сыграли в перерыве первого международного турнира.'},
+ {r:2050,title:'Вечнозелёная партия, 1852',fen:'1r2k1r1/pbppnp1p/1b3P2/8/Q7/B1PB1q2/P4PPP/3R2K1 w - - 0 21',ok:['a4d7'],task:'Белые выигрывают. Найдите первый ход комбинации.',best:'Ферзь берёт d7, шах! После Кр:d7 двойной шах слоном f5, и мат неизбежен.',story:'Андерсен против Дюфрена, Берлин. Вильгельм Стейниц назвал эту партию «вечнозелёной в лавровом венке Андерсена».'},
+ {r:2300,title:'Партия века, 1956',fen:'r3r1k1/pp3pbp/1qp3p1/2B5/2BP2b1/Q1n2N2/P4PPP/3R1K1R b - - 3 17',ok:['g4e6'],task:'Чёрные ходят. Найдите самый сильный ход.',best:'Слон e6!! Чёрные отдают ферзя, но получают за него ладью, двух слонов и пешку и выигрывают.',story:'Тринадцатилетний Бобби Фишер против Дональда Бирна. Журналист Ханс Кмох назвал её «партией века», а через 16 лет Фишер стал чемпионом мира.'}
+];
+var ELO_SCALE=[
+ {r:2882,t:'Магнус Карлсен',d:'Рекорд рейтинга, 2014 год'},
+ {r:2500,t:'Гроссмейстер',d:'Высшее звание ФИДЕ'},
+ {r:2400,t:'Международный мастер',d:'Звание ФИДЕ'},
+ {r:2300,t:'Мастер ФИДЕ',d:'Звание ФИДЕ'},
+ {r:2000,t:'Эксперт',d:'Сильный турнирный игрок'},
+ {r:1600,t:'Клубный игрок',d:'Уверенно играет в турнирах'},
+ {r:1200,t:'Любитель',d:'Знает тактику и основные планы'},
+ {r:800,t:'Новичок',d:'Знает правила и первые маты'}
+];
+var ELO_LEVELS=[
+ {max:800,name:'Новичок',text:'Вы знаете правила и первые маты. Дальше — уроки о фигурах и задачи «Мат в 1 ход».',bot:'easy'},
+ {max:1200,name:'Любитель',text:'Вы видите простую тактику. Решайте задачи на вилки и связки, чтобы замечать их и в партии.',bot:'easy'},
+ {max:1600,name:'Уверенный любитель',text:'Вы находите короткие комбинации. Следующий шаг — мат в 2 хода и разбор великих партий.',bot:'normal'},
+ {max:2000,name:'Клубный игрок',text:'Вы видите жертвы и двойные шахи. Такой уровень обычно у тех, кто ходит в шахматный клуб.',bot:'hard'},
+ {max:2300,name:'Эксперт',text:'Вы находите комбинации из партий чемпионов. Попробуйте обыграть ИИ на уровне «Мастер».',bot:'master'},
+ {max:9999,name:'Уровень мастера',text:'Вы решили даже «партию века». Тест не может оценить точнее: проверьте себя в турнирах.',bot:'master'}
+];
+var BOT_ELO={easy:800,normal:1300,hard:1800,master:2500};
+var eloState={i:0,res:[],sel:null,dests:[],answered:false,fen:null,hl:[]};
+function eloLoad(){try{return JSON.parse(localStorage.getItem(ELO_KEY)||'null');}catch(e){return null;}}
+function eloSave(o){try{localStorage.setItem(ELO_KEY,JSON.stringify(o));}catch(e){} eloRefreshBadges();}
+function eloEstimate(res){
+  var all=res.concat([{r:1000,ok:1},{r:1000,ok:0}]),best=1000,bestL=-1e9;
+  for(var R=200;R<=2800;R+=5){var L=0;for(var i=0;i<all.length;i++){var p=1/(1+Math.pow(10,(all[i].r-R)/400));L+=Math.log(all[i].ok?p:1-p);} if(L>bestL){bestL=L;best=R;}}
+  return Math.round(best/25)*25;
+}
+function eloLevel(r){for(var i=0;i<ELO_LEVELS.length;i++)if(r<ELO_LEVELS[i].max)return ELO_LEVELS[i];return ELO_LEVELS[ELO_LEVELS.length-1];}
+function eloRefreshBadges(){
+  var o=eloLoad();
+  var chip=document.getElementById('elo-chip');
+  if(chip)chip.innerHTML=o?'<span>Ваш рейтинг</span><b>'+o.r+'</b>':'<span>Какой у вас рейтинг?</span><b>Пройти тест</b>';
+  var hl=document.getElementById('home-elo-last');
+  if(hl)hl.innerHTML=o?'Ваш результат: <b>'+o.r+'</b> · '+eloLevel(o.r).name:'';
+}
+function eloScaleHtml(mark){
+  var n=ELO_SCALE.length,h='<div class="elo-scale">';
+  ELO_SCALE.forEach(function(x,k){h+='<div class="elo-scale-row" style="--p:'+(k/(n-1)*100)+'%"><b>'+x.r+'</b><span>'+x.t+'<small>'+x.d+'</small></span></div>';});
+  if(mark){var pos=100;
+    if(mark>=ELO_SCALE[0].r)pos=0;
+    else for(var k=0;k<n-1;k++){var a=ELO_SCALE[k].r,b=ELO_SCALE[k+1].r;if(mark<=a&&mark>=b){pos=(k+(a-mark)/(a-b))/(n-1)*100;break;}}
+    h+='<div class="elo-scale-you" style="--p:'+pos+'%"><i></i>Вы · '+mark+'</div>';}
+  return h+'</div>';
+}
+function eloIntro(){
+  var o=eloLoad();
+  document.getElementById('elo-app').innerHTML='<div class="elo-intro"><div class="elo-card">'+
+   '<h2 class="elo-h">Что такое <em>рейтинг Эло</em></h2>'+
+   '<p>Систему придумал физик и шахматист Арпад Эло. С 1970 года по ней считает рейтинг Международная шахматная федерация ФИДЕ. Чем выше число, тем сильнее игрок: новичок начинает примерно с 800, гроссмейстер играет на 2500.</p>'+
+   '<ul class="elo-rules"><li><b>12</b><span>позиций, от простых к сложным</span></li><li><b>1</b><span>ход в каждой: нажмите на фигуру, потом на поле</span></li><li><b>5</b><span>минут, торопиться не нужно</span></li></ul>'+
+   '<p class="elo-note">Не знаете ответ? Нажмите «Пропустить»: это честнее, чем угадывать, и результат будет точнее.</p>'+
+   '<div class="elo-actions"><button class="btn-primary" onclick="eloStart()">'+(o?'Пройти тест ещё раз':'Начать тест')+'</button>'+(o?'<span class="elo-last">Прошлый результат: <b>'+o.r+'</b></span>':'')+'</div>'+
+   '</div><div class="elo-card elo-card-scale"><h3 class="elo-h3">Шкала мира шахмат</h3>'+eloScaleHtml(o&&o.r)+'</div></div>';
+}
+window.eloStart=function(){eloState={i:0,res:[],sel:null,dests:[],answered:false,hl:[]};eloQuestion();var a=document.getElementById('elo-app');if(a&&a.getBoundingClientRect().top<0)window.scrollTo({top:0,behavior:'smooth'});};
+function eloQuestion(){
+  var q=ELO_TEST[eloState.i]; eloState.fen=q.fen; eloState.sel=null; eloState.dests=[]; eloState.answered=false; eloState.hl=[];
+  var side=q.fen.split(' ')[1]==='w'?'Ход белых':'Ход чёрных';
+  var dots='';for(var k=0;k<ELO_TEST.length;k++){var c=k<eloState.res.length?(eloState.res[k].ok?'ok':'no'):(k===eloState.i?'now':'');dots+='<i class="'+c+'"></i>';}
+  document.getElementById('elo-app').innerHTML='<div class="elo-q">'+
+   '<div class="elo-board-wrap"><div class="elo-board" id="elo-board"></div></div>'+
+   '<div class="elo-card elo-side">'+
+    '<div class="elo-progress"><span>Позиция '+(eloState.i+1)+' из '+ELO_TEST.length+'</span><div class="elo-dots">'+dots+'</div></div>'+
+    '<div class="elo-meta"><span class="elo-turn '+(q.fen.split(' ')[1])+'"><i></i>'+side+'</span><span class="elo-rate">Сложность ≈'+q.r+'</span></div>'+
+    '<h2 class="elo-h">'+q.title+'</h2><p class="elo-task">'+q.task+'</p>'+
+    '<div id="elo-feedback"></div>'+
+    '<div class="elo-actions" id="elo-actions"><button class="prev-btn" onclick="eloAnswer(null)">Пропустить</button></div>'+
+   '</div></div>';
+  eloDraw();
+}
+function eloDraw(){
+  var b=document.getElementById('elo-board'); if(!b)return;
+  var ch=new Chess(eloState.fen), flip=ELO_TEST[eloState.i].fen.split(' ')[1]==='b', h='';
+  for(var r=0;r<8;r++)for(var c=0;c<8;c++){
+    var rr=flip?r:7-r, cc=flip?7-c:c, sq=FL[cc]+(rr+1), light=(rr+cc)%2===1, p=ch.get(sq);
+    var cls='elo-sq '+(light?'l':'d');
+    if(eloState.sel===sq)cls+=' sel'; if(eloState.hl.indexOf(sq)>-1)cls+=' hl';
+    if(!eloState.answered&&p&&p.color===ch.turn())cls+=' own';
+    var inner='';
+    if(eloState.dests.indexOf(sq)>-1)inner+='<i class="'+(p?'cap':'dot')+'"></i>';
+    if(p)inner+='<span class="piece '+(p.color==='w'?'pw':'pb')+'">'+PC[p.color==='w'?p.type.toUpperCase():p.type]+'</span>';
+    if(c===0)inner+='<em class="rk">'+(rr+1)+'</em>'; if(r===7)inner+='<em class="fl">'+FL[cc]+'</em>';
+    h+='<div class="'+cls+'" data-sq="'+sq+'">'+inner+'</div>';
+  }
+  b.innerHTML=h;
+}
+document.addEventListener('click',function(e){
+  var cell=e.target.closest&&e.target.closest('.elo-sq'); if(!cell||eloState.answered)return;
+  var sq=cell.dataset.sq, ch=new Chess(eloState.fen), p=ch.get(sq);
+  if(eloState.sel&&eloState.dests.indexOf(sq)>-1){eloAnswer(eloState.sel+sq);return;}
+  if(p&&p.color===ch.turn()){eloState.sel=sq;eloState.dests=ch.moves({square:sq,verbose:true}).map(function(m){return m.to;});}
+  else{eloState.sel=null;eloState.dests=[];}
+  eloDraw();
+});
+window.eloAnswer=function(mv){
+  if(eloState.answered)return; var q=ELO_TEST[eloState.i], ch=new Chess(q.fen), ok=false;
+  if(mv){var m=ch.move({from:mv.slice(0,2),to:mv.slice(2,4),promotion:'q'}); ok=q.ok.indexOf(mv)>-1||(m&&ch.in_checkmate());}
+  eloState.answered=true; eloState.res.push({r:q.r,ok:ok?1:0});
+  var show=ok?mv:q.ok[0], c2=new Chess(q.fen); c2.move({from:show.slice(0,2),to:show.slice(2,4),promotion:'q'});
+  eloState.fen=c2.fen(); eloState.sel=null; eloState.dests=[]; eloState.hl=[show.slice(0,2),show.slice(2,4)];
+  eloDraw();
+  document.getElementById('elo-feedback').innerHTML='<div class="elo-fb '+(ok?'ok':'no')+'"><b>'+(ok?'Верно!':(mv?'Не тот ход':'Ответ'))+'</b><p>'+q.best+'</p></div><p class="elo-story">'+q.story+'</p>';
+  var last=eloState.i===ELO_TEST.length-1;
+  document.getElementById('elo-actions').innerHTML='<button class="btn-primary" onclick="eloNext()">'+(last?'Узнать результат':'Следующая позиция')+'</button>';
+  if(ok&&q.r>=1450)fireworks(1);
+};
+window.eloNext=function(){eloState.i++; if(eloState.i<ELO_TEST.length)eloQuestion(); else eloResult();};
+function eloResult(){
+  var r=eloEstimate(eloState.res), lv=eloLevel(r), solved=eloState.res.filter(function(x){return x.ok;}).length;
+  var prev=eloLoad(); eloSave({r:r,date:Date.now(),solved:solved});
+  var list='';ELO_TEST.forEach(function(q,k){var ok=eloState.res[k]&&eloState.res[k].ok;list+='<li class="'+(ok?'ok':'no')+'"><i>'+(ok?'&#10003;':'&#8211;')+'</i><span>'+q.title+'</span><b>'+q.r+'</b></li>';});
+  var botName={easy:'Лёгкий',normal:'Средний',hard:'Сложный',master:'Мастер'}[lv.bot];
+  document.getElementById('elo-app').innerHTML='<div class="elo-intro"><div class="elo-card elo-result">'+
+   '<div class="elo-big"><small>Ваш рейтинг</small><b>'+r+'</b><span>'+lv.name+'</span></div>'+
+   '<p>'+lv.text+'</p>'+
+   '<p class="elo-note">Решено '+solved+' из '+ELO_TEST.length+'.'+(prev?' Прошлый результат: '+prev.r+'.':'')+' Оценка примерная: официальный рейтинг ФИДЕ дают только за турнирные партии. Дальше он будет меняться после ваших партий с ИИ.</p>'+
+   '<div class="elo-actions"><button class="btn-primary" onclick="eloPlay(\''+lv.bot+'\')">Сыграть с ИИ · '+botName+'</button><button class="prev-btn" onclick="eloStart()">Пройти ещё раз</button></div>'+
+   '<ul class="elo-list">'+list+'</ul>'+
+   '</div><div class="elo-card elo-card-scale"><h3 class="elo-h3">Где вы на шкале</h3>'+eloScaleHtml(r)+'</div></div>';
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(r>=1600)fireworks(r>=2000?3:2);
+}
+window.eloPlay=function(bot){var s=document.getElementById('difficulty-select'); if(s)s.value=bot; showPage('play');};
+function eloAfterGame(score){
+  var o=eloLoad(); if(!o)return null;
+  var d=document.getElementById('difficulty-select'), opp=BOT_ELO[d?d.value:'normal']||1300;
+  var exp=1/(1+Math.pow(10,(opp-o.r)/400)), delta=Math.round(32*(score-exp));
+  o.r=Math.max(100,o.r+delta); o.games=(o.games||0)+1; eloSave(o); return {r:o.r,delta:delta};
+}
+eloIntro(); eloRefreshBadges();
+window.eloShow=function(){if(!eloState.res.length||eloState.res.length===ELO_TEST.length&&!document.querySelector('.elo-q'))eloIntro();};
+
 function hintsOn(){var h=document.getElementById('hint-toggle'); return !h||h.checked;}
 function updateCoach(afterHumanMove){
   var card=document.getElementById('coach-card');
@@ -2486,7 +2820,7 @@ var PUZZLES=[
 {id:'fork',title:'Двойной удар',icon:'&#9822;',desc:'Атакуй две цели одновременно',problems:[
   {title:'Вилка конём: король и ладья',text:'Белые ходят. Найди ход конём, который атакует сразу две фигуры.',fen:'r7/8/8/3k4/2N5/8/8/4K3 w - - 0 1',from:'c4',to:'b6',hint:'Конь с c4 может прыгнуть на b6.',success:'Nb6+! Конь атакует короля d5 и ладью a8.'},
   {title:'Пешечная вилка',text:'Белые ходят. Пешка может атаковать две фигуры.',fen:'8/8/8/1r1b4/8/2P5/8/4K3 w - - 0 1',from:'c3',to:'c4',hint:'Пешка идёт вперёд и начинает бить по двум диагоналям.',success:'c4! Пешка атакует ладью b5 и слона d5.'},
-  {title:'Конь форкает ферзя и ладью',text:'Белые ходят. Найди вилку конём.',fen:'r3N2k/8/8/1q6/8/8/8/4K3 w - - 0 1',from:'e8',to:'c7',hint:'С c7 конь бьёт и a8, и b5.',success:'Nc7+! Конь атакует ладью a8 и ферзя b5.'}
+  {title:'Конь форкает ферзя и ладью',text:'Белые ходят. Найди вилку конём.',fen:'r3N2k/8/8/1q6/8/8/8/4K3 w - - 0 1',from:'e8',to:'c7',hint:'С c7 конь бьёт и a8, и b5.',success:'Nc7! Конь атакует ладью a8 и ферзя b5.'}
 ]},
 {id:'pin',title:'Связка',icon:'&#9821;',desc:'Используй фигуру, которая не может уйти',problems:[
   {title:'Слон берёт связанного коня',text:'Белые ходят. Чёрный конь связан с королём.',fen:'4k3/8/2n5/1B6/8/8/8/4K3 w - - 0 1',from:'b5',to:'c6',hint:'Конь c6 стоит на линии между слоном и королём e8.',success:'Bxc6+! Конь был связан и не мог нормально уйти.'},
@@ -2523,7 +2857,7 @@ var PUZZLES=[
 var pzCourse=null, pzIdx=0, pzSolved=false, pzSelSq=null, pzLegal=[], pzFen=null, pzLeft=1, pzBusy=false;
 function pzMateIn(ch,n){var ms=ch.moves({verbose:true});for(var i=0;i<ms.length;i++){ch.move(ms[i]);var ok=ch.in_checkmate()||(n>1&&pzForces(ch,n-1));ch.undo();if(ok)return ms[i];}return null;}
 function pzForces(ch,n){if(ch.game_over())return ch.in_checkmate();var rs=ch.moves({verbose:true});for(var j=0;j<rs.length;j++){ch.move(rs[j]);var ok=!!pzMateIn(ch,n);ch.undo();if(!ok)return false;}return true;}
-function pzCorrect(p,ch,from,to){if(!p.mate)return from===p.from&&to===p.to;return ch.in_checkmate()||(pzLeft>1&&pzForces(ch,pzLeft-1));}
+function pzCorrect(p,ch,from,to){if(!p.mate)return (from===p.from&&to===p.to)||ch.in_checkmate();return ch.in_checkmate()||(pzLeft>1&&pzForces(ch,pzLeft-1));}
 function pzHintMove(p){if(!p.mate||pzLeft===p.mate)return {from:p.from,to:p.to};var m=pzMateIn(new Chess(pzFen),pzLeft);return m||{from:p.from,to:p.to};}
 
 function loadPuzzleSet(id){
@@ -2669,6 +3003,7 @@ function onPzClick(){
     }
     /* CORRECT */
     pzSolved=true;
+    fireworks(chessPos.in_checkmate()?2:1);
     renderPzBoard(chessPos.fen(),[],[],null,[],false);
     /* Flash green on dest */
     var destCell=document.querySelector('#pz-board-grid .bsq[data-sq="'+sq+'"]');
