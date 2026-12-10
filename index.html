@@ -2,7 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F6F1E7">
 <title>Шахматная академия — уроки, задачи и игра с ИИ-тренером</title>
 <meta name="description" content="Учитесь играть в шахматы на живой доске: интерактивные уроки, тактические задачи, теория и партии против ИИ-тренера, который разбирает каждый ход.">
 <meta name="theme-color" content="#173F31">
@@ -1016,6 +1017,35 @@ html[data-theme="dark"] .history-note{border-color:#3A3020}
 .course-card.lz-rec{border-color:var(--brass)!important;box-shadow:0 0 0 1px var(--brass),var(--sh-1)}
 .course-card{position:relative}
 .lz-tag{position:absolute;top:12px;right:12px;padding:3px 10px;border-radius:999px;background:var(--brass-soft);color:var(--brass-2);font-size:var(--t-sm);font-weight:600}
+/* ═════════ ПРЕВРАЩЕНИЕ ПЕШКИ, ЗАМЕТКА О НАСТРОЙКАХ ═════════ */
+.promo-pick{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:16px;border-radius:var(--r-lg);background:var(--paper);border:1px solid var(--line-2);box-shadow:var(--sh-2);width:min(300px,90%)}
+.promo-pick p{width:100%;text-align:center;margin:0 0 4px;font-weight:600;color:var(--ink)}
+.promo-pick button{width:56px;height:56px;border-radius:12px;border:1.5px solid var(--line-2);background:var(--paper-2);cursor:pointer;display:grid;place-items:center;font-size:36px;line-height:1}
+.promo-pick button:hover,.promo-pick button:focus-visible{border-color:var(--green);outline:none}
+.settings-note{margin:var(--s2) 0 0;font-size:var(--t-sm);color:var(--muted)}
+select:disabled{opacity:.6;cursor:not-allowed}
+/* ═════════ ПРАВКИ ПО РАЗБОРУ: ШАПКА, КОНТРАСТ, РИТМ ═════════ */
+/* Шапка непрозрачная и закрывает область выреза на iPhone */
+.topbar{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;padding-top:env(safe-area-inset-top);height:calc(64px + env(safe-area-inset-top));padding-left:max(20px,env(safe-area-inset-left),calc((100vw - 1160px)/2));padding-right:max(20px,env(safe-area-inset-right),calc((100vw - 1160px)/2))}
+html[data-theme="dark"] .topbar{background:var(--bg)}
+@media(max-width:760px){.topbar{height:calc(58px + env(safe-area-inset-top));padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}}
+/* Нижнее меню не заезжает на полоску «Домой» */
+@media(max-width:760px){.mobile-nav{bottom:calc(10px + env(safe-area-inset-bottom));left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right))}body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
+/* Латунные кнопки: тёмная латунь, белый текст читается (контраст 5,5:1) */
+:root{--brass-btn:#8C6123}
+.hero-play-btn,.btn-primary,.primary-game-btn,.hero-pill b{background:var(--brass-btn)}
+.hero-play-btn:hover,.btn-primary:hover,.primary-game-btn:hover{background:#7A5420}
+/* Рамка доски снаружи клеток, чтобы клетки были ровно заданного размера */
+.board-grid,.game-board{box-sizing:content-box}
+/* Заголовки: спокойнее межстрочный интервал */
+.hero-title{font-size:clamp(44px,5.4vw,68px);line-height:1.08}
+.page-head h1{font-size:clamp(36px,4.2vw,54px);line-height:1.1}
+/* Основной текст карточек, терминов и тренера крупнее */
+.cc-desc,.home-action-card span,.road-step span,.term-def,.theory-picture-card span,.coach-line,.game-status{font-size:15px}
+@media(min-width:761px){.cc-desc,.term-def,.coach-line{font-size:16px}}
+.home-block{margin-top:64px}
+.section-title,.cta-band h2,.play-head h1{font-size:clamp(31px,3.4vw,44px);line-height:1.12}
+@media(max-width:760px){.home-block{margin-top:44px}}
 </style>
 </head>
 <body>
@@ -1050,7 +1080,7 @@ html[data-theme="dark"] .history-note{border-color:#3A3020}
       <div>
         <button class="hero-pill" onclick="showPage('play')"><b>Новое</b> ИИ-тренер разбирает каждый ход <span class="pill-go">Попробовать</span></button>
         <h1 class="hero-title">Научитесь играть в шахматы <em>с тренером,</em> который видит каждый ход</h1>
-        <p class="hero-sub">Интерактивные уроки на живой доске, тактические задачи и партии против ИИ, который объясняет ошибки и подсказывает лучший план.</p>
+        <p class="hero-sub">Интерактивные уроки на живой доске, тактические задачи и партии против ИИ, который объясняет ошибки и рекомендует ход.</p>
         <div class="home-hero-actions">
           <button class="hero-play-btn" onclick="showPage('lessons')">Начать первый урок</button>
           <button class="hero-secondary-btn" onclick="showPage('play')">&#9822; Сыграть с ИИ</button>
@@ -1058,7 +1088,7 @@ html[data-theme="dark"] .history-note{border-color:#3A3020}
         <div class="hero-stats">
           <div><strong>7</strong><span>курсов</span></div>
           <div><strong id="stat-puzzles">19</strong><span>задач</span></div>
-          <div><strong>9</strong><span>тем теории</span></div>
+          <div><strong>8</strong><span>тем теории</span></div>
           <div><strong>4</strong><span>уровня ИИ</span></div>
         </div>
       </div>
@@ -1066,7 +1096,7 @@ html[data-theme="dark"] .history-note{border-color:#3A3020}
         <div class="hero-board-frame">
           <div class="opening-board hero-board" data-fen="r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R"></div>
         </div>
-        <div class="hero-float f2"><i>&#128161;</i><div><strong>Лучший план: 0-0</strong><span>король в безопасности</span></div></div>
+        <div class="hero-float f2"><i>&#128161;</i><div><strong>Рекомендуемый ход: 0-0</strong><span>король в безопасности</span></div></div>
         <div class="hero-float f1"><i>&#10003;</i><div><strong>Отличный ход!</strong><span>слон смотрит на f7</span></div></div>
       </div>
     </div>
@@ -1115,7 +1145,7 @@ html[data-theme="dark"] .history-note{border-color:#3A3020}
       <h2 class="section-title">Частые <em>вопросы</em></h2>
       <div class="faq">
         <details open><summary>Мне нужно регистрироваться?</summary><p>Нет. Открыли страницу и сразу учитесь: уроки, задачи и игра доступны без аккаунта.</p></details>
-        <details><summary>Насколько силён ИИ?</summary><p>Примерная сила уровней по шкале Эло: лёгкий ≈800, средний ≈1300, сложный ≈1800, «Мастер» 2500+. На уровне «Мастер» ИИ играет как сильный мастер: обыграть его очень непросто. На лёгком уровне он нарочно допускает ошибки, чтобы новичку было интересно. Без интернета включается простой режим: соперник слабее, но играть можно.</p></details>
+        <details><summary>Насколько силён ИИ?</summary><p>Точной силы уровней по шкале Эло мы не указываем: она зависит от устройства и не измерялась в партиях с людьми. На уровне «Мастер» ИИ играет как сильный мастер: обыграть его очень непросто. На лёгком уровне он нарочно допускает ошибки, чтобы новичку было интересно. Если шахматная программа не загрузится, включится встроенный режим: соперник слабее, а подсказки проще.</p></details>
         <details><summary>Подойдёт ли ребёнку?</summary><p>Да. Уроки короткие, с подсказками и стрелками на доске, а тренер объясняет ходы простыми словами.</p></details>
         <details><summary>Я совсем не умею играть. С чего начать?</summary><p>С курса «Король» в разделе «Уроки», затем по порядку все фигуры. После этого переходите к задачам «Мат в 1 ход» и первой партии на лёгком уровне.</p></details>
       </div>
@@ -1126,7 +1156,7 @@ html[data-theme="dark"] .history-note{border-color:#3A3020}
         <div class="elo-promo-text">
           <div class="section-kicker">Тест на пять минут</div>
           <h2 class="section-title">Какой у вас <em>рейтинг</em>?</h2>
-          <p class="section-lead">Двенадцать позиций: от первых матов из учебника до комбинаций Морфи, Андерсена и Фишера. По ответам посчитаем ваш рейтинг по шкале Эло, той же, по которой играют все шахматисты мира.</p>
+          <p class="section-lead">Двенадцать позиций: от первых матов из учебника до комбинаций Морфи, Андерсена и Фишера. По ответам оценим ваш примерный рейтинг по шкале Эло. Это ориентир для выбора задач, а не официальный рейтинг.</p>
           <div class="elo-promo-actions"><button class="btn-primary" onclick="showPage('elo')">Узнать свой рейтинг</button><span class="elo-last" id="home-elo-last"></span></div>
         </div>
         <ol class="elo-ladder" aria-label="Шкала рейтинга Эло">
@@ -1142,7 +1172,7 @@ html[data-theme="dark"] .history-note{border-color:#3A3020}
     </section>
 
     <section class="cta-band">
-      <div><h2>Первая партия <em>через десять минут</em></h2><p>Пройдите урок о короле, решите одну задачу и сыграйте с ИИ на лёгком уровне. Тренер будет рядом.</p></div>
+      <div><h2>Первая партия <em>с подсказками</em></h2><p>Пройдите уроки о фигурах, решите пару задач и сыграйте с ИИ на лёгком уровне. Тренер подскажет ход и предупредит об угрозах.</p></div>
       <button class="btn-primary" onclick="showPage('lessons')">Начать первый урок</button>
     </section>
   </div>
@@ -1303,7 +1333,7 @@ html[data-theme="dark"] .history-note{border-color:#3A3020}
   <div class="sub-section on" id="s-rules">
     <div class="th-block">
       <div class="th-title">Цель игры</div>
-      <div class="th-text">Цель шахмат — поставить <strong>мат</strong> королю соперника. Мат — это когда король находится под атакой (шах) и не может никуда уйти. Партия также заканчивается ничьёй при пате, троекратном повторении позиции или нехватке материала для мата.</div>
+      <div class="th-text">Цель шахмат — поставить <strong>мат</strong> королю соперника. Мат — это шах, от которого нет ни одной законной защиты. Партия может закончиться и вничью: при пате, по соглашению игроков, при повторении позиции или когда ни у кого не осталось сил для мата.</div>
     </div>
     <div class="th-grid2">
       <div class="th-block">
@@ -1326,20 +1356,20 @@ html[data-theme="dark"] .history-note{border-color:#3A3020}
     <div class="th-grid2">
       <div class="th-block">
         <div class="th-title">&#9874; Рокировка</div>
-        <div class="th-text">Особый ход: король перемещается на 2 поля к ладье, ладья перепрыгивает через него. Возможна только если: король и ладья ещё не ходили, между ними нет фигур, король не находится под шахом и не проходит через атакованное поле.</div>
+        <div class="th-text">Особый ход: король перемещается на 2 поля к ладье, а ладья перепрыгивает через него и встаёт рядом. Рокировка возможна, только если король и эта ладья ещё не ходили, между ними нет фигур, король не под шахом, не проходит через атакованное поле и не встаёт под шах.</div>
       </div>
       <div class="th-block">
         <div class="th-title">&#9823; Превращение пешки</div>
-        <div class="th-text">Когда пешка достигает последней горизонтали (8-я для белых, 1-я для чёрных) — она обязана превратиться в любую фигуру: ферзя, ладью, слона или коня. Обычно выбирают ферзя — сильнейшую фигуру.</div>
+        <div class="th-text">Когда пешка достигает последней горизонтали (8-й для белых, 1-й для чёрных), она обязана превратиться в ферзя, ладью, слона или коня своего цвета. Обычно выбирают ферзя — сильнейшую фигуру.</div>
       </div>
     </div>
     <div class="th-block">
       <div class="th-title">&#8760; Пат и ничья</div>
-      <div class="th-text">Партия может закончиться ничьёй:<br><br>
+      <div class="th-text">Партия может закончиться ничьёй. В партиях с ИИ на этом сайте ничья по повторению и по правилу 50 ходов засчитывается сразу, без требования:<br><br>
       <strong>Пат</strong> — у игрока нет ни одного хода, но его король не под шахом. Бывает как неожиданный спасательный круг!<br>
       <strong>Соглашение на ничью</strong> — оба игрока договариваются.<br>
-      <strong>Троекратное повторение</strong> — одна и та же позиция повторяется три раза.<br>
-      <strong>Правило 50 ходов</strong> — 50 ходов без взятия и без хода пешкой.<br>
+      <strong>Троекратное повторение</strong> — одна и та же позиция с той же очередью хода возникла три раза. В турнире ничью нужно потребовать, а после пятого повторения она наступает сама.<br>
+      <strong>Правило 50 ходов</strong> — 50 ходов каждой стороны без взятий и ходов пешкой. Ничью можно потребовать, а после 75 ходов она наступает сама.<br>
       <strong>Нехватка материала</strong> — ни у одного нет сил для мата (например, только два короля).</div>
     </div>
   </div>
@@ -1351,7 +1381,7 @@ html[data-theme="dark"] .history-note{border-color:#3A3020}
       <div class="term-card"><div class="term-word">Мат</div><div class="term-def">Шах, от которого невозможно спастись. Конец игры — тот, чей король получил мат, проигрывает.</div></div>
       <div class="term-card"><div class="term-word">Пат</div><div class="term-def">Положение, когда у игрока нет ни одного хода, но его король не под шахом. Ничья!</div></div>
       <div class="term-card"><div class="term-word">Рокировка</div><div class="term-def">Особый ход короля и ладьи. Короткая рокировка записывается 0-0 (в сторону королевского фланга), длинная — 0-0-0 (в сторону ферзевого).</div></div>
-      <div class="term-card"><div class="term-word">Вилка</div><div class="term-def">Тактический приём: одна фигура атакует сразу двух соперников одновременно. Соперник успевает спасти только одну.</div></div>
+      <div class="term-card"><div class="term-word">Вилка</div><div class="term-def">Тактический приём: одна фигура нападает сразу на две фигуры соперника. Часто соперник успевает спасти только одну.</div></div>
       <div class="term-card"><div class="term-word">Связка</div><div class="term-def">Фигура «прикована» к месту — если она уйдёт, то откроет под удар более ценную фигуру (обычно короля) позади себя.</div></div>
       <div class="term-card"><div class="term-word">Открытый шах</div><div class="term-def">Одна фигура уходит и одновременно «открывает» атаку другой фигуры на короля. Двойной шах — обе фигуры дают шах.</div></div>
       <div class="term-card"><div class="term-word">Гамбит</div><div class="term-def">Жертва пешки (или фигуры) в дебюте в обмен на развитие, инициативу или атаку. Например: Ферзевый гамбит — 1.d4 d5 2.c4.</div></div>
@@ -1360,12 +1390,12 @@ html[data-theme="dark"] .history-note{border-color:#3A3020}
       <div class="term-card"><div class="term-word">Эндшпиль</div><div class="term-def">Окончание партии с малым числом фигур. Король становится активной силой. Проходные пешки решают исход.</div></div>
       <div class="term-card"><div class="term-word">Темп</div><div class="term-def">Ход в шахматах. «Потерять темп» — сделать бесполезный ход. «Выиграть темп» — заставить соперника тратить ход на защиту.</div></div>
       <div class="term-card"><div class="term-word">Инициатива</div><div class="term-def">Когда вы постоянно угрожаете, а соперник вынужден только защищаться. Инициатива часто важнее материала!</div></div>
-      <div class="term-card"><div class="term-word">Развитие</div><div class="term-def">Вывод фигур с начальных позиций на активные поля. В дебюте каждый ход должен развивать новую фигуру.</div></div>
-      <div class="term-card"><div class="term-word">Центр</div><div class="term-def">Поля e4, e5, d4, d5 — стратегическое сердце доски. Фигуры в центре контролируют вдвое больше полей, чем на краях.</div></div>
+      <div class="term-card"><div class="term-word">Развитие</div><div class="term-def">Вывод фигур с начальных позиций на активные поля. В дебюте старайтесь каждым ходом вводить в игру новую фигуру, если нет срочной угрозы.</div></div>
+      <div class="term-card"><div class="term-word">Центр</div><div class="term-def">Поля e4, e5, d4, d5 — стратегическое сердце доски. Фигуры в центре обычно держат под ударом больше полей, чем на краю.</div></div>
       <div class="term-card"><div class="term-word">Проходная пешка</div><div class="term-def">Пешка, на пути которой нет вражеских пешек ни на своей, ни на соседних вертикалях. Стремится стать ферзём!</div></div>
       <div class="term-card"><div class="term-word">Открытая вертикаль</div><div class="term-def">Вертикаль, на которой нет пешек. Лучшее место для ладей — там они максимально активны и могут давить на всю линию.</div></div>
-      <div class="term-card"><div class="term-word">Превращение</div><div class="term-def">Когда пешка доходит до последней горизонтали — она превращается в любую фигуру. Обычно выбирают ферзя.</div></div>
-      <div class="term-card"><div class="term-word">Взятие на проходе</div><div class="term-def">Если пешка прыгнула с 2 на 4 ряд мимо атакованного поля, соперник может взять её «на проходе» — как будто она прошла только одно поле. Только немедленно после хода!</div></div>
+      <div class="term-card"><div class="term-word">Превращение</div><div class="term-def">Когда пешка доходит до последней горизонтали, она превращается в ферзя, ладью, слона или коня. Обычно выбирают ферзя.</div></div>
+      <div class="term-card"><div class="term-word">Взятие на проходе</div><div class="term-def">Если пешка с начальной позиции пошла сразу на два поля и миновала поле, которое бьёт пешка соперника, её можно взять «на проходе», как будто она сделала один шаг. Только сразу, следующим ходом!</div></div>
       <div class="term-card"><div class="term-word">Нотация</div><div class="term-def">Запись ходов. Буквы фигур: Кр — король, Ф — ферзь, Л — ладья, С — слон, К — конь, у пешки буквы нет. e4 — пешка пошла на e4, Кf3 — конь на f3, С:c6 — слон берёт на c6, 0-0 — рокировка, + — шах, # — мат.</div></div>
     </div>
   </div>
@@ -1399,8 +1429,8 @@ html[data-theme="dark"] .history-note{border-color:#3A3020}
         <div class="phase-name">&#9820; Дебют — первые 10–15 ходов</div>
         <div class="phase-desc">Фундамент всей партии. В дебюте закладывается структура, от которой зависит середина игры.</div>
         <div class="phase-rules">
-          <div class="pr-item"><span class="pr-icon">&#10003;</span><div><strong>Занимайте центр.</strong> Ставьте пешки и фигуры так, чтобы контролировать поля e4, e5, d4, d5. Центральные фигуры атакуют вдвое больше полей.</div></div>
-          <div class="pr-item"><span class="pr-icon">&#10003;</span><div><strong>Развивайте фигуры.</strong> Каждый ход — новая фигура. Не ходите одной фигурой дважды без острой необходимости. Цель: вывести коней и слонов до рокировки.</div></div>
+          <div class="pr-item"><span class="pr-icon">&#10003;</span><div><strong>Занимайте центр.</strong> Ставьте пешки и фигуры так, чтобы контролировать поля e4, e5, d4, d5. Из центра фигуры обычно держат больше полей.</div></div>
+          <div class="pr-item"><span class="pr-icon">&#10003;</span><div><strong>Развивайте фигуры.</strong> Старайтесь каждым ходом выводить новую фигуру и не ходить одной фигурой дважды без необходимости. Цель: вывести коней и слонов до рокировки.</div></div>
           <div class="pr-item"><span class="pr-icon">&#10003;</span><div><strong>Рокируйтесь.</strong> Король в центре — мишень. Сделайте рокировку в первые 10 ходов, а затем включите в игру ладью.</div></div>
           <div class="pr-item"><span class="pr-icon">&#10007;</span><div><strong>Не выводите ферзя рано.</strong> Ферзя легко прогнать с темпом, и вы теряете ходы развития.</div></div>
           <div class="pr-item"><span class="pr-icon">&#10007;</span><div><strong>Не делайте много пешечных ходов.</strong> Каждый лишний ход пешкой в дебюте — это ход, которого не хватит фигурам.</div></div>
@@ -1465,7 +1495,7 @@ html[data-theme="dark"] .history-note{border-color:#3A3020}
       <div class="op-card opening-with-image"><div class="op-diagram-wrap"><div class="diagram-caption">Пешка a4 и квадрат a4–d1</div><div class="opening-board" data-fen="8/8/8/8/p7/8/8/6K1"></div></div><div class="op-copy"><div class="op-head"><span class="op-moves">Правило квадрата</span></div><div class="op-title">Правило квадрата</div><div class="op-text">Мысленно нарисуйте квадрат от пешки до поля превращения. Если король может зайти в этот квадрат своим ходом, он догонит пешку. Здесь квадрат a4–d4–d1–a1, а король g1 слишком далеко: при ходе чёрных пешка проходит в ферзи.</div></div></div>
     </div>
     <div class="th-grid2" style="margin-top:16px">
-      <div class="th-block"><div class="th-title">Король — боевая фигура</div><div class="th-text">Когда ферзи разменяны, король больше не боится матов. Ведите его в центр и вперёд, к пешкам: в эндшпиле он стоит примерно как лёгкая фигура.</div></div>
+      <div class="th-block"><div class="th-title">Король — боевая фигура</div><div class="th-text">Когда ферзи разменяны, опасность мата обычно становится намного меньше. Ведите его в центр и вперёд, к пешкам: в эндшпиле он стоит примерно как лёгкая фигура.</div></div>
       <div class="th-block"><div class="th-title">Ладьи — за проходными</div><div class="th-text">Ставьте ладью позади своей проходной пешки: чем дальше пешка идёт, тем активнее становится ладья. Чужую проходную тоже держите сзади.</div></div>
     </div>
   </div>
@@ -1521,14 +1551,14 @@ html[data-theme="dark"] .history-note{border-color:#3A3020}
 <div id="p-history" class="page">
   <div class="page-head" data-glyph="&#9818;"><div class="section-kicker">Полторы тысячи лет</div><h1>История <em>шахмат</em></h1><p>Короткая история игры: только события, которые изменили сами шахматы или то, как в них играют сегодня.</p></div>
   <div class="history-note"><h2 class="elo-h">Как мы выбирали <em>события</em></h2><p>В истории шахмат тысячи имён и дат. Мы оставили только те, что видны в каждой вашей партии: правила, по которым ходят фигуры, сами фигуры, звания и рейтинг, а ещё людей, чьи партии до сих пор разбирают в учебниках. Под каждым событием сказано, что именно оно изменило.</p></div>
-  <section class="piece-origins"><h2 class="section-title">Откуда названия <em>фигур</em></h2><p class="section-lead">Фигуры пришли из индийской армии, прошли через персидский двор и только потом попали в Европу и на Русь. Поэтому у нас они называются не так, как в Европе.</p><div class="origins-grid"><div class="origin-card"><div class="origin-glyph">&#9818;</div><div><div class="origin-name">Король <span>от персидского «шах»</span></div><p>В Персии короля называли «шах». Отсюда и шах, и мат: «шах мат» значит «королю некуда деться». Король ходил на одно поле с самого начала, и его ход почти не изменился.</p></div></div><div class="origin-card"><div class="origin-glyph">&#9819;</div><div><div class="origin-name">Ферзь <span>от персидского «фарзин», советник</span></div><p>Сначала это был советник правителя, который ходил на одно поле по диагонали и считался одной из самых слабых фигур. Около 1475 года в Испании он стал сильнейшей. В Европе его зовут королевой, а у нас сохранилось восточное имя.</p></div></div><div class="origin-card"><div class="origin-glyph">&#9820;</div><div><div class="origin-name">Ладья <span>от боевой колесницы</span></div><p>В Индии это была колесница, в Персии её называли «рух». Русское «ладья», то есть лодка, вероятно, появилось из-за похожего силуэта фигуры. Ход ладьи не менялся с древности.</p></div></div><div class="origin-card"><div class="origin-glyph">&#9821;</div><div><div class="origin-name">Слон <span>от боевого слона</span></div><p>В Индии и Персии слон прыгал через одно поле по диагонали и был очень слабым. Дальнобойным он стал вместе с ферзём в XV веке. В Англии его называют епископом, во Франции шутом, а у нас он остался слоном.</p></div></div><div class="origin-card"><div class="origin-glyph">&#9822;</div><div><div class="origin-name">Конь <span>от конницы</span></div><p>Единственная фигура, которая перепрыгивает через другие. Ход «буквой Г» остался таким же, как полторы тысячи лет назад: из всех фигур конь изменился меньше всего.</p></div></div><div class="origin-card"><div class="origin-glyph">&#9823;</div><div><div class="origin-name">Пешка <span>от пехоты</span></div><p>Пехотинцы армии. Первый ход на два поля и взятие на проходе появились в Европе в позднем Средневековье, чтобы игра шла быстрее. Пешка, дошедшая до края доски, становится любой фигурой.</p></div></div></div></section>
+  <section class="piece-origins"><h2 class="section-title">Откуда названия <em>фигур</em></h2><p class="section-lead">Фигуры пришли из индийской армии, прошли через персидский двор и только потом попали в Европу и на Русь. Поэтому у нас они называются не так, как в Европе.</p><div class="origins-grid"><div class="origin-card"><div class="origin-glyph">&#9818;</div><div><div class="origin-name">Король <span>от персидского «шах»</span></div><p>В Персии короля называли «шах». Отсюда и шах, и мат: выражение «шах мат» обычно переводят как «король беспомощен». Король ходил на одно поле с самого начала, и его ход почти не изменился.</p></div></div><div class="origin-card"><div class="origin-glyph">&#9819;</div><div><div class="origin-name">Ферзь <span>от персидского «фарзин», советник</span></div><p>Сначала это был советник правителя, который ходил на одно поле по диагонали и считался одной из самых слабых фигур. Около 1475 года в Испании он стал сильнейшей. В Европе его зовут королевой, а у нас сохранилось восточное имя.</p></div></div><div class="origin-card"><div class="origin-glyph">&#9820;</div><div><div class="origin-name">Ладья <span>от боевой колесницы</span></div><p>В Индии это была колесница, в Персии её называли «рух». Русское «ладья», то есть лодка, вероятно, появилось из-за похожего силуэта фигуры. Ход ладьи не менялся с древности.</p></div></div><div class="origin-card"><div class="origin-glyph">&#9821;</div><div><div class="origin-name">Слон <span>от боевого слона</span></div><p>В Индии и Персии слон прыгал через одно поле по диагонали и был очень слабым. Дальнобойным он стал вместе с ферзём в XV веке. В Англии его называют епископом, во Франции шутом, а у нас он остался слоном.</p></div></div><div class="origin-card"><div class="origin-glyph">&#9822;</div><div><div class="origin-name">Конь <span>от конницы</span></div><p>Единственная фигура, которая перепрыгивает через другие. Ход «буквой Г» остался таким же, как полторы тысячи лет назад: из всех фигур конь изменился меньше всего.</p></div></div><div class="origin-card"><div class="origin-glyph">&#9823;</div><div><div class="origin-name">Пешка <span>от пехоты</span></div><p>Пехотинцы армии. Первый ход на два поля и взятие на проходе появились в Европе в позднем Средневековье, чтобы игра шла быстрее. Пешка, дошедшая до края доски, становится любой фигурой.</p></div></div></div></section>
   <h2 class="section-title" style="margin-top:56px">Хронология</h2>
   <div class="timeline">
     <div class="tl-sec"><span>I</span><h3>Рождение игры</h3><small>VI–XV века</small></div>
     <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">VI век</div><div class="tl-era">Индия</div><div class="tl-title">Чатуранга</div><div class="tl-text">«Чатуранга» значит «четыре рода войск»: пехота, конница, слоны и колесницы. Две армии сходились на доске 8×8, и главную фигуру нужно было поймать.</div><div class="tl-why"><b>Что изменилось.</b> Появилась сама идея шахмат. Из четырёх родов войск выросли пешка, конь, слон и ладья.</div></div>
     <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">VII век</div><div class="tl-era">Персия</div><div class="tl-title">Шатрандж</div><div class="tl-text">Из Индии игра попала в Персию, а затем в арабский мир. Здесь появились слова «шах» и «мат», а мастера начали записывать партии и составлять задачи — мансубы.</div><div class="tl-why"><b>Что изменилось.</b> Появились первые шахматные задачи, очень похожие на те, что вы решаете в разделе «Задачи».</div></div>
     <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">X–XII века</div><div class="tl-era">Европа и Русь</div><div class="tl-title">Шахматы приходят в Европу и на Русь</div><div class="tl-text">В Европу игра попала через арабскую Испанию и Сицилию, на Русь — с Востока, по торговым путям. В Великом Новгороде археологи нашли десятки фигур XII–XV веков.</div><div class="tl-why"><b>Что изменилось.</b> Шахматы стали частью образования, а у нас закрепились восточные названия: ферзь, слон.</div></div>
-    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">около 1475</div><div class="tl-era">Валенсия</div><div class="tl-title">Ферзь становится сильнейшей фигурой</div><div class="tl-text">Ферзь и слон получили дальнобойный ход. Первое известное описание новых правил — поэма «Шахматы любви» из Валенсии. В 1497 году Луис Лусена издал в Саламанке первую печатную книгу о шахматах.</div><div class="tl-why"><b>Что изменилось.</b> Партии стали быстрыми и острыми. Это почти те же правила, по которым играем мы; рокировка и взятие на проходе окончательно устоялись позже.</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">около 1475</div><div class="tl-era">Валенсия</div><div class="tl-title">Ферзь становится сильнейшей фигурой</div><div class="tl-text">Ферзь и слон получили дальнобойный ход. Первое известное описание новых правил — поэма «Шахматы любви» из Валенсии. Около 1497 года Луис Лусена выпустил в Саламанке одно из важнейших ранних печатных руководств по игре; оно сохранилось до наших дней.</div><div class="tl-why"><b>Что изменилось.</b> Партии стали быстрыми и острыми. Это почти те же правила, по которым играем мы; рокировка и взятие на проходе окончательно устоялись позже.</div></div>
     <div class="tl-sec"><span>II</span><h3>Современные шахматы</h3><small>XVIII–XIX века</small></div>
     <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1749</div><div class="tl-era">Лондон</div><div class="tl-title">Филидор: «Пешки — душа шахмат»</div><div class="tl-text">Франсуа-Андре Филидор, французский композитор и лучший игрок своего времени, выпустил книгу «Анализ шахматной игры».</div><div class="tl-why"><b>Что изменилось.</b> Шахматы впервые стали объяснять через план и пешечную структуру, а не через набор ловушек. Мат Филидора есть в нашем тесте рейтинга.</div></div>
     <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1849</div><div class="tl-era">Лондон</div><div class="tl-title">Фигуры Стаунтона</div><div class="tl-text">Натаниэль Кук придумал простые и устойчивые фигуры, их назвали в честь сильнейшего английского шахматиста Говарда Стаунтона.</div><div class="tl-why"><b>Что изменилось.</b> Появился единый вид фигур. Такие фигуры стоят и на нашей доске, и на любом официальном турнире.</div></div>
@@ -1537,15 +1567,15 @@ html[data-theme="dark"] .history-note{border-color:#3A3020}
     <div class="tl-sec"><span>III</span><h3>Спорт и звания</h3><small>XX век</small></div>
     <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1924</div><div class="tl-era">Париж</div><div class="tl-title">Основана ФИДЕ</div><div class="tl-text">Международная шахматная федерация объединила национальные союзы. В 1927 году прошла первая Шахматная олимпиада, а Вера Менчик стала первой чемпионкой мира.</div><div class="tl-why"><b>Что изменилось.</b> У шахмат появились общие правила для всех стран, чемпионаты и олимпиады.</div></div>
     <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1948–1972</div><div class="tl-era">СССР</div><div class="tl-title">Советская шахматная школа</div><div class="tl-text">Ботвинник, Смыслов, Таль, Петросян и Спасский четверть века передавали друг другу титул. Михаил Ботвинник построил систему подготовки, а Михаил Таль удивлял всех смелыми жертвами.</div><div class="tl-why"><b>Что изменилось.</b> Появилась школа подготовки: разбор своих партий, дебютная работа, тренировки. На этом принципе построены уроки и разбор партии на нашем сайте.</div></div>
-    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1950</div><div class="tl-era">ФИДЕ</div><div class="tl-title">Звание гроссмейстера</div><div class="tl-text">ФИДЕ впервые официально присвоила звание международного гроссмейстера сразу 27 шахматистам. В 1978 году Нона Гаприндашвили стала первой женщиной-гроссмейстером.</div><div class="tl-why"><b>Что изменилось.</b> Появилась лестница званий: мастер ФИДЕ, международный мастер, гроссмейстер. Она есть на шкале в нашем тесте.</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1950</div><div class="tl-era">ФИДЕ</div><div class="tl-title">Звание гроссмейстера</div><div class="tl-text">ФИДЕ впервые официально присвоила звание международного гроссмейстера сразу 27 шахматистам. В 1978 году Нона Гаприндашвили стала первой женщиной-гроссмейстером.</div><div class="tl-why"><b>Что изменилось.</b> Появились официальные международные звания. Позже к гроссмейстеру и международному мастеру добавился мастер ФИДЕ — эту лестницу вы увидите на шкале в нашем тесте.</div></div>
     <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1970</div><div class="tl-era">ФИДЕ</div><div class="tl-title">Рейтинг Эло</div><div class="tl-text">ФИДЕ приняла систему физика Арпада Эло. Победа над сильным соперником даёт много очков, проигрыш слабому отнимает много.</div><div class="tl-why"><b>Что изменилось.</b> У каждого игрока появилось число, по которому видно его силу. Тот же рейтинг считает наш тест.</div></div>
     <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1972</div><div class="tl-era">Рейкьявик</div><div class="tl-title">Матч Фишер — Спасский</div><div class="tl-text">Американец Бобби Фишер выиграл у Бориса Спасского и стал первым за 24 года чемпионом не из СССР. Его рейтинг 2785 оставался рекордом 18 лет.</div><div class="tl-why"><b>Что изменилось.</b> Шахматы на время стали главной новостью мира, а число игроков резко выросло. <a class="tl-link" href="#" onclick="showTheorySection('games');return false">Разобрать партию</a></div></div>
-    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1985–2000</div><div class="tl-era">Москва</div><div class="tl-title">Гарри Каспаров</div><div class="tl-text">Каспаров стал чемпионом мира в 22 года и держал титул 15 лет. Его матчи с Анатолием Карповым — самое долгое соперничество в истории шахмат.</div><div class="tl-why"><b>Что изменилось.</b> Дебютная подготовка стала научной работой, а компьютер — инструментом шахматиста.</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1985–2000</div><div class="tl-era">Москва</div><div class="tl-title">Гарри Каспаров</div><div class="tl-text">Каспаров стал чемпионом мира в 22 года и держал титул 15 лет. Его матчи с Анатолием Карповым — одно из самых известных соперничеств в истории шахмат.</div><div class="tl-why"><b>Что изменилось.</b> Дебютная подготовка стала научной работой, а компьютер — инструментом шахматиста.</div></div>
     <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1991</div><div class="tl-era">Будапешт</div><div class="tl-title">Юдит Полгар</div><div class="tl-text">Полгар стала гроссмейстером в 15 лет и побила рекорд Фишера. Она входила в десятку сильнейших и обыгрывала Каспарова, Карпова и Ананда.</div><div class="tl-why"><b>Что изменилось.</b> Стало ясно: в шахматах нет «мужской» и «женской» силы, есть только подготовка.</div></div>
     <div class="tl-sec"><span>IV</span><h3>Компьютеры и интернет</h3><small>с 1997 года</small></div>
     <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1997</div><div class="tl-era">Нью-Йорк</div><div class="tl-title">Deep Blue обыгрывает Каспарова</div><div class="tl-text">Компьютер компании IBM выиграл матч у чемпиона мира со счётом 3,5:2,5.</div><div class="tl-why"><b>Что изменилось.</b> Компьютер стал сильнее человека. Сегодня любой может разобрать партию с программой, которая сильнее чемпиона мира. Так работает и наш ИИ-тренер.</div></div>
     <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2017</div><div class="tl-era">Лондон</div><div class="tl-title">AlphaZero учится сам</div><div class="tl-text">Программе AlphaZero дали только правила. Несколько часов игры сама с собой, и она выиграла матч у сильнейшей шахматной программы того времени, не проиграв ни одной партии.</div><div class="tl-why"><b>Что изменилось.</b> Смелые жертвы пешек ради активности снова вошли в моду, даже у чемпионов мира.</div></div>
-    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2013–2023</div><div class="tl-era">Норвегия</div><div class="tl-title">Магнус Карлсен</div><div class="tl-text">Карлсен стал чемпионом мира в 22 года, держал титул 10 лет и набрал рекордный рейтинг 2882. В 2023 году он сам отказался защищать титул.</div><div class="tl-why"><b>Что изменилось.</b> Карлсен показал, что маленькое преимущество в эндшпиле можно довести до победы почти всегда. Поэтому эндшпиль снова стал модной темой.</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2013–2023</div><div class="tl-era">Норвегия</div><div class="tl-title">Магнус Карлсен</div><div class="tl-text">Карлсен стал чемпионом мира в 22 года, держал титул 10 лет и набрал рекордный рейтинг 2882. В 2023 году он сам отказался защищать титул.</div><div class="tl-why"><b>Что изменилось.</b> Карлсен часто выигрывал ровные на вид окончания, долго создавая сопернику мелкие трудности. Поэтому техника эндшпиля снова стала модной темой.</div></div>
     <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2020</div><div class="tl-era">Интернет</div><div class="tl-title">Шахматный бум</div><div class="tl-text">Сериал «Ход королевы» и пандемия привели в шахматы миллионы новых игроков. Турниры теперь смотрят онлайн с комментариями гроссмейстеров.</div><div class="tl-why"><b>Что изменилось.</b> Учиться шахматам стало можно в любое время и бесплатно, как на этом сайте.</div></div>
     <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2024</div><div class="tl-era">Сингапур</div><div class="tl-title">Гукеш — самый молодой чемпион</div><div class="tl-text">18-летний индиец Доммараджу Гукеш обыграл Дина Лижэня и стал самым молодым чемпионом мира. Прежний рекорд, 22 года, принадлежал Каспарову.</div><div class="tl-why"><b>Что изменилось.</b> Новое поколение, которое училось на онлайн-партиях и компьютерном разборе, дошло до вершины.</div></div>
   </div>
@@ -1579,7 +1609,7 @@ html[data-theme="dark"] .history-note{border-color:#3A3020}
         <div>
           <div class="section-kicker" data-i18n="playKicker">Игра против компьютера</div>
           <h1>Партия <em>с ИИ-тренером</em></h1>
-          <p data-i18n="playLead">ИИ-тренер играет с вами и учит: разбирает каждый ход, предупреждает об угрозах и подсказывает лучший план.</p>
+          <p data-i18n="playLead">ИИ-тренер играет с вами и учит: разбирает каждый ход, предупреждает об угрозах и рекомендует ход.</p>
         </div>
         <div class="play-side"><button class="elo-chip" id="elo-chip" onclick="showPage('elo')"></button><div class="engine-badge loading" id="engine-badge"><i></i><span>ИИ-тренер загружается…</span></div>
 </div>
@@ -1618,7 +1648,7 @@ html[data-theme="dark"] .history-note{border-color:#3A3020}
               <option value="easy" data-i18n="easy">Лёгкий</option>
               <option value="normal" selected data-i18n="normal">Средний</option>
               <option value="hard" data-i18n="hard">Сложный</option>
-              <option value="master" data-i18n="master">Мастер · 2500+</option>
+              <option value="master" data-i18n="master">Мастер</option>
             </select>
 
             <label class="field-label" for="time-select" data-i18n="timeControl">Контроль времени</label>
@@ -1628,6 +1658,7 @@ html[data-theme="dark"] .history-note{border-color:#3A3020}
               <option value="600">10 минут</option>
               <option value="0" data-i18n="noTimer">Без таймера</option>
             </select>
+            <p class="settings-note" id="settings-note" hidden>Цвет, уровень и время меняются между партиями.</p>
 
             <label class="field-label" for="quality-select" data-i18n="quality" style="display:none">Режим загрузки</label>
             <select id="quality-select" style="display:none">
@@ -1714,8 +1745,8 @@ var COURSES=[
   {title:'Ещё один ход',text:'Хорошо! Теперь попробуйте диагональный ход — переведите короля с e5 на f6.',fen:'8/8/8/4K3/8/8/8/8 w - - 0 1',hl:['f6'],type:'move',from:'e5',to:'f6',hint:'Диагональный ход: нажмите ♔ на e5 → f6',success:'Верно! Диагональный ход — тоже одно поле.'},
   {title:'Король не может ходить под шах',text:'Важное правило: король НЕ МОЖЕТ ступить на поле, которое атакует соперник. На доске чёрная ладья атакует поля вертикали e. Красные поля — запрещены для короля.',fen:'8/8/4r3/8/4K3/8/8/8 w - - 0 1',hl:['d3','d4','d5','f3','f4','f5'],hl2:['e3','e5'],type:'info'},
   {title:'Куда может пойти Король?',text:'Ладья чёрных на e6 атакует всю вертикаль e. Король должен уйти с вертикали e! Переведите его на d5.',fen:'8/8/4r3/8/4K3/8/8/8 w - - 0 1',hl:['d5'],hl2:['e3','e5'],type:'move',from:'e4',to:'d5',hint:'Уходите от ладьи: она бьёт всю вертикаль e. Идите на d5.',success:'Правильно! Король ушёл с атакованной вертикали.'},
-  {title:'Шах и мат',text:'«Шах» — это нападение на короля. От шаха нужно защититься сразу. «Мат» — шах, от которого невозможно уйти. Это конец игры!',fen:'6k1/5ppp/8/8/8/8/5PPP/5RK1 w - - 0 1',hl:['f1'],type:'info'},
-  {title:'Урок завершён!',text:'Вы узнали всё о короле:\n✓ Ходит на 1 поле в любом направлении\n✓ Не может ступить на атакованное поле\n✓ Цель игры — защитить своего короля\n\nОтличная работа!',fen:'8/8/8/8/4K3/8/8/8 w - - 0 1',hl:[],type:'info',last:true}
+  {title:'Шах и мат',text:'«Шах» — это нападение на короля. От шаха нужно защититься сразу. «Мат» — шах, от которого нет ни одной защиты: королю некуда уйти, закрыться нечем и взять атакующую фигуру нельзя. Это конец партии!',fen:'6k1/5ppp/8/8/8/8/5PPP/5RK1 w - - 0 1',hl:['f1'],type:'info'},
+  {title:'Урок завершён!',text:'Вы узнали всё о короле:\n✓ Ходит на 1 поле в любом направлении\n✓ Не может ступить на атакованное поле\n✓ Свой король не должен оставаться под шахом\n✓ Цель партии — поставить мат королю соперника\n\nОтличная работа!',fen:'8/8/8/8/4K3/8/8/8 w - - 0 1',hl:[],type:'info',last:true}
 ]},
 
 {id:'queen',title:'Ферзь',icon:'&#9819;',color:'#9B59B6',desc:'Самая сильная фигура — 9 очков',steps:[
@@ -1723,9 +1754,9 @@ var COURSES=[
   {title:'Ферзь ходит по вертикали и горизонтали',text:'Как ладья — ферзь может пройти весь ряд или всю колонку за один ход. Зелёные поля показывают ходы по горизонтали и вертикали.',fen:'8/8/8/8/3Q4/8/8/8 w - - 0 1',hl:['d1','d2','d3','d5','d6','d7','d8','a4','b4','c4','e4','f4','g4','h4'],type:'info'},
   {title:'Ферзь ходит по диагонали',text:'Как слон — ферзь ходит по всем четырём диагоналям. Это делает его невероятно сильным! Зелёными выделены диагональные ходы.',fen:'8/8/8/8/3Q4/8/8/8 w - - 0 1',hl:['a1','b2','c3','e5','f6','g7','h8','a7','b6','c5','e3','f2','g1'],type:'info'},
   {title:'Переведите ферзя',text:'Ферзь на d1. Переведите его на d5 — прямо в центр доски!',fen:'8/8/8/8/8/8/8/3Q4 w - - 0 1',hl:['d5'],type:'move',from:'d1',to:'d5',hint:'Нажмите ♛ на d1, затем на d5',success:'Отлично! Ферзь прошёл через всю доску за один ход!'},
-  {title:'Ферзь атакует по диагонали',text:'Теперь переведите ферзя с d5 на h5 — горизонтальный ход.',fen:'8/8/8/3Q4/8/8/8/8 w - - 0 1',hl:['h5'],type:'move',from:'d5',to:'h5',hint:'Горизонтальный ход — ферзь идёт вдоль 5-й горизонтали',success:'Правильно! Ферзь контролирует всю 5-ю горизонталь.'},
+  {title:'Ферзь ходит по горизонтали',text:'Теперь переведите ферзя с d5 на h5 — по горизонтали.',fen:'8/8/8/3Q4/8/8/8/8 w - - 0 1',hl:['h5'],type:'move',from:'d5',to:'h5',hint:'Ферзь идёт вдоль 5-й горизонтали',success:'Правильно! Ферзь контролирует всю 5-ю горизонталь.'},
   {title:'Ферзь не прыгает',text:'Важно: ферзь не может перепрыгивать через другие фигуры! Он останавливается перед ними. В этой позиции белый ферзь не может пройти к королю чёрных — путь заблокирован пешкой.',fen:'8/6k1/6p1/8/8/8/8/3Q4 w - - 0 1',hl:['g6'],type:'info'},
-  {title:'Найдите лучший ход!',text:'Ферзь на d1. Найдите ход, которым ферзь даёт шах королю на g8! Подсказка: есть диагональный путь.',fen:'8/6k1/8/8/8/8/8/3Q4 w - - 0 1',hl:['g4'],type:'move',from:'d1',to:'g4',hint:'Ферзь с d1 может выйти на g4 — оттуда диагональ бьёт короля g7',success:'Здорово! С g4 ферзь угрожает по диагонали.'},
+  {title:'Найдите шах!',text:'Ферзь на d1, чёрный король на g8. Переведите ферзя так, чтобы он дал шах. Подсказка: ферзь может пройти по диагонали, а бить короля — по вертикали.',fen:'6k1/8/8/8/8/8/8/3Q3K w - - 0 1',hl:['g4'],type:'move',from:'d1',to:'g4',goal:'check',hint:'Ферзь идёт по диагонали d1–g4 и оттуда бьёт короля g8 по вертикали g',success:'Шах! Ферзь пришёл на поле по одной линии, а бьёт короля по другой. Здесь подходит любой ход, после которого ферзь атакует короля.'},
   {title:'Урок завершён!',text:'Вы узнали о ферзе:\n✓ Ходит по горизонталям, вертикалям и диагоналям\n✓ На любое расстояние за один ход\n✓ Самая сильная фигура (9 очков)\n✓ Не перепрыгивает через фигуры',fen:'8/8/8/8/3Q4/8/8/8 w - - 0 1',hl:[],type:'info',last:true}
 ]},
 
@@ -1734,8 +1765,8 @@ var COURSES=[
   {title:'Как ходит ладья?',text:'Ладья ходит на любое количество полей ТОЛЬКО по горизонталям и вертикалям. Диагонали — не для неё! Зелёные поля показывают все возможные ходы.',fen:'8/8/8/8/3R4/8/8/8 w - - 0 1',hl:['a4','b4','c4','e4','f4','g4','h4','d1','d2','d3','d5','d6','d7','d8'],type:'info'},
   {title:'Переведите ладью',text:'Ладья на a1. Переведите её на a8 — прямо через всю доску!',fen:'8/8/8/8/8/8/8/R7 w - - 0 1',hl:['a8'],type:'move',from:'a1',to:'a8',hint:'Нажмите ладью на a1, затем на a8',success:'Отлично! Ладья прошла 7 клеток за один ход!'},
   {title:'Ладья не перепрыгивает',text:'Ладья, как и ферзь, не может перепрыгивать через фигуры. В этой позиции ладья a1 заблокирована пешкой a4 — она не может пройти дальше.',fen:'8/8/8/8/P7/8/8/R7 w - - 0 1',hl:['a2','a3'],type:'info'},
-  {title:'Ладьи на открытых линиях',text:'Лучшее место для ладьи — открытая вертикаль (без пешек). Там она максимально активна. Переведите ладью на h-вертикаль, где нет пешек!',fen:'8/pppppppp/8/8/8/8/PPPPPPPP/R6R w KQkq - 0 1',hl:['h5'],type:'move',from:'h1',to:'h5',hint:'Ладья h1 выходит на h5 — открытая вертикаль!',success:'Правильно! Ладья на h5 атакует по всей вертикали h.'},
-  {title:'Рокировка',text:'Особый ход: рокировка! Король и ладья меняются местами. Король идёт на 2 поля к ладье, ладья перескакивает через него. Это прячет короля в безопасность.',fen:'4k2r/8/8/8/8/8/8/4K2R w KQkq - 0 1',hl:['g1','f1'],type:'info'},
+  {title:'Ладьи на открытых линиях',text:'Лучшее место для ладьи — открытая вертикаль, на которой нет пешек. Там она максимально активна. Вертикаль h свободна: переведите ладью h1 на h5.',fen:'k7/ppppppp1/8/8/8/8/PPPPPPP1/R3K2R w - - 0 1',hl:['h5'],type:'move',from:'h1',to:'h5',hint:'Ладья h1 идёт по свободной вертикали h на h5',success:'Правильно! Ладья на открытой вертикали h держит под ударом всю линию.'},
+  {title:'Рокировка',text:'Особый ход короля и ладьи. При короткой рокировке король идёт с e1 на g1, а ладья с h1 на f1, перепрыгивая через него. Рокироваться нельзя, если король или ладья уже ходили, между ними стоят фигуры, король под шахом, проходит через атакованное поле или попадает под шах.',fen:'4k2r/8/8/8/8/8/8/4K2R w Kk - 0 1',hl:['g1','f1'],type:'info'},
   {title:'Урок завершён!',text:'Вы узнали о ладье:\n✓ Ходит по горизонталям и вертикалям\n✓ На любое расстояние\n✓ Стоит 5 очков\n✓ Участвует в рокировке\n✓ Лучшая позиция — открытая вертикаль',fen:'8/8/8/8/3R4/8/8/8 w - - 0 1',hl:[],type:'info',last:true}
 ]},
 
@@ -1743,19 +1774,19 @@ var COURSES=[
   {title:'Слон — диагональный боец!',text:'Слон ходит только по диагоналям. Это значит, что он всегда остаётся на полях одного цвета! У каждого игрока есть светлопольный и тёмнопольный слон.',fen:'8/8/8/8/3B4/8/8/8 w - - 0 1',hl:['d4'],type:'info'},
   {title:'Диагонали слона',text:'Слон ходит на любое количество полей по диагоналям. Зелёные поля показывают ВСЕ поля, которые он контролирует с d4. Обратите внимание — они все одного цвета!',fen:'8/8/8/8/3B4/8/8/8 w - - 0 1',hl:['a1','b2','c3','e5','f6','g7','h8','a7','b6','c5','e3','f2','g1'],type:'info'},
   {title:'Переведите слона',text:'Слон на c1. Выведите его в активную позицию на g5!',fen:'8/8/8/8/8/8/8/2B5 w - - 0 1',hl:['g5'],type:'move',from:'c1',to:'g5',hint:'Диагональ c1-h6: нажмите слона, затем g5',success:'Отлично! Слон вышел на активную позицию.'},
-  {title:'Слон не перепрыгивает',text:'Слон не может перепрыгивать через другие фигуры, даже по диагонали. В этой позиции слон c1 заблокирован пешкой d2.',fen:'8/8/8/8/8/8/3P4/2B5 w - - 0 1',hl:['b2','d2'],hl2:['d2'],type:'info'},
+  {title:'Слон не перепрыгивает',text:'Слон не может перепрыгивать через другие фигуры. В этой позиции диагональ c1–h6 закрыта своей пешкой d2, свободна только диагональ к a3.',fen:'8/8/8/8/8/8/3P4/2B5 w - - 0 1',hl:['b2','a3'],hl2:['d2'],type:'info'},
   {title:'Два слона — большая сила!',text:'Иметь двух слонов очень выгодно! Они дополняют друг друга: один бьёт белые поля, другой — чёрные. Вместе они контролируют всю доску.',fen:'8/8/8/8/8/8/8/2BB4 w - - 0 1',hl:['a1','b2','c3','d4','e5','f6','g7','h8','a3','b4','c5','d6','e7','f8','b1','c2','d3','e4','f5','g6','h7','d1','e2','f3','g4','h5'],type:'info'},
-  {title:'Найдите шах!',text:'Слон на a2. Найдите ход, которым слон даёт шах королю на e6.',fen:'4k3/8/8/8/8/8/B7/8 w - - 0 1',hl:['c4','d5','e6'],type:'move',from:'a2',to:'d5',hint:'С a2 слон может ударить по диагонали a2-e6. Попробуйте d5 или e6.',success:'Верно! Слон бьёт по длинной диагонали.'},
+  {title:'Найдите шах!',text:'Слон на a2, чёрный король на h1. Найдите ход, которым слон даёт шах.',fen:'8/8/8/8/8/8/B7/K6k w - - 0 1',hl:['d5','h1'],type:'move',from:'a2',to:'d5',hint:'Король стоит на длинной диагонали a8–h1. Выведите слона на неё.',success:'Верно! С d5 слон бьёт по длинной диагонали до h1.'},
   {title:'Урок завершён!',text:'Вы узнали о слоне:\n✓ Ходит только по диагоналям\n✓ Всегда на полях одного цвета\n✓ Не перепрыгивает через фигуры\n✓ Стоит 3 очка\n✓ Два слона вместе очень сильны',fen:'8/8/8/8/3B4/8/8/8 w - - 0 1',hl:[],type:'info',last:true}
 ]},
 
 {id:'knight',title:'Конь',icon:'&#9822;',color:'#3498DB',desc:'Единственная фигура, умеющая прыгать!',steps:[
   {title:'Конь — самый необычный!',text:'Конь — единственная фигура, которая умеет ПРЫГАТЬ через другие фигуры! Поэтому он особенно опасен в закрытых позициях. Стоит 3 очка.',fen:'8/8/8/8/3N4/8/8/8 w - - 0 1',hl:['d4'],type:'info'},
   {title:'Ход конём — буква «Г»',text:'Конь ходит буквой «Г»: 2 клетки в одну сторону и 1 клетку перпендикулярно. Из центра доски у него 8 возможных ходов — все зелёные поля!',fen:'8/8/8/8/3N4/8/8/8 w - - 0 1',hl:['c2','e2','b3','f3','b5','f5','c6','e6'],type:'info'},
-  {title:'Конь прыгает!',text:'Конь не блокируется другими фигурами. Он просто перепрыгивает через них. Переведите коня с g1 на f3.',fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKB1R w KQkq - 0 1',hl:['f3'],type:'move',from:'g1',to:'f3',hint:'Конь g1 прыгает через пешки на f3',success:'Правильно! Конь перепрыгнул через пешку g2. Вот это прыжок!'},
-  {title:'Конь у края слабее',text:'Конь в центре контролирует 8 полей. Но у края — только 4, а в углу — только 2! Вот почему говорят: «Конь у края — позор игры».',fen:'8/8/8/8/3N4/8/8/8 w - - 0 1',hl:['c2','e2','b3','f3','b5','f5','c6','e6'],type:'info'},
-  {title:'Вилка!',text:'Вилка — когда конь атакует ДВУХ врагов одновременно! Соперник может спасти только одну фигуру. Конь на e5 атакует ладью c6 и ладью g6 одновременно — это вилка!',fen:'2r3r1/8/8/4N3/8/8/8/4K3 w - - 0 1',hl:['c6','g6'],type:'info'},
-  {title:'Поставьте вилку!',text:'Переведите коня с g4 на e5 — оттуда он атакует обе ладьи: c6 и g6.',fen:'2r3r1/8/8/8/6N1/8/8/4K3 w - - 0 1',hl:['e5'],type:'move',from:'g4',to:'e5',hint:'Конь ходит буквой «Г»: с g4 он может прыгнуть на e5.',success:'Отлично! Конь на e5 атакует сразу две ладьи — это вилка.'},
+  {title:'Конь прыгает!',text:'Конь не блокируется другими фигурами. Он просто перепрыгивает через них. Переведите коня с g1 на f3.',fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',hl:['f3'],type:'move',from:'g1',to:'f3',hint:'Конь g1 прыгает через пешки на f3',success:'Правильно! Конь перепрыгнул через пешку g2. Вот это прыжок!'},
+  {title:'Конь у края слабее',text:'Конь в центре держит под ударом 8 полей. У края — 3 или 4, а в углу всего 2. Здесь конь на a4 бьёт только 4 поля. Отсюда поговорка: «Конь на краю доски — плохой конь».',fen:'8/8/8/8/N7/8/8/8 w - - 0 1',hl:['b2','c3','c5','b6'],type:'info'},
+  {title:'Вилка!',text:'Вилка — когда конь нападает сразу на две фигуры. Обычно соперник успевает спасти только одну. Конь на e5 атакует ладьи c6 и g6 одновременно.',fen:'7k/8/2r3r1/4N3/8/8/8/4K3 w - - 0 1',hl:['c6','g6'],type:'info'},
+  {title:'Поставьте вилку!',text:'Переведите коня с g4 на e5 — оттуда он атакует обе ладьи: c6 и g6.',fen:'7k/8/2r3r1/8/6N1/8/8/4K3 w - - 0 1',hl:['e5'],type:'move',from:'g4',to:'e5',hint:'Конь ходит буквой «Г»: с g4 он может прыгнуть на e5.',success:'Отлично! Конь на e5 атакует сразу две ладьи — это вилка.'},
   {title:'Урок завершён!',text:'Вы узнали о коне:\n✓ Ходит буквой «Г»: 2+1\n✓ Единственная фигура, умеющая прыгать\n✓ Стоит 3 очка\n✓ Сильнее в центре, слабее у края\n✓ Мастер вилок!',fen:'8/8/8/8/3N4/8/8/8 w - - 0 1',hl:[],type:'info',last:true}
 ]},
 
@@ -1763,20 +1794,20 @@ var COURSES=[
   {title:'Пешка — будущий ферзь!',text:'Пешка — самая слабая фигура (1 очко). Но у неё есть мечта: дойти до последней горизонтали и стать ферзём! Это называется «превращение».',fen:'8/8/8/8/8/8/4P3/8 w - - 0 1',hl:['e2'],type:'info'},
   {title:'Пешка ходит только вперёд',text:'Пешка ходит только вперёд — никогда назад! С начальной позиции (2-я горизонталь для белых) пешка может сделать ход на 1 или 2 поля вперёд.',fen:'8/8/8/8/8/8/4P3/8 w - - 0 1',hl:['e3','e4'],type:'info'},
   {title:'Первый ход пешки — 2 поля!',text:'Сделайте первый ход пешкой на 2 поля — e2 на e4! Это занятие центра с первого хода.',fen:'8/8/8/8/8/8/4P3/8 w - - 0 1',hl:['e4'],type:'move',from:'e2',to:'e4',hint:'Пешка с e2 может прыгнуть сразу на e4',success:'Отлично! Пешка заняла центральное поле e4!'},
-  {title:'Пешка бьёт по диагонали',text:'Пешка ходит прямо, но БЬЁТ только по диагонали вперёд! Это очень важное отличие. Кольца показывают поля, на которых пешка e4 может взять фигуру соперника.',fen:'3p1p2/8/8/8/4P3/8/8/8 w - - 0 1',hl:[],hl2:['d5','f5'],type:'info'},
-  {title:'Возьмите пешку!',text:'Пешка e4 может взять чёрную пешку d5! Нажмите пешку e4, затем на поле d5.',fen:'3p4/8/8/8/4P3/8/8/8 w - - 0 1',hl2:['d5'],type:'move',from:'e4',to:'d5',hint:'Пешка бьёт по диагонали: e4 берёт d5',success:'Правильно! Пешка взяла фигуру по диагонали.'},
-  {title:'Превращение пешки!',text:'Когда белая пешка доходит до 8-й горизонтали (или чёрная до 1-й) — она превращается в любую фигуру! Обычно выбирают ферзя. Это часто решает исход партии.',fen:'8/4P3/8/8/8/8/8/8 w - - 0 1',hl:['e8'],type:'move',from:'e7',to:'e8',hint:'Пешка e7 идёт на e8 и становится ферзём!',success:'ФЕРЗЬ! Пешка превратилась в ферзя — мощнейшую фигуру!'},
-  {title:'Взятие на проходе',text:'Особое правило! Если пешка соперника только что прыгнула через битое поле рядом с вашей пешкой, вы можете взять её «на проходе» — как будто она прошла только одно поле.',fen:'8/8/8/3Pp3/8/8/8/8 w - - 0 1',hl:['e6'],type:'info'},
-  {title:'Урок завершён!',text:'Вы узнали о пешке:\n✓ Ходит только вперёд\n✓ Бьёт по диагонали\n✓ С начальной позиции — ход на 2 поля\n✓ При достижении последней горизонтали — превращение в ферзя!\n✓ Взятие на проходе — особый ход',fen:'8/8/8/8/8/8/4P3/8 w - - 0 1',hl:[],type:'info',last:true}
+  {title:'Пешка бьёт по диагонали',text:'Пешка ходит прямо, но БЬЁТ только по диагонали вперёд! Это очень важное отличие. Кольца показывают поля, на которых пешка e4 может взять фигуру соперника.',fen:'7k/8/8/3p1p2/4P3/8/8/7K w - - 0 1',hl:[],hl2:['d5','f5'],type:'info'},
+  {title:'Возьмите пешку!',text:'Пешка e4 может взять чёрную пешку d5! Нажмите пешку e4, затем на поле d5.',fen:'7k/8/8/3p4/4P3/8/8/7K w - - 0 1',hl2:['d5'],type:'move',from:'e4',to:'d5',hint:'Пешка бьёт по диагонали: e4 берёт d5',success:'Правильно! Пешка взяла фигуру по диагонали.'},
+  {title:'Превращение пешки!',text:'Когда белая пешка доходит до 8-й горизонтали (или чёрная до 1-й), она превращается в ферзя, ладью, слона или коня своего цвета. Чаще всего выбирают ферзя: это часто решает исход партии.',fen:'8/4P3/8/8/8/8/8/8 w - - 0 1',hl:['e8'],type:'move',from:'e7',to:'e8',hint:'Пешка e7 идёт на e8 и становится ферзём!',success:'Ферзь! В уроке пешка всегда становится ферзём, а в партии можно выбрать и другую фигуру.'},
+  {title:'Взятие на проходе',text:'Особое правило! Если пешка соперника с начальной позиции пошла сразу на два поля и встала рядом с вашей пешкой, вы можете взять её «на проходе», как будто она прошла одно поле. Сделать это можно только следующим ходом.',fen:'8/8/8/3Pp3/8/8/8/8 w - - 0 1',hl:['e6'],type:'info'},
+  {title:'Урок завершён!',text:'Вы узнали о пешке:\n✓ Ходит только вперёд\n✓ Бьёт по диагонали\n✓ С начальной позиции может пойти на 2 поля\n✓ На последней горизонтали превращается в ферзя, ладью, слона или коня\n✓ Взятие на проходе — особый ход',fen:'8/8/8/8/8/8/4P3/8 w - - 0 1',hl:[],type:'info',last:true}
 ]},
 
 {id:'tactics',title:'Тактика',icon:'&#9878;',color:'#C0392B',desc:'Вилка, связка и другие приёмы',steps:[
   {title:'Что такое тактика?',text:'Тактика — конкретные приёмы, дающие материальное преимущество или мат. Хороший тактик всегда начеку! Изучим главные мотивы.',fen:'8/8/8/8/8/8/8/8 w - - 0 1',hl:[],type:'info'},
-  {title:'Вилка — два удара сразу',text:'Вилка — когда одна фигура атакует двух врагов одновременно. Соперник успевает спасти только одну. Конь e5 атакует ладью c6 и ладью g6 — классическая вилка!',fen:'2r3r1/8/8/4N3/8/8/8/4K3 w - - 0 1',hl:['c6','g6','e5'],type:'info'},
-  {title:'Поставьте вилку конём',text:'Конь на d3 может поставить вилку на короля и ферзя! Найдите нужное поле — откуда конь атакует и Кg8 и Фa6?',fen:'6k1/8/q7/8/8/3N4/8/4K3 w - - 0 1',hl:['c5','b4'],type:'move',from:'d3',to:'b4',hint:'С b4 конь атакует a6 (ферзя) и c6, d5... Попробуйте c5 — атакует a6 и e4.',success:'Конь создаёт угрозу! Ищите поле, с которого он бьёт обоих.'},
+  {title:'Вилка — два удара сразу',text:'Вилка — когда одна фигура нападает сразу на две. Часто соперник успевает спасти только одну. Конь e5 атакует ладьи c6 и g6 — классическая вилка.',fen:'7k/8/2r3r1/4N3/8/8/8/4K3 w - - 0 1',hl:['c6','g6','e5'],type:'info'},
+  {title:'Поставьте вилку конём',text:'Конь на d3 может напасть сразу на короля e6 и ферзя a6. Найдите это поле.',fen:'8/8/q3k3/8/8/3N4/8/4K3 w - - 0 1',hl:['a6','e6'],type:'move',from:'d3',to:'c5',hint:'Ищите поле, от которого до a6 и до e6 ровно один ход конём.',success:'Вилка! Конь c5 даёт шах королю e6 и нападает на ферзя a6. Король уйдёт, и ферзь пропадёт.'},
   {title:'Связка — нельзя уйти',text:'Связка — когда фигура не может уйти, иначе откроет под удар более ценную фигуру позади. Слон b4 связывает коня c3 — конь не может ходить, иначе откроет короля!',fen:'r1bqk2r/ppp2ppp/2n1pn2/3p4/1b1PP3/2N2N2/PPP1BPPP/R1BQK2R w KQkq - 0 6',hl:['b4','c3','e1'],type:'info'},
-  {title:'Открытый шах',text:'Открытый шах — одна фигура уходит и открывает атаку другой фигуры на короля. Очень опасный приём! Белые могут сделать ход конём И одновременно открыть шах ладьёй.',fen:'4k3/8/4R3/8/8/8/8/4K1N1 w - - 0 1',hl:['f3','h3','e6'],type:'info'},
-  {title:'Двойной шах!',text:'Двойной шах — самый страшный! Две фигуры дают шах одновременно. Единственный способ спастись — уйти королём (нельзя закрыться или взять обе фигуры сразу).',fen:'4k3/8/4R3/8/8/8/8/4K1N1 w - - 0 1',hl:['e6','e8'],type:'move',from:'g1',to:'f3',hint:'Конь уходит с g1 и открывает шах ладьёй по вертикали e. Попробуйте f3.',success:'Двойной шах! Конь на f3 и ладья e6 дают шах одновременно — король должен бежать!'},
+  {title:'Открытый шах',text:'Открытый шах — одна фигура уходит и открывает атаку другой фигуры на короля. Здесь конь e4 закрывает ладью e1: стоит ему уйти, и ладья даст шах королю e8.',fen:'4k3/8/8/8/4N3/8/8/4R1K1 w - - 0 1',hl:['e4','e1','e8'],type:'info'},
+  {title:'Двойной шах!',text:'Двойной шах — самый опасный. Две фигуры дают шах одновременно, и спастись можно только ходом короля. Сыграйте конём так, чтобы шах дали и ладья, и сам конь.',fen:'4k3/8/8/8/4N3/8/8/4R1K1 w - - 0 1',hl:['e1','e8'],type:'move',from:'e4',to:'d6',alt:['e4f6'],hint:'Конь должен уйти с вертикали e на поле, откуда сам бьёт короля e8.',success:'Двойной шах! Ладья e1 и конь бьют короля одновременно — королю остаётся только бежать.'},
   {title:'Урок завершён!',text:'Вы узнали основные тактические приёмы:\n✓ Вилка — атака двух фигур сразу\n✓ Связка — фигура не может уйти\n✓ Открытый шах — ход открывает атаку\n✓ Двойной шах — два шаха одновременно\n\nТеперь применяйте их в партиях!',fen:'8/8/8/8/8/8/8/8 w - - 0 1',hl:[],type:'info',last:true}
 ]}
 ];
@@ -1889,9 +1920,11 @@ function loadCourse(courseId){
   renderStep();
 }
 
+var lessonKey='',lessonMiss=0,lessonSolved=false,lessonFen=null;
 function renderStep(){
   var step=currentCourse.steps[currentStep];
-  stepDone=(step.type==='info');
+  var key=currentCourse.id+':'+currentStep; if(key!==lessonKey){lessonKey=key;lessonMiss=0;lessonSolved=false;lessonFen=null;}
+  stepDone=(step.type==='info')||lessonSolved;
   selSq=null; legalDests=[];
 
   document.getElementById('step-badge').textContent='Шаг '+(currentStep+1);
@@ -1902,8 +1935,8 @@ function renderStep(){
 
   var hint=document.getElementById('step-hint');
   var succ=document.getElementById('step-success');
-  succ.style.display='none';
-  if(step.hint&&!stepDone){hint.style.display='flex';document.getElementById('step-hint-text').textContent=step.hint;}
+  succ.style.display=lessonSolved?'flex':'none';
+  if(step.hint&&!stepDone&&lessonMiss){hint.style.display='flex';document.getElementById('step-hint-text').textContent=step.hint;}
   else hint.style.display='none';
 
   var nb=document.getElementById('next-btn');
@@ -1913,9 +1946,9 @@ function renderStep(){
   var pb=document.getElementById('prev-btn');
   pb.disabled=currentStep===0;
 
-  renderBoard(step.fen,step.hl,step.hl2,null,[],step.type==='move');
+  renderBoard(lessonSolved&&lessonFen?lessonFen:step.fen,step.hl,lessonSolved?[]:step.hl2,null,[],step.type==='move'&&!lessonSolved);
 
-  if(step.type==='move'&&step.from&&step.to){
+  if(step.type==='move'&&step.from&&step.to&&lessonMiss&&!lessonSolved){
     drawArrow(step.from,step.to,'rgba(94,138,64,.7)');
   }
 
@@ -1940,19 +1973,19 @@ function onBoardClick(e){
       selSq=sq;
       legalDests=chessPos.moves({square:sq,verbose:true}).map(function(m){return m.to;});
       renderBoard(step.fen,step.hl,step.hl2,selSq,legalDests,true);
-      if(step.type==='move'&&step.from&&step.to)drawArrow(step.from,step.to,'rgba(94,138,64,.7)');
+      if(step.type==='move'&&step.from&&step.to&&lessonMiss)drawArrow(step.from,step.to,'rgba(94,138,64,.7)');
       document.getElementById('board-grid').querySelectorAll('.bsq').forEach(function(cell){cell.addEventListener('click',onBoardClick);});
     }
   } else {
-    if(sq===selSq){selSq=null;legalDests=[];renderBoard(step.fen,step.hl,step.hl2,null,[],true);if(step.from&&step.to)drawArrow(step.from,step.to,'rgba(94,138,64,.7)');document.getElementById('board-grid').querySelectorAll('.bsq').forEach(function(c){c.addEventListener('click',onBoardClick);});return;}
+    if(sq===selSq){selSq=null;legalDests=[];renderBoard(step.fen,step.hl,step.hl2,null,[],true);if(step.from&&step.to&&lessonMiss)drawArrow(step.from,step.to,'rgba(94,138,64,.7)');document.getElementById('board-grid').querySelectorAll('.bsq').forEach(function(c){c.addEventListener('click',onBoardClick);});return;}
     // Try move
     var targetSq=sq;
-    if(selSq===step.from&&(targetSq===step.to)){
+    if((selSq===step.from&&targetSq===step.to)||(step.alt&&step.alt.indexOf(selSq+targetSq)>-1)||(step.goal==='check'&&(function(){var c=new Chess(step.fen);var m=c.move({from:selSq,to:targetSq,promotion:'q'});return !!m&&c.in_check();})())){
       // CORRECT
       var res=chessPos.move({from:selSq,to:targetSq,promotion:'q'});
       if(res){
-        stepDone=true;
-        var newFen=chessPos.fen();
+        stepDone=true; lessonSolved=true;
+        var newFen=chessPos.fen(); lessonFen=newFen;
         renderBoard(newFen,step.hl,[],null,[],false);
         // Flash correct
         var dest=document.querySelector('.bsq[data-sq="'+targetSq+'"]');
@@ -1965,14 +1998,17 @@ function onBoardClick(e){
       }
     } else {
       // WRONG
-      if(legalDests.indexOf(targetSq)>-1){
-        var wrongFlash=document.createElement('div');wrongFlash.className='sq-ov sq-correct';wrongFlash.style.background='rgba(200,50,40,.5)';
-        var destCell=document.querySelector('.bsq[data-sq="'+targetSq+'"]');
-        if(destCell){destCell.appendChild(wrongFlash);setTimeout(function(){if(wrongFlash.parentNode)wrongFlash.parentNode.removeChild(wrongFlash);},500);}
-      }
+      var wasLegal=legalDests.indexOf(targetSq)>-1;
       selSq=null;legalDests=[];
-      renderBoard(step.fen,step.hl,step.hl2,null,[],true);
-      if(step.from&&step.to)drawArrow(step.from,step.to,'rgba(94,138,64,.7)');
+      if(wasLegal){
+        lessonMiss++;
+        renderBoard(step.fen,step.hl,step.hl2,null,[],true);
+        var wrongFlash=document.createElement('div');wrongFlash.className='sq-ov sq-correct';wrongFlash.style.background='rgba(200,50,40,.5)';
+        var destCell=document.querySelector('#board-grid .bsq[data-sq="'+targetSq+'"]');
+        if(destCell){destCell.appendChild(wrongFlash);setTimeout(function(){if(wrongFlash.parentNode)wrongFlash.parentNode.removeChild(wrongFlash);},700);}
+        if(step.hint){var hb=document.getElementById('step-hint');hb.style.display='flex';document.getElementById('step-hint-text').textContent='Этот ход не решает задание. '+step.hint;}
+      } else renderBoard(step.fen,step.hl,step.hl2,null,[],true);
+      if(step.from&&step.to&&lessonMiss)drawArrow(step.from,step.to,'rgba(94,138,64,.7)');
       document.getElementById('board-grid').querySelectorAll('.bsq').forEach(function(c){c.addEventListener('click',onBoardClick);});
     }
   }
@@ -2059,7 +2095,7 @@ setTimeout(function(){var h=location.hash.slice(1); if(h&&document.getElementByI
 ══════════════════════════════════════════ */
 var DONE_KEY='chess-academy-done';
 function doneList(){try{return JSON.parse(localStorage.getItem(DONE_KEY)||'[]');}catch(e){return [];}}
-function markDone(id){var d=doneList(); if(d.indexOf(id)<0){d.push(id); try{localStorage.setItem(DONE_KEY,JSON.stringify(d));}catch(e){}} renderCourseList(); refreshHomeCourses();}
+function markDone(id){var d=doneList(); if(d.indexOf(id)<0){d.push(id); try{localStorage.setItem(DONE_KEY,JSON.stringify(d));}catch(e){}} try{var pp=profLoad(); profTouch(pp); profSave(pp);}catch(e){} renderCourseList(); refreshHomeCourses();}
 function courseCat(c){return c.id==='tactics'?'tactics':'pieces';}
 var courseFilter='all', courseSort='path';
 function renderCourseList(){
@@ -2109,8 +2145,8 @@ renderCourseList(); refreshHomeCourses();
    PLAY MODE — lightweight chess game, default quality: low
 ══════════════════════════════════════════ */
 var I18N={
-  ru:{playKicker:'Игра против компьютера',playTitle:'Играть в шахматы',playLead:'ИИ-тренер играет с вами и учит: разбирает каждый ход, предупреждает об угрозах и подсказывает лучший план.',language:'Язык',computer:'Компьютер',you:'Вы',statusReady:'Выберите настройки и нажмите «Играть».',settings:'Настройки партии',playAs:'Играть за',white:'Белых',black:'Чёрных',random:'Случайно',difficulty:'Уровень сложности',easy:'Лёгкий · ≈800',normal:'Средний · ≈1300',hard:'Сложный · ≈1800',master:'Мастер · 2500+',timeControl:'Контроль времени',noTimer:'Без таймера',quality:'Режим загрузки',playBtn:'Играть',resetBtn:'Сброс',moves:'Ходы',yourMove:'Ваш ход.',botMove:'Компьютер думает…',check:'Шах!',mateYouWin:'Мат! Вы победили.',mateBotWins:'Мат. Компьютер победил.',draw:'Ничья.',timeWin:'У соперника вышло время. Вы победили.',timeLose:'Ваше время вышло. Компьютер победил.',illegal:'Так ходить нельзя.',started:'Партия началась.'},
-  en:{playKicker:'Play against the computer',playTitle:'Play chess',playLead:'An AI coach plays and teaches you: it reviews every move, warns about threats and suggests the best plan.',language:'Language',computer:'Computer',you:'You',statusReady:'Choose settings and press “Play”.',settings:'Game settings',playAs:'Play as',white:'White',black:'Black',random:'Random',difficulty:'Difficulty',easy:'Easy · ≈800',normal:'Normal · ≈1300',hard:'Hard · ≈1800',master:'Master · 2500+',timeControl:'Time control',noTimer:'No timer',quality:'Loading mode',playBtn:'Play',resetBtn:'Reset',moves:'Moves',yourMove:'Your move.',botMove:'Computer is thinking…',check:'Check!',mateYouWin:'Checkmate! You win.',mateBotWins:'Checkmate. Computer wins.',draw:'Draw.',timeWin:'Time is up. You win.',timeLose:'Time is up. Computer wins.',illegal:'Illegal move.',started:'Game started.'}
+  ru:{playKicker:'Игра против компьютера',playTitle:'Играть в шахматы',playLead:'ИИ-тренер играет с вами и учит: разбирает каждый ход, предупреждает об угрозах и рекомендует ход.',language:'Язык',computer:'Компьютер',you:'Вы',statusReady:'Выберите настройки и нажмите «Играть».',settings:'Настройки партии',playAs:'Играть за',white:'Белых',black:'Чёрных',random:'Случайно',difficulty:'Уровень сложности',easy:'Лёгкий',normal:'Средний',hard:'Сложный',master:'Мастер',timeControl:'Контроль времени',noTimer:'Без таймера',quality:'Режим загрузки',playBtn:'Играть',resetBtn:'Сброс',moves:'Ходы',yourMove:'Ваш ход.',botMove:'Компьютер думает…',check:'Шах!',mateYouWin:'Мат! Вы победили.',mateBotWins:'Мат. Компьютер победил.',draw:'Ничья.',timeWin:'У соперника вышло время. Вы победили.',timeLose:'Ваше время вышло. Компьютер победил.',illegal:'Так ходить нельзя.',started:'Партия началась.'},
+  en:{playKicker:'Play against the computer',playTitle:'Play chess',playLead:'An AI coach plays and teaches you: it reviews every move, warns about threats and recommends a move.',language:'Language',computer:'Computer',you:'You',statusReady:'Choose settings and press “Play”.',settings:'Game settings',playAs:'Play as',white:'White',black:'Black',random:'Random',difficulty:'Difficulty',easy:'Easy',normal:'Normal',hard:'Hard',master:'Master',timeControl:'Time control',noTimer:'No timer',quality:'Loading mode',playBtn:'Play',resetBtn:'Reset',moves:'Moves',yourMove:'Your move.',botMove:'Computer is thinking…',check:'Check!',mateYouWin:'Checkmate! You win.',mateBotWins:'Checkmate. Computer wins.',draw:'Draw.',timeWin:'Time is up. You win.',timeLose:'Time is up. Computer wins.',illegal:'Illegal move.',started:'Game started.'}
 };
 var lang='ru';
 var game=null, humanColor='w', botColor='b', selectedGameSq=null, gameLegal=[], gameActive=false, timerId=null;
@@ -2141,8 +2177,8 @@ function gameSqSize(){
     if(w&&w>120)available=Math.min(available,w-58);
   });
 
-  if(viewport<=380)available=viewport-92;
-  else if(viewport<=640)available=viewport-96;
+  if(viewport<=380)available=Math.min(available,viewport-92);
+  else if(viewport<=640)available=Math.min(available,viewport-96);
   else if(viewport<=980)available=Math.min(available,368);
   else available=Math.min(available,416);
 
@@ -2218,12 +2254,28 @@ function onGameSquareClick(){
   }
   if(sq===selectedGameSq){clearGameSelection();return;}
   if(piece&&piece.color===humanColor){selectGameSquare(sq);return;}
-  window.__fenBeforeHuman=game.fen(); var move=game.move({from:selectedGameSq,to:sq,promotion:'q'});
+  var from=selectedGameSq, isPromo=game.moves({square:from,verbose:true}).some(function(m){return m.to===sq&&m.flags.indexOf('p')>-1;});
+  if(isPromo){pickPromotion(sq,function(pc){humanMove(from,sq,pc);});return;}
+  humanMove(from,sq,'q');
+}
+function humanMove(from,to,pc){
+  if(!canHumanMove())return;
+  window.__fenBeforeHuman=game.fen(); var move=game.move({from:from,to:to,promotion:pc||'q'});
   if(!move){setStatus(t('illegal')); clearGameSelection(); return;}
   clearGameSelection(false); afterMove(move,true); if(!game.game_over())setTimeout(botMove, botDelay());
 }
+function pickPromotion(sq,cb){
+  var old=document.getElementById('promo-pick'); if(old)old.remove();
+  var box=document.createElement('div'); box.id='promo-pick'; box.className='promo-pick'; box.setAttribute('role','dialog'); box.setAttribute('aria-label','Выберите фигуру');
+  var w=humanColor==='w', names={q:'Ферзь',r:'Ладья',b:'Слон',n:'Конь'};
+  box.innerHTML='<p>Пешка превращается в…</p>'+['q','r','b','n'].map(function(p){return '<button type="button" data-p="'+p+'" aria-label="'+names[p]+'"><span class="piece '+(w?'pw':'pb')+'">'+PC[w?p.toUpperCase():p]+'</span></button>';}).join('');
+  box.addEventListener('click',function(e){var b=e.target.closest('button'); if(!b)return; box.remove(); cb(b.dataset.p);});
+  box.addEventListener('keydown',function(e){if(e.key==='Escape'){box.remove(); clearGameSelection();}});
+  var wrap=document.querySelector('.game-board-wrap')||document.body; wrap.appendChild(box); var f=box.querySelector('button'); if(f)f.focus();
+}
 function selectGameSquare(sq){selectedGameSq=sq; gameLegal=game.moves({square:sq,verbose:true}).map(function(m){return m.to;}); renderGameBoard();}
 function clearGameSelection(render){selectedGameSq=null; gameLegal=[]; if(render!==false)renderGameBoard();}
+function gameSettingsLock(on){['side-select','difficulty-select','time-select','quality-select'].forEach(function(id){var e=document.getElementById(id);if(e)e.disabled=on;}); var n=document.getElementById('settings-note'); if(n)n.hidden=!on;}
 function startGame(){
   if(typeof Chess==='undefined'){setStatus('Не удалось загрузить доску. Проверьте интернет и обновите страницу.');return;}
   var side=document.getElementById('side-select').value;
@@ -2232,11 +2284,11 @@ function startGame(){
   game=new Chess(); gameActive=true; selectedGameSq=null; gameLegal=[]; sugFrom=null; sugTo=null;
   var base=parseInt(document.getElementById('time-select').value,10); humanSeconds=base; botSeconds=base; activeClock='w';
   var cc=document.getElementById('coach-card'); if(cc)cc.style.display='none';
-  document.getElementById('move-list').innerHTML=''; window.__resultShown=false; window.__toastFen=null; closeResult(); coachReset(); updateTimers(); startClock(); renderGameBoard(); setStatus(t('started')+' '+t('yourMove')); if(humanColor==='w')updateCoach(false);
+  document.getElementById('move-list').innerHTML=''; window.__resultShown=false; window.__toastFen=null; closeResult(); var pp=document.getElementById('promo-pick'); if(pp)pp.remove(); coachReset(); gameSettingsLock(true); updateTimers(); startClock(); renderGameBoard(); setStatus(t('started')+' '+t('yourMove')); if(humanColor==='w')updateCoach(false);
   if(humanColor==='b')setTimeout(botMove, botDelay());
 }
 function resetGame(){
-  stopClock();
+  stopClock(); gameSettingsLock(false);
   game=(typeof Chess!=='undefined')?new Chess():null;
   gameActive=false; selectedGameSq=null; gameLegal=[]; sugFrom=null; sugTo=null;
   var base=parseInt(document.getElementById('time-select').value,10); humanSeconds=base; botSeconds=base;
@@ -2247,15 +2299,23 @@ function resetGame(){
   updateTimers(); renderGameBoard();
   setStatus(typeof Chess==='undefined'?'Не удалось загрузить доску. Проверьте интернет и обновите страницу.':t('statusReady'));
 }
-function startClock(){stopClock(); var base=parseInt(document.getElementById('time-select').value,10); if(base===0)return; timerId=setInterval(function(){
+function canMate(color){
+  var b=game.board(),own=[],opp=0; b.forEach(function(r){r.forEach(function(p){if(!p||p.type==='k')return; if(p.color===color)own.push(p.type); else opp++;});});
+  if(!own.length)return false;
+  if(own.length===1&&(own[0]==='b'||own[0]==='n')&&opp===0)return false;
+  return true;
+}
+var clockLast=0;
+function startClock(){stopClock(); var base=parseInt(document.getElementById('time-select').value,10); if(base===0)return; clockLast=Date.now(); timerId=setInterval(function(){
+  var now=Date.now(), dt=(now-clockLast)/1000; clockLast=now;
   if(!gameActive||!game||game.game_over())return;
-  if(game.turn()===humanColor){humanSeconds--;} else {botSeconds--;}
+  if(game.turn()===humanColor){humanSeconds-=dt;} else {botSeconds-=dt;}
   updateTimers();
-  if(humanSeconds<=0){gameActive=false;stopClock();setStatus(t('timeLose'));showResult('loss','time');}
-  if(botSeconds<=0){gameActive=false;stopClock();setStatus(t('timeWin'));showResult('win','time');}
-},1000);}
+  if(humanSeconds<=0){humanSeconds=0;gameActive=false;stopClock();if(canMate(botColor)){setStatus(t('timeLose'));showResult('loss','time');}else{setStatus(t('draw'));showResult('draw','timeout-draw');}}
+  else if(botSeconds<=0){botSeconds=0;gameActive=false;stopClock();if(canMate(humanColor)){setStatus(t('timeWin'));showResult('win','time');}else{setStatus(t('draw'));showResult('draw','timeout-draw');}}
+},250);}
 function stopClock(){if(timerId){clearInterval(timerId);timerId=null;}}
-function fmt(sec){if(sec===0&&parseInt(document.getElementById('time-select').value,10)===0)return '∞'; sec=Math.max(0,sec); var m=Math.floor(sec/60),s=sec%60; return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
+function fmt(sec){if(sec===0&&parseInt(document.getElementById('time-select').value,10)===0)return '∞'; sec=Math.max(0,Math.ceil(sec)); var m=Math.floor(sec/60),s=sec%60; return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
 function updateTimers(){var ht=document.getElementById('human-timer'),bt=document.getElementById('bot-timer'); if(ht)ht.textContent=fmt(humanSeconds); if(bt)bt.textContent=fmt(botSeconds);}
 function afterMove(move,isHumanMove){
   sugFrom=null; sugTo=null; playMoveSound(move,game);
@@ -2482,7 +2542,7 @@ var SF_LEVELS={easy:{skill:1,movetime:150},normal:{skill:6,movetime:350},hard:{s
 function setEngineBadge(state){
   var b=document.getElementById('engine-badge'); if(!b)return;
   b.className='engine-badge '+state;
-  var txt={loading:'ИИ-тренер загружается…',ready:'ИИ-тренер готов',fallback:'Простой режим: нет интернета'}[state]||'';
+  var txt={loading:'ИИ-тренер загружается…',ready:'ИИ-тренер готов',fallback:'Встроенный режим: шахматная программа не загрузилась'}[state]||'';
   var s=b.querySelector('span'); if(s)s.textContent=txt;
 }
 function sfInit(){
@@ -2512,13 +2572,14 @@ function sfLine(line){
     if(m&&line.indexOf('bound')===-1){j.res.type=m[1]; j.res.value=parseInt(m[2],10); j.res.pv=line.split(' pv ')[1].trim().split(' ');}
     var d=line.match(/ depth (\d+)/); if(d)j.res.depth=+d[1];
   } else if(line.indexOf('bestmove')===0){
-    j.res.bestmove=line.split(' ')[1];
+    j.res.bestmove=line.split(' ')[1]; clearTimeout(j.timer);
     SF.cur=null; SF.busy=false; j.resolve(j.res); sfNext();
   }
 }
 function sfNext(){
   if(!SF.ready||SF.busy||!SF.queue.length)return;
   var j=SF.queue.shift(); SF.cur=j; SF.busy=true; j.res={fen:j.fen};
+  j.timer=setTimeout(function(){if(SF.cur!==j)return; try{SF.worker.postMessage('stop');}catch(e){} setTimeout(function(){if(SF.cur!==j)return; SF.cur=null; SF.busy=false; j.resolve(null); sfNext();},1500);},j.movetime+5000);
   SF.worker.postMessage('setoption name Skill Level value '+j.skill);
   SF.worker.postMessage('position fen '+j.fen);
   SF.worker.postMessage('go movetime '+j.movetime);
@@ -2573,8 +2634,9 @@ var VERDICT={
   mistake:{icon:'&#10007;',cls:'danger',title:'Ошибка',mark:'?'},
   blunder:{icon:'&#9888;',cls:'danger',title:'Грубая ошибка',mark:'??'}
 };
+function coachRecount(){var s={total:0,best:0,good:0,inacc:0,mistake:0,blunder:0};Object.keys(COACH.kinds||{}).forEach(function(k){s.total++;s[COACH.kinds[k]]++;});COACH.stats=s;}
 function coachReset(){
-  COACH.prev=null; COACH.notes={}; COACH.review={}; COACH.token++;
+  COACH.prev=null; COACH.notes={}; COACH.review={}; COACH.kinds={}; COACH.assisted=hintsOn(); COACH.pending=null; COACH.token++;
   var rv=document.getElementById('coach-review'); if(rv)rv.innerHTML='';
   COACH.stats={total:0,best:0,good:0,inacc:0,mistake:0,blunder:0};
   updateEvalBar(null); renderCoachStats();
@@ -2584,7 +2646,7 @@ function renderCoachStats(){
   var s=COACH.stats;
   if(!s.total||(!hintsOn()&&gameActive)){el.innerHTML='';return;}
   var acc=Math.round(100*(s.best+s.good+0.5*s.inacc)/s.total);
-  el.innerHTML='<div><b>'+acc+'%</b><span>точность</span></div><div><b>'+(s.best+s.good)+'</b><span>хороших</span></div><div><b>'+s.inacc+'</b><span>неточн.</span></div><div><b>'+(s.mistake+s.blunder)+'</b><span>ошибок</span></div>';
+  el.innerHTML='<div><b>'+acc+'%</b><span>качество ходов</span></div><div><b>'+(s.best+s.good)+'</b><span>хороших</span></div><div><b>'+s.inacc+'</b><span>неточн.</span></div><div><b>'+(s.mistake+s.blunder)+'</b><span>ошибок</span></div>';
 }
 function coachLine(el,cls,icon,html){
   html=ruText(html);
@@ -2612,17 +2674,23 @@ function showResult(kind,reason){
   var T={
     win:{icon:'&#127942;',title:reason==='time'?'Победа по времени!':'Победа! <em>Мат</em>',sub:reason==='time'?'У соперника закончилось время.':'Вы поставили мат на '+moves+'-м ходу.'},
     loss:{icon:'&#9818;',title:reason==='time'?'Время вышло':(reason==='resign'?'Партия <em>сдана</em>':'Мат. <em>Победил ИИ</em>'),sub:'Посмотрите список ходов: ошибки отмечены знаками ? и ??. Так видно, где партия пошла не так.'},
-    draw:{icon:'&#189;',title:reason==='stalemate'?'Пат. <em>Ничья</em>':'<em>Ничья</em>',sub:reason==='stalemate'?'У соперника нет ходов, но его король не под шахом.':'Ни одна сторона не может победить.'}
+    draw:{icon:'&#189;',title:reason==='stalemate'?'Пат. <em>Ничья</em>':'<em>Ничья</em>',sub:reason==='stalemate'?'У соперника нет ходов, но его король не под шахом.':(reason==='timeout-draw'?'Время вышло, но у соперника не осталось фигур, чтобы поставить мат.':'Ни одна сторона не может победить.')}
   }[kind];
   document.getElementById('result-icon').innerHTML=T.icon;
   document.getElementById('result-title').innerHTML=T.title;
   document.getElementById('result-sub').textContent=T.sub;
-  document.getElementById('result-stats').innerHTML=(moves?'<span><b>'+moves+'</b>'+pl(moves,['ход','хода','ходов'])+'</span>':'')+(acc!=null?'<span><b>'+acc+'%</b>точность</span>':'');
-  var eg=eloAfterGame(kind==='win'?1:(kind==='draw'?.5:0));
-  if(eg)document.getElementById('result-stats').innerHTML+='<span><b>'+eg.r+'</b>рейтинг '+(eg.delta>=0?'+':'&#8722;')+Math.abs(eg.delta)+'</span>';
-  profileAddGame(kind,eg);
-  renderReview();
+  document.getElementById('result-stats').innerHTML='';
   ov.className='result-overlay on '+kind;
+  gameSettingsLock(false);
+  var finish=function(){
+    var st=COACH&&COACH.stats, acc2=st&&st.total?Math.round(100*(st.best+st.good+0.5*st.inacc)/st.total):null;
+    document.getElementById('result-stats').innerHTML=(moves?'<span><b>'+moves+'</b>'+pl(moves,['ход','хода','ходов'])+'</span>':'')+(acc2!=null?'<span><b>'+acc2+'%</b>точность</span>':'');
+    var eg=eloAfterGame(kind==='win'?1:(kind==='draw'?.5:0));
+    if(eg)document.getElementById('result-stats').innerHTML+='<span><b>'+eg.r+'</b>рейтинг '+(eg.delta>=0?'+':'&#8722;')+Math.abs(eg.delta)+'</span>';
+    profileAddGame(kind,eg);
+    renderReview();
+  };
+  Promise.race([Promise.resolve(COACH&&COACH.pending),new Promise(function(r){setTimeout(r,2500);})]).then(function(){setTimeout(finish,50);},finish);
   if(kind==='win')fireworks(3);
 }
 function closeResult(){var ov=document.getElementById('result-overlay'); if(ov)ov.className='result-overlay';}
@@ -2656,7 +2724,7 @@ window.fireworks=fireworks;
 /* ══ ТЕСТ РЕЙТИНГА ЭЛО ══ */
 var ELO_KEY='chess-academy-elo';
 var ELO_TEST=[
- {r:500,title:'Ферзь и король',fen:'2k5/3Q4/2K5/8/8/8/8/8 w - - 0 1',ok:['d7c7','d7e8'],task:'Поставьте мат в один ход.',best:'Ферзь c7 или e8, мат.',story:'С этого мата начинают все шахматные школы: ферзь подходит к королю вплотную, а свой король его защищает.'},
+ {r:500,title:'Ферзь и король',fen:'2k5/8/2KQ4/8/8/8/8/8 w - - 0 1',ok:['d6c7','d6f8'],task:'Поставьте мат в один ход.',best:'Ферзь c7 или f8, мат.',story:'С этого мата начинают все шахматные школы: ферзь подходит к королю вплотную, а свой король его защищает.'},
  {r:700,title:'Последняя горизонталь',fen:'6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1',ok:['a1a8'],task:'Поставьте мат в один ход.',best:'Ладья a8, мат.',story:'Короля запирают его же пешки. Опытные игроки заранее делают ему «форточку» ходом h3 или h6.'},
  {r:850,title:'Детский мат',fen:'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4',ok:['h5f7'],task:'Поставьте мат в один ход.',best:'Ферзь берёт на f7, мат.',story:'Самая короткая ловушка для новичков. Слабое место в начале партии — пешка f7: её защищает только король.'},
  {r:1000,title:'Вилка конём',fen:'r3N2k/8/8/1q6/8/8/8/4K3 w - - 0 1',ok:['e8c7'],task:'Выиграйте материал одним ходом.',best:'Конь c7: нападение сразу на ферзя и ладью.',story:'Конь — главный мастер вилок. Его удар нельзя закрыть, поэтому одна из двух фигур обязательно пропадёт.'},
@@ -2690,7 +2758,7 @@ var ELO_LEVELS=[
 var BOT_ELO={easy:800,normal:1300,hard:1800,master:2500};
 var eloState={i:0,res:[],sel:null,dests:[],answered:false,fen:null,hl:[]};
 function eloLoad(){try{return JSON.parse(localStorage.getItem(ELO_KEY)||'null');}catch(e){return null;}}
-function eloSave(o){var prev=eloLoad(); o.hist=(prev&&prev.hist)||[]; o.hist.push([Date.now(),o.r]); if(o.hist.length>60)o.hist=o.hist.slice(-60); try{localStorage.setItem(ELO_KEY,JSON.stringify(o));}catch(e){} eloRefreshBadges(); if(typeof checkAchievements==='function')setTimeout(checkAchievements,1500);}
+function eloSave(o){var prev=eloLoad(); o.hist=(prev&&prev.hist)||[]; o.hist.push([Date.now(),o.r]); if(o.hist.length>60)o.hist=o.hist.slice(-60); try{localStorage.setItem(ELO_KEY,JSON.stringify(o));}catch(e){} eloRefreshBadges(); if(window.buildPuzzleCards)window.buildPuzzleCards(); if(typeof checkAchievements==='function')setTimeout(checkAchievements,1500);}
 function eloEstimate(res){
   var all=res.concat([{r:1000,ok:1},{r:1000,ok:0}]),best=1000,bestL=-1e9;
   for(var R=200;R<=2800;R+=5){var L=0;for(var i=0;i<all.length;i++){var p=1/(1+Math.pow(10,(all[i].r-R)/400));L+=Math.log(all[i].ok?p:1-p);} if(L>bestL){bestL=L;best=R;}}
@@ -2717,9 +2785,9 @@ function eloIntro(){
   var o=eloLoad();
   document.getElementById('elo-app').innerHTML='<div class="elo-intro"><div class="elo-card">'+
    '<h2 class="elo-h">Что такое <em>рейтинг Эло</em></h2>'+
-   '<p>Систему придумал физик и шахматист Арпад Эло. С 1970 года по ней считает рейтинг Международная шахматная федерация ФИДЕ. Чем выше число, тем сильнее игрок: новичок начинает примерно с 800, гроссмейстер играет на 2500.</p>'+
+   '<p>Систему придумал физик и шахматист Арпад Эло. С 1970 года по ней считает рейтинг Международная шахматная федерация ФИДЕ. Чем выше число, тем сильнее игрок: новичок начинает примерно с 800, у гроссмейстеров рейтинг обычно выше 2500. Звание и рейтинг — разные вещи: звание присуждают за результаты в турнирах.</p>'+
    '<ul class="elo-rules"><li><b>12</b><span>позиций, от простых к сложным</span></li><li><b>1</b><span>ход в каждой: нажмите на фигуру, потом на поле</span></li><li><b>5</b><span>минут, торопиться не нужно</span></li></ul>'+
-   '<p class="elo-note">Не знаете ответ? Нажмите «Пропустить»: это честнее, чем угадывать, и результат будет точнее.</p>'+
+   '<p class="elo-note">Не знаете ответ? Нажмите «Пропустить»: это честнее, чем угадывать. Если позиции вам уже знакомы, результат окажется выше настоящей силы.</p>'+
    '<div class="elo-actions"><button class="btn-primary" onclick="eloStart()">'+(o?'Пройти тест ещё раз':'Начать тест')+'</button>'+(o?'<span class="elo-last">Прошлый результат: <b>'+o.r+'</b></span>':'')+'</div>'+
    '</div><div class="elo-card elo-card-scale"><h3 class="elo-h3">Шкала мира шахмат</h3>'+eloScaleHtml(o&&o.r)+'</div></div>';
 }
@@ -2784,7 +2852,7 @@ function eloResult(){
   document.getElementById('elo-app').innerHTML='<div class="elo-intro"><div class="elo-card elo-result">'+
    '<div class="elo-big"><small>Ваш рейтинг</small><b>'+r+'</b><span>'+lv.name+'</span></div>'+
    '<p>'+lv.text+'</p>'+
-   '<p class="elo-note">Решено '+solved+' из '+ELO_TEST.length+'.'+(prev?' Прошлый результат: '+prev.r+'.':'')+' Оценка примерная: официальный рейтинг ФИДЕ дают только за турнирные партии. Дальше он будет меняться после ваших партий с ИИ.</p>'+
+   '<p class="elo-note">Решено '+solved+' из '+ELO_TEST.length+'.'+(prev?' Прошлый результат: '+prev.r+'.':'')+' Оценка примерная: официальный рейтинг ФИДЕ дают только за турнирные партии. Дальше он будет меняться после самостоятельных партий с ИИ, без подсказок и отмены ходов.</p>'+
    '<div class="elo-actions"><button class="btn-primary" onclick="eloPlay(\''+lv.bot+'\')">Сыграть с ИИ · '+botName+'</button><button class="prev-btn" onclick="eloStart()">Пройти ещё раз</button></div>'+
    '<ul class="elo-list">'+list+'</ul>'+
    '</div><div class="elo-card elo-card-scale"><h3 class="elo-h3">Где вы на шкале</h3>'+eloScaleHtml(r)+'</div></div>';
@@ -2793,7 +2861,7 @@ function eloResult(){
 }
 window.eloPlay=function(bot){var s=document.getElementById('difficulty-select'); if(s)s.value=bot; showPage('play');};
 function eloAfterGame(score){
-  var o=eloLoad(); if(!o)return null;
+  var o=eloLoad(); if(!o||COACH.assisted)return null;
   var d=document.getElementById('difficulty-select'), opp=BOT_ELO[d?d.value:'normal']||1300;
   var exp=1/(1+Math.pow(10,(opp-o.r)/400)), delta=Math.round(32*(score-exp));
   o.r=Math.max(100,o.r+delta); o.games=(o.games||0)+1; eloSave(o); return {r:o.r,delta:delta};
@@ -2817,7 +2885,7 @@ function setPlayMode(mode,silent){
   if(silent||!game)return;
   sugFrom=null; sugTo=null; renderGameBoard(); renderMoveList(); renderCoachStats();
   if(mode==='solo'){if(gameActive)coachSolo();}
-  else if(gameActive&&game.turn()===humanColor)updateCoach(false);
+  else{if(gameActive)COACH.assisted=true; if(gameActive&&game.turn()===humanColor)updateCoach(false);}
 }
 document.querySelectorAll('.mode-opt').forEach(function(b){b.addEventListener('click',function(){setPlayMode(b.dataset.mode);});});
 (function(){var m='coach';try{m=localStorage.getItem(MODE_KEY)||'coach';}catch(e){} setPlayMode(m,true);
@@ -2851,7 +2919,8 @@ window.undoMove=function(){
   if(!game||!gameActive||!hintsOn()||game.turn()!==humanColor)return;
   var n=game.history().length; if(n<2&&!(n===1&&humanColor==='b'))return;
   var k=humanColor==='b'&&n===1?0:2; if(n<2)return;
-  for(var i=0;i<k;i++){game.undo(); delete COACH.notes[game.history().length]; delete COACH.review[game.history().length];}
+  for(var i=0;i<k;i++){game.undo(); var hl=game.history().length; delete COACH.notes[hl]; delete COACH.review[hl]; if(COACH.kinds)delete COACH.kinds[hl];}
+  coachRecount(); renderCoachStats(); COACH.assisted=true;
   COACH.prev=null; COACH.token++;
   sugFrom=null; sugTo=null; selectedGameSq=null; gameLegal=[];
   renderGameBoard(); renderMoveList(); updateStatus(); updateCoach(false);
@@ -2863,8 +2932,7 @@ window.resignGame=function(){
 };
 window.copyPgn=function(btn){
   if(!game)return; var txt=game.pgn()||'';
-  var done=function(){var o=btn.textContent;btn.textContent='Скопировано';setTimeout(function(){btn.textContent=o;},1500);};
-  if(navigator.clipboard)navigator.clipboard.writeText(txt).then(done,done); else done();
+  copyText(txt,btn);
 };
 function renderReview(){
   var el=document.getElementById('coach-review'), s=COACH.stats; if(!el)return;
@@ -2878,7 +2946,7 @@ function renderReview(){
   if(!items.length)h+='<p class="review-clean">Ни одной ошибки. Чистая партия!</p>';
   else{h+='<p class="review-lead">Главные моменты партии: здесь можно было сыграть сильнее.</p><ol class="review-list">';
     items.forEach(function(r){var no=Math.floor(r.ply/2)+1+(r.ply%2?'...':'.');var mk=VERDICT[r.kind]?VERDICT[r.kind].mark:'';
-      h+='<li class="'+r.kind+'"><span class="rv-move">'+no+' '+ruSan(r.san)+'<sup>'+mk+'</sup></span><span class="rv-text">'+(r.best?'Сильнее было <b>'+ruSan(r.best)+'</b>.':'')+' Шансы снизились на '+r.loss+'%.</span></li>';});
+      h+='<li class="'+r.kind+'"><span class="rv-move">'+no+' '+ruSan(r.san)+'<sup>'+mk+'</sup></span><span class="rv-text">'+(r.best?'Сильнее было <b>'+ruSan(r.best)+'</b>.':'')+' Оценка шансов снизилась на '+r.loss+' '+pl(r.loss,['пункт','пункта','пунктов'])+'.</span></li>';});
     h+='</ol>';}
   el.innerHTML=h+'</div>';
   renderMoveList(); renderCoachStats();
@@ -2910,6 +2978,7 @@ function profileAddGame(kind,eg){
   var p=profLoad(), d=document.getElementById('difficulty-select'), s=COACH.stats;
   p.games.unshift({t:Date.now(),res:kind,lvl:d?d.value:'normal',mode:hintsOn()?'coach':'solo',color:humanColor,moves:game?Math.ceil(game.history().length/2):0,
     acc:s.total?Math.round(100*(s.best+s.good+0.5*s.inacc)/s.total):null,r:eg?eg.r:null,pgn:game?game.pgn():''});
+  p.tot=p.tot||{win:0,loss:0,draw:0}; p.tot[kind]=(p.tot[kind]||0)+1;
   if(p.games.length>50)p.games=p.games.slice(0,50);
   profTouch(p); profSave(p); setTimeout(checkAchievements,2600);
 }
@@ -2946,6 +3015,7 @@ function renderProfile(){
   var app=document.getElementById('profile-app'); if(!app)return;
   var p=profLoad(), o=eloLoad(), lv=o?eloLevel(o.r):null, gm=p.games;
   var w=gm.filter(function(g){return g.res==='win';}).length, dr=gm.filter(function(g){return g.res==='draw';}).length, l=gm.length-w-dr;
+  if(p.tot&&(p.tot.win+p.tot.loss+p.tot.draw)>=gm.length){w=p.tot.win;dr=p.tot.draw;l=p.tot.loss;}
   var total=PUZZLES.reduce(function(n,c){return n+c.problems.length;},0), pz=p.solved.filter(function(x){return x.indexOf('daily')<0;}).length;
   var LV={easy:'Лёгкий',normal:'Средний',hard:'Сложный',master:'Мастер'}, RES={win:'Победа',loss:'Поражение',draw:'Ничья'};
   var initial=p.name?p.name.trim().charAt(0).toUpperCase():'&#9817;';
@@ -2974,7 +3044,12 @@ function renderProfile(){
   var nm=document.getElementById('prof-name');
   nm.addEventListener('input',function(){var q=profLoad();q.name=nm.value.trim();profSave(q);document.querySelector('.prof-avatar').innerHTML=q.name?q.name.charAt(0).toUpperCase():'&#9817;';});
 }
-window.copyGamePgn=function(i,btn){var g=profLoad().games[i]; if(!g)return; var done=function(){var o=btn.textContent;btn.textContent='Скопировано';setTimeout(function(){btn.textContent=o;},1500);}; if(navigator.clipboard)navigator.clipboard.writeText(g.pgn||'').then(done,done);};
+function copyText(txt,btn){
+  var o=btn.textContent, flash=function(m){btn.textContent=m;setTimeout(function(){btn.textContent=o;},1600);};
+  var manual=function(){flash('Не скопировалось'); window.prompt('Скопируйте запись вручную:',txt);};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(function(){flash('Скопировано');},manual); else manual();
+}
+window.copyGamePgn=function(i,btn){var g=profLoad().games[i]; if(!g)return; copyText(g.pgn||'',btn);};
 var BACKUP_KEYS=[PROFILE_KEY,ELO_KEY,DONE_KEY,MODE_KEY,SOUND_KEY];
 window.exportProgress=function(){
   var data={app:'chess-academy',v:1,saved:new Date().toISOString(),data:{}};
@@ -2984,8 +3059,17 @@ window.exportProgress=function(){
 };
 window.importProgress=function(inp){
   var f=inp.files&&inp.files[0]; if(!f)return; var rd=new FileReader();
-  rd.onload=function(){try{var d=JSON.parse(rd.result); if(d.app!=='chess-academy'||!d.data)throw 0;
-    Object.keys(d.data).forEach(function(k){if(BACKUP_KEYS.indexOf(k)>-1)localStorage.setItem(k,d.data[k]);});
+  rd.onload=function(){try{var d=JSON.parse(rd.result); if(d.app!=='chess-academy'||!d.data||typeof d.data!=='object')throw 0;
+    var keys=Object.keys(d.data).filter(function(k){return BACKUP_KEYS.indexOf(k)>-1;}); if(!keys.length)throw 0;
+    keys.forEach(function(k){var v=d.data[k]; if(typeof v!=='string')throw 0;
+      if(k===MODE_KEY){if(v!=='coach'&&v!=='solo')throw 0;return;}
+      if(k===SOUND_KEY)return;
+      var j=JSON.parse(v);
+      if(k===PROFILE_KEY&&(typeof j!=='object'||!j||(j.games&&!Array.isArray(j.games))||(j.solved&&!Array.isArray(j.solved))||(j.days&&!Array.isArray(j.days))))throw 0;
+      if(k===ELO_KEY&&j!==null&&(typeof j.r!=='number'||!isFinite(j.r)))throw 0;
+      if(k===DONE_KEY&&!Array.isArray(j))throw 0;});
+    var backup={}; BACKUP_KEYS.forEach(function(k){var v=localStorage.getItem(k); if(v!=null)backup[k]=v;}); try{localStorage.setItem('chess-academy-backup',JSON.stringify(backup));}catch(e){}
+    keys.forEach(function(k){localStorage.setItem(k,d.data[k]);});
     showToast('good','&#10003;','Прогресс загружен','Профиль, рейтинг и пройденные уроки восстановлены.'); renderProfile(); profBadge(); eloRefreshBadges(); renderCourseList(); refreshHomeCourses();
   }catch(e){showToast('danger','&#9888;','Не тот файл','Выберите файл, сохранённый кнопкой «Сохранить прогресс в файл».');}};
   rd.readAsText(f);
@@ -3016,7 +3100,7 @@ function renderDaily(){
 }
 window.openDaily=function(){var d=dailyPick(); loadPuzzleSet(d.set); pzIdx=d.idx; renderPuzzle(); window.scrollTo(0,0);};
 
-(function(){var p=profLoad(); profTouch(p); profSave(p);})();
+
 setTimeout(function(){renderDaily();},0); profBadge();
 window.renderProfile=renderProfile; window.renderDailyW=renderDaily;
 
@@ -3077,14 +3161,15 @@ function updateCoach(afterHumanMove){
   var hist=game.history({verbose:true}), lastMove=afterHumanMove?hist[hist.length-1]:null, ply=hist.length-1;
   var fenBefore=window.__fenBeforeHuman||null;
   if(afterHumanMove&&!solo){coachLine(mainEl,'muted','&#8987;','Тренер оценивает ход <strong>'+lastMove.san+'</strong>…'); coachHide(sugEl); coachHide(warnEl);}
-  else if(!game.game_over()&&hintsOn()){coachLine(sugEl,'muted','&#8987;','Тренер ищет лучший план…');}
-  sfAsk(fen,{skill:20,movetime:900}).then(function(res){
+  else if(!game.game_over()&&hintsOn()){coachLine(sugEl,'muted','&#8987;','Тренер ищет рекомендуемый ход…');}
+  COACH.pending=sfAsk(fen,{skill:20,movetime:900}).then(function(res){
+    if(token!==COACH.token)return;
     if(!res){updateCoachLocal(afterHumanMove);return;}
     if(!game)return;
     var cpW=sfScoreFor(res,'w'), cpH=sfScoreFor(res,humanColor);
     if(game.game_over()){cpW=game.in_checkmate()?(game.turn()==='w'?-10000:10000):0; cpH=humanColor==='w'?cpW:-cpW;}
-    if(!afterHumanMove){COACH.prev={fen:fen,cp:cpH,best:res.bestmove};}
     if(token!==COACH.token)return;
+    if(!afterHumanMove){COACH.prev={fen:fen,cp:cpH,best:res.bestmove};}
     if(!solo)updateEvalBar(cpW);
     if(afterHumanMove){
       var prev=COACH.prev&&COACH.prev.fen===fenBefore?COACH.prev:null;
@@ -3097,15 +3182,15 @@ function updateCoach(afterHumanMove){
         kind=isBest||game.in_checkmate()?'best':(wpLoss<12?'good':(wpLoss<22?'inacc':(wpLoss<33?'mistake':'blunder')));
         if(!isBest&&prev.cp>=700&&cpH>=500)kind='good';           /* и так выигрываешь */
         if(!isBest&&prev.cp<=-900&&cpH<=-900&&kind!=='good')kind='inacc'; /* и так проигрываешь */
-        COACH.stats.total++; COACH.stats[kind]++;
+        COACH.kinds[ply]=kind; coachRecount();
         COACH.notes[ply]=VERDICT[kind].mark; renderMoveList(); renderCoachStats();
         var v=VERDICT[kind], html='<strong>'+v.title+'</strong> · '+lastMove.san+'. ';
-        if(kind==='best')html+=game.in_checkmate()?'Мат! Отличная партия.':'Сильнее сыграть было нельзя.';
+        if(kind==='best')html+=game.in_checkmate()?'Мат! Отличная партия.':'Это лучший ход по расчёту тренера.';
         else if(kind==='good')html+='Позиция в порядке.';
         else{
           var before=new Chess(fenBefore), bm=uciToMove(before,prev.best);
           COACH.review[ply]={san:lastMove.san,kind:kind,best:bm?bm.san:null,loss:Math.round(wpLoss)};
-          html+='Шансы на победу снизились на '+Math.round(wpLoss)+'%. ';
+          html+='Оценка ваших шансов снизилась на '+Math.round(wpLoss)+' '+pl(Math.round(wpLoss),['пункт','пункта','пунктов'])+' из 100. ';
           if(bm)html+='Сильнее было <strong>'+bm.san+'</strong> — '+explainBestMove(bm,before,humanColor);
         }
         if(!solo)coachLine(mainEl,v.cls,v.icon,html);
@@ -3127,7 +3212,7 @@ function updateCoach(afterHumanMove){
     if(warn2)coachLine(warnEl,'danger','&#9888;',warn2); else coachHide(warnEl);
     var bm2=uciToMove(game,res.bestmove);
     if(bm2&&hintsOn()){
-      coachLine(sugEl,'best','&#128161;','Лучший план: <strong>'+bm2.san+'</strong> — '+explainBestMove(bm2,game,humanColor));
+      coachLine(sugEl,'best','&#128161;','Рекомендуемый ход: <strong>'+bm2.san+'</strong> — '+explainBestMove(bm2,game,humanColor));
       sugFrom=bm2.from; sugTo=bm2.to; renderGameBoard();
     } else coachHide(sugEl);
   });
@@ -3171,14 +3256,14 @@ function explainBestMove(mv,chess,playerColor){
   chess.move(mv); var mate=chess.in_checkmate(), chk=chess.in_check(), evalAfter=evaluatePosition(chess,playerColor); chess.undo();
   var cv=mv.captured?(PV[mv.captured]||0):0,pv=PV[mv.piece]||0;
   if(mate)return'это мат: партия заканчивается сразу.';
-  if(mv.captured&&cv>=pv)return'выигрывает материал: '+NOMN[mv.captured]+' не дешевле вашей фигуры.';
-  if(mv.captured)return'забирает фигуру и не отдаёт инициативу.';
-  if(chk)return'шах заставляет соперника защищаться, а вы выигрываете темп.';
+  if(mv.captured&&cv>=pv)return'забирает материал: '+NOMN[mv.captured]+' стоит не меньше вашей фигуры. Проверьте, нет ли ответного взятия.';
+  if(mv.captured)return'забирает фигуру соперника.';
+  if(chk)return'это шах: сопернику придётся защищать короля.';
   if(mv.flags.indexOf('k')>-1||mv.flags.indexOf('q')>-1)return'рокировка прячет короля и подключает ладью.';
   if((mv.piece==='n'||mv.piece==='b')&&chess.history().length<10)return'развитие фигуры: меньше фигур спит на начальной линии.';
   if(mv.piece==='p'&&isCenter(mv.to))return'ход в центр: вашим фигурам станет просторнее.';
   if(evalAfter>180)return'позиция после этого хода заметно лучше по оценке тренера.';
-  return'это самый надёжный ход: он не подставляет фигуры и улучшает позицию.';
+  return'по расчёту тренера этот ход сильнее остальных.';
 }
 function analyzeHumanMove(move){
   var moved=pieceAt(game,move.to);
@@ -3215,7 +3300,7 @@ function updateCoachLocal(afterHumanMove){
   if(bm){
     var explain=explainBestMove(bm,game,humanColor);
     sugEl.style.cssText='display:flex;margin-top:'+(warn2?'8px':'0')+';padding:8px 11px;background:#EAF4E4;border:1px solid #B4D0A8;border-radius:9px;font-size:12.5px;color:#1E4A2A;line-height:1.65;gap:7px;align-items:flex-start';
-    sugEl.innerHTML='<span style="flex-shrink:0">&#128161;</span><span>Лучший план: <strong style="color:#2E5A1A">'+ruSan(bm.san)+'</strong> — '+explain+'</span>';
+    sugEl.innerHTML='<span style="flex-shrink:0">&#128161;</span><span>Рекомендуемый ход: <strong style="color:#2E5A1A">'+ruSan(bm.san)+'</strong> — '+explain+'</span>';
     sugFrom=bm.from; sugTo=bm.to; renderGameBoard();
   } else {sugEl.style.display='none';}
 }
@@ -3257,7 +3342,7 @@ function initPlay(){
   var resetBtn=document.getElementById('reset-game'); if(resetBtn)resetBtn.addEventListener('click',resetGame);
   var langSel=document.getElementById('lang-select'); if(langSel)langSel.addEventListener('change',function(){lang=this.value;applyLang();});
   var timeSel=document.getElementById('time-select'); if(timeSel)timeSel.addEventListener('change',function(){if(!gameActive)resetGame();});
-  window.addEventListener('resize',function(){if(currentCourse)renderStep(); renderGameBoard(); if(pzCourse)renderPuzzle();});
+  
   resetGame();
   applyLang(); renderGameBoard();
 }
@@ -3267,13 +3352,13 @@ initPlay();
 ══════════════════════════════════════════ */
 var PUZZLES=[
 {id:'mate1',title:'Мат в 1 ход',icon:'&#9812;',desc:'Найдите ход, после которого королю не спастись',problems:[
-  {title:'Ферзь под защитой короля',text:'Белые ходят. Поставьте мат в один ход.',fen:'2k5/3Q4/2K5/8/8/8/8/8 w - - 0 1',from:'d7',to:'c7',hint:'Ферзь должен встать рядом с королём, но под защитой белого короля.',success:'Qc7# — ферзя нельзя взять, потому что поле c7 защищает белый король c6.'},
+  {title:'Ферзь под защитой короля',text:'Белые ходят. Поставьте мат в один ход.',fen:'2k5/8/2KQ4/8/8/8/8/8 w - - 0 1',from:'d6',to:'c7',hint:'Ферзь должен встать рядом с королём, но под защитой белого короля.',success:'Qc7# — ферзя нельзя взять, потому что поле c7 защищает белый король c6.'},
   {title:'Ферзь закрывает угол',text:'Белые ходят. Поставьте мат в один ход.',fen:'7k/8/6QK/8/8/8/8/8 w - - 0 1',from:'g6',to:'g7',hint:'Ферзь должен встать на g7: это поле защищает белый король h6.',success:'Qg7# — король h8 не может взять ферзя и не имеет безопасных полей.'},
   {title:'Мат в углу',text:'Белые ходят. Поставьте мат в один ход.',fen:'8/8/8/8/8/6Q1/8/5K1k w - - 0 1',from:'g3',to:'g1',hint:'Ферзь идёт на первую горизонталь, рядом с королём, но под защитой своего короля.',success:'Qg1# — ферзь контролирует h2 и g2, а белый король защищает g1.'}
 ]},
 {id:'fork',title:'Двойной удар',icon:'&#9822;',desc:'Атакуйте две цели одновременно',problems:[
   {title:'Вилка конём: король и ладья',text:'Белые ходят. Найдите ход конём, который атакует сразу две фигуры.',fen:'r7/8/8/3k4/2N5/8/8/4K3 w - - 0 1',from:'c4',to:'b6',hint:'Конь с c4 может прыгнуть на b6.',success:'Nb6+! Конь атакует короля d5 и ладью a8.'},
-  {title:'Пешечная вилка',text:'Белые ходят. Пешка может атаковать две фигуры.',fen:'8/8/8/1r1b4/8/2P5/8/4K3 w - - 0 1',from:'c3',to:'c4',hint:'Пешка идёт вперёд и начинает бить по двум диагоналям.',success:'c4! Пешка атакует ладью b5 и слона d5.'},
+  {title:'Пешечная вилка',text:'Белые ходят. Пешка может атаковать две фигуры.',fen:'7k/8/8/1r1b4/8/2P5/8/4K3 w - - 0 1',from:'c3',to:'c4',hint:'Пешка идёт вперёд и начинает бить по двум диагоналям.',success:'c4! Пешка атакует ладью b5 и слона d5.'},
   {title:'Вилка: ферзь и ладья',text:'Белые ходят. Найдите вилку конём.',fen:'r3N2k/8/8/1q6/8/8/8/4K3 w - - 0 1',from:'e8',to:'c7',hint:'С c7 конь бьёт и a8, и b5.',success:'Nc7! Конь атакует ладью a8 и ферзя b5.'}
 ]},
 {id:'pin',title:'Связка',icon:'&#9821;',desc:'Используйте фигуру, которая не может уйти',problems:[
@@ -3282,9 +3367,9 @@ var PUZZLES=[
   {title:'Слон снимает защитника',text:'Белые ходят. Конь закрывает важную диагональ.',fen:'3qk3/8/5n2/6B1/8/8/8/4K3 w - - 0 1',from:'g5',to:'f6',hint:'Слон с g5 может взять коня f6.',success:'Bxf6! Связанная фигура становится удобной целью.'}
 ]},
 {id:'discovery',title:'Вскрытый шах',icon:'&#9814;',desc:'Уберите фигуру с линии атаки',problems:[
-  {title:'Конь открывает ладью',text:'Белые ходят. Ход конём открывает шах ладьёй.',fen:'7k/8/8/8/8/7N/8/6KR w - - 0 1',from:'h3',to:'f4',hint:'Конь h3 стоит на линии ладьи h1. Уберите его.',success:'Nf4+! Конь ушёл, и ладья h1 дала шах по вертикали h.'},
+  {title:'Конь открывает ладью',text:'Белые ходят. Ход конём открывает шах ладьёй.',fen:'7k/8/8/8/8/7N/8/6KR w - - 0 1',from:'h3',to:'f4',goal:'check',hint:'Конь h3 стоит на линии ладьи h1. Уберите его с вертикали h.',success:'Шах! Конь ушёл с вертикали h, и ладья h1 бьёт короля. Подходил любой ход конём: f4, f2 или g5.'},
   {title:'Конь открывает диагональ слона',text:'Белые ходят. Освободите диагональ a1–h8.',fen:'7k/8/8/8/8/2N5/8/B6K w - - 0 1',from:'c3',to:'d5',hint:'Конь c3 стоит на диагонали слона a1.',success:'Nd5+! Конь ушёл с диагонали, и слон a1 дал шах.'},
-  {title:'Двойной шах',text:'Белые ходят. Найдите ход, который открывает ладью и сам даёт шах.',fen:'4k3/8/8/8/4N3/8/8/4R1K1 w - - 0 1',from:'e4',to:'d6',hint:'Конь e4 закрывает вертикаль e. Прыгните на поле, откуда конь тоже атакует короля.',success:'Nd6+! Конь атакует короля e8, а ладья e1 тоже открывает шах.'}
+  {title:'Двойной шах',text:'Белые ходят. Найдите ход, который открывает ладью и сам даёт шах.',fen:'4k3/8/8/8/4N3/8/8/4R1K1 w - - 0 1',from:'e4',to:'d6',alt:['e4f6'],hint:'Конь e4 закрывает вертикаль e. Прыгните на поле, откуда конь тоже атакует короля.',success:'Nd6+! Конь атакует короля e8, а ладья e1 тоже открывает шах.'}
 ]},
 {id:'backrank',title:'Мат по последней горизонтали',icon:'&#9820;',desc:'Король заперт своими же пешками',problems:[
   {title:'Ладья врывается на 8-ю',text:'Белые ходят. Поставьте мат в один ход.',fen:'6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1',from:'a1',to:'a8',hint:'Пешки f7, g7, h7 не дают королю уйти. Найдите открытую линию до 8-й горизонтали.',success:'Ra8# — король заперт собственными пешками.'},
@@ -3348,7 +3433,7 @@ function pzLineUci(m){return m.from+m.to;}
 var pzCourse=null, pzIdx=0, pzSolved=false, pzSelSq=null, pzLegal=[], pzFen=null, pzLeft=1, pzBusy=false, pzFlip=false, pzStep=0;
 function pzMateIn(ch,n){var ms=ch.moves({verbose:true});for(var i=0;i<ms.length;i++){ch.move(ms[i]);var ok=ch.in_checkmate()||(n>1&&pzForces(ch,n-1));ch.undo();if(ok)return ms[i];}return null;}
 function pzForces(ch,n){if(ch.game_over())return ch.in_checkmate();var rs=ch.moves({verbose:true});for(var j=0;j<rs.length;j++){ch.move(rs[j]);var ok=!!pzMateIn(ch,n);ch.undo();if(!ok)return false;}return true;}
-function pzCorrect(p,ch,from,to){if(p.line)return (from+to)===p.line[pzStep].slice(0,4)||ch.in_checkmate(); if(!p.mate)return (from===p.from&&to===p.to)||ch.in_checkmate();return ch.in_checkmate()||(pzLeft>1&&pzForces(ch,pzLeft-1));}
+function pzCorrect(p,ch,from,to){if(p.alt&&p.alt.indexOf(from+to)>-1)return true; if(p.goal==='check'&&!p.mate)return ch.in_check()||ch.in_checkmate(); if(p.line)return (from+to)===p.line[pzStep].slice(0,4)||ch.in_checkmate(); if(!p.mate)return (from===p.from&&to===p.to)||ch.in_checkmate();return ch.in_checkmate()||(pzLeft>1&&pzForces(ch,pzLeft-1));}
 function pzHintMove(p){if(p.line){var u=p.line[pzStep];return {from:u.slice(0,2),to:u.slice(2,4)};} if(!p.mate||pzLeft===p.mate)return {from:p.from,to:p.to};var m=pzMateIn(new Chess(pzFen),pzLeft);return m||{from:p.from,to:p.to};}
 
 function loadPuzzleSet(id){
@@ -3362,9 +3447,10 @@ function loadPuzzleSet(id){
   renderPuzzle();
 }
 
+var pzSession=0;
 function renderPuzzle(){
   var p=pzCourse.problems[pzIdx];
-  pzSolved=false; pzSelSq=null; pzLegal=[]; pzFen=p.fen; pzLeft=p.mate||1; pzBusy=false; pzStep=0; pzFlip=p.fen.split(' ')[1]==='b';
+  pzSession++; pzSolved=false; pzSelSq=null; pzLegal=[]; pzFen=p.fen; pzLeft=p.mate||1; pzBusy=false; pzStep=0; pzLastMove=null; pzFlip=p.fen.split(' ')[1]==='b';
   document.getElementById('pz-title').textContent=pzCourse.title;
   document.getElementById('pz-badge').textContent='Задача '+(pzIdx+1)+(p.rating?' · рейтинг '+p.rating:'');
   document.getElementById('pz-task-title').textContent=p.title;
@@ -3430,6 +3516,8 @@ function renderPzBoard(fen,hl,hl2,selSq,legalDests,movable){
   }
 }
 
+function pzRedraw(){if(!pzCourse||!pzFen)return; var last=pzLastMove||(pzStep===0?pzCourse.problems[pzIdx].last:null); renderPzBoard(pzFen,last||null,null,null,[],!pzSolved);}
+var pzLastMove=null;
 function drawPzArrow(fromSq,toSq,color){
   var svg=document.getElementById('pz-board-svg');
   if(!svg)return;
@@ -3485,11 +3573,12 @@ function onPzClick(){
       pzSelSq=null;pzLegal=[];pzBusy=true;
       renderPzBoard(chessPos.fen(),[mv.from,mv.to],null,null,[],false);
       var sbL=document.getElementById('pz-success-box'); sbL.textContent='✓ Верно: '+ruSan(mv.san)+'. Соперник отвечает…'; sbL.style.display='block';
-      var u=p.line[pzStep+1];
+      var u=p.line[pzStep+1], ses=pzSession;
       setTimeout(function(){
+        if(ses!==pzSession)return;
         var rp=chessPos.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});
         pzFen=chessPos.fen(); pzStep+=2; pzBusy=false;
-        renderPzBoard(pzFen,[rp.from,rp.to],null,null,[],true);
+        pzLastMove=[rp.from,rp.to]; renderPzBoard(pzFen,pzLastMove,null,null,[],true);
         sbL.textContent='Соперник ответил '+ruSan(rp.san)+'. Ваш ход.';
       },750);
       return;
@@ -3499,9 +3588,10 @@ function onPzClick(){
       renderPzBoard(chessPos.fen(),[mv.from,mv.to],null,null,[],false);
       var sb0=document.getElementById('pz-success-box'); sb0.textContent='✓ Верно: '+ruSan(mv.san)+'. Соперник отвечает…'; sb0.style.display='block';
       var rs=chessPos.moves({verbose:true}); rs.sort(function(a,b){return (b.captured?1:0)-(a.captured?1:0);});
-      var reply=rs[0];
+      var reply=rs[0], ses2=pzSession;
       setTimeout(function(){
-        chessPos.move(reply); pzFen=chessPos.fen(); pzLeft--; pzBusy=false;
+        if(ses2!==pzSession)return;
+        chessPos.move(reply); pzFen=chessPos.fen(); pzLeft--; pzBusy=false; pzLastMove=[reply.from,reply.to];
         renderPzBoard(pzFen,[reply.from,reply.to],null,null,[],true);
         sb0.textContent='Соперник ответил '+ruSan(reply.san)+'. Теперь поставьте мат!';
       },750);
@@ -3511,7 +3601,7 @@ function onPzClick(){
     pzSolved=true;
     fireworks(chessPos.in_checkmate()?2:1);
     profileSolve(pzCourse.id+':'+pzIdx);
-    renderPzBoard(chessPos.fen(),[],[],null,[],false);
+    pzFen=chessPos.fen(); pzLastMove=[mv.from,mv.to]; renderPzBoard(pzFen,pzLastMove,[],null,[],false);
     /* Flash green on dest */
     var destCell=document.querySelector('#pz-board-grid .bsq[data-sq="'+sq+'"]');
     if(destCell){var fl3=document.createElement('div');fl3.className='sq-ov sq-correct';fl3.style.background='rgba(94,200,64,.6)';destCell.appendChild(fl3);}
@@ -3562,11 +3652,13 @@ document.getElementById('pz-back-btn').addEventListener('click',function(){
 
 /* Build puzzle category cards */
 var pzGrid=document.getElementById('puzzle-cats');
+function buildPuzzleCards(){
 var lzGrid=document.getElementById('puzzle-levels'), myElo=(eloLoad()||{}).r;
+if(lzGrid)lzGrid.innerHTML=''; pzGrid.innerHTML='';
 PUZZLES.forEach(function(cat){
   var card=document.createElement('div');card.className='course-card';
   card.innerHTML='<div class="cc-icon">'+cat.icon+'</div><div><div class="cc-title">'+cat.title+'</div><div class="cc-desc">'+cat.desc+'</div></div><div class="cc-steps">'+cat.problems.length+' '+pl(cat.problems.length,['задача','задачи','задач'])+'</div><div class="cc-start"><span style="font-size:12px;color:#766B5A">Решать</span><span class="cc-arrow">&#8594;</span></div>';
-  card.addEventListener('click',function(){loadPuzzleSet(cat.id);});
+  card.addEventListener('click',function(){loadPuzzleSet(cat.id);}); card.tabIndex=0; card.setAttribute('role','button'); card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();loadPuzzleSet(cat.id);}});
   if(cat.lichess&&lzGrid){
     var sv=profLoad().solved.filter(function(x){return x.indexOf(cat.id+':')===0;}).length;
     var meta=document.createElement('div');meta.className='lz-meta';meta.textContent='Рейтинг задач '+cat.band[0]+'–'+cat.band[1]+(sv?' · решено '+sv:'');card.querySelector('.cc-desc').appendChild(meta);
@@ -3574,6 +3666,8 @@ PUZZLES.forEach(function(cat){
     lzGrid.appendChild(card);
   } else pzGrid.appendChild(card);
 });
+}
+buildPuzzleCards(); window.buildPuzzleCards=buildPuzzleCards;
 (function(){var sp=document.getElementById('stat-puzzles'); if(sp)sp.textContent=PUZZLES.reduce(function(n,c){return n+c.problems.length;},0);})();
 
 
@@ -3701,7 +3795,7 @@ function gvPlay(){
 window.showPage=showPage;
 window.addEventListener('resize',function(){
   if(currentCourse&&document.getElementById('lesson-page').classList.contains('on'))renderStep();
-  if(pzCourse&&document.getElementById('puzzle-page').style.display==='block')renderPuzzle();
+  if(pzCourse&&document.getElementById('puzzle-page').style.display==='block')pzRedraw();
   if(game)renderGameBoard();
 });
 })();
