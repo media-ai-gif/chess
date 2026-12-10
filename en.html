@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F6F1E7">
 <title>Chess Academy — lessons, puzzles and games with an AI coach</title>
 <meta name="description" content="Learn chess on a live board: interactive lessons, tactics puzzles, theory and games against an AI coach that reviews every move.">
 <meta name="theme-color" content="#173F31">
@@ -1016,6 +1017,35 @@ html[data-theme="dark"] .history-note{border-color:#3A3020}
 .course-card.lz-rec{border-color:var(--brass)!important;box-shadow:0 0 0 1px var(--brass),var(--sh-1)}
 .course-card{position:relative}
 .lz-tag{position:absolute;top:12px;right:12px;padding:3px 10px;border-radius:999px;background:var(--brass-soft);color:var(--brass-2);font-size:var(--t-sm);font-weight:600}
+/* ═════════ ПРЕВРАЩЕНИЕ ПЕШКИ, ЗАМЕТКА О НАСТРОЙКАХ ═════════ */
+.promo-pick{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:16px;border-radius:var(--r-lg);background:var(--paper);border:1px solid var(--line-2);box-shadow:var(--sh-2);width:min(300px,90%)}
+.promo-pick p{width:100%;text-align:center;margin:0 0 4px;font-weight:600;color:var(--ink)}
+.promo-pick button{width:56px;height:56px;border-radius:12px;border:1.5px solid var(--line-2);background:var(--paper-2);cursor:pointer;display:grid;place-items:center;font-size:36px;line-height:1}
+.promo-pick button:hover,.promo-pick button:focus-visible{border-color:var(--green);outline:none}
+.settings-note{margin:var(--s2) 0 0;font-size:var(--t-sm);color:var(--muted)}
+select:disabled{opacity:.6;cursor:not-allowed}
+/* ═════════ ПРАВКИ ПО РАЗБОРУ: ШАПКА, КОНТРАСТ, РИТМ ═════════ */
+/* Шапка непрозрачная и закрывает область выреза на iPhone */
+.topbar{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;padding-top:env(safe-area-inset-top);height:calc(64px + env(safe-area-inset-top));padding-left:max(20px,env(safe-area-inset-left),calc((100vw - 1160px)/2));padding-right:max(20px,env(safe-area-inset-right),calc((100vw - 1160px)/2))}
+html[data-theme="dark"] .topbar{background:var(--bg)}
+@media(max-width:760px){.topbar{height:calc(58px + env(safe-area-inset-top));padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}}
+/* Нижнее меню не заезжает на полоску «Домой» */
+@media(max-width:760px){.mobile-nav{bottom:calc(10px + env(safe-area-inset-bottom));left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right))}body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
+/* Латунные кнопки: тёмная латунь, белый текст читается (контраст 5,5:1) */
+:root{--brass-btn:#8C6123}
+.hero-play-btn,.btn-primary,.primary-game-btn,.hero-pill b{background:var(--brass-btn)}
+.hero-play-btn:hover,.btn-primary:hover,.primary-game-btn:hover{background:#7A5420}
+/* Рамка доски снаружи клеток, чтобы клетки были ровно заданного размера */
+.board-grid,.game-board{box-sizing:content-box}
+/* Заголовки: спокойнее межстрочный интервал */
+.hero-title{font-size:clamp(44px,5.4vw,68px);line-height:1.08}
+.page-head h1{font-size:clamp(36px,4.2vw,54px);line-height:1.1}
+/* Основной текст карточек, терминов и тренера крупнее */
+.cc-desc,.home-action-card span,.road-step span,.term-def,.theory-picture-card span,.coach-line,.game-status{font-size:15px}
+@media(min-width:761px){.cc-desc,.term-def,.coach-line{font-size:16px}}
+.home-block{margin-top:64px}
+.section-title,.cta-band h2,.play-head h1{font-size:clamp(31px,3.4vw,44px);line-height:1.12}
+@media(max-width:760px){.home-block{margin-top:44px}}
 </style>
 </head>
 <body>
@@ -1050,7 +1080,7 @@ html[data-theme="dark"] .history-note{border-color:#3A3020}
       <div>
         <button class="hero-pill" onclick="showPage('play')"><b>New</b> The AI coach reviews every move <span class="pill-go">Try it</span></button>
         <h1 class="hero-title">Learn chess <em>with a coach</em> who sees every move</h1>
-        <p class="hero-sub">Interactive lessons on a live board, tactics puzzles and games against an AI that explains your mistakes and suggests the best plan.</p>
+        <p class="hero-sub">Interactive lessons on a live board, tactics puzzles and games against an AI that explains mistakes and recommends moves.</p>
         <div class="home-hero-actions">
           <button class="hero-play-btn" onclick="showPage('lessons')">Start the first lesson</button>
           <button class="hero-secondary-btn" onclick="showPage('play')">&#9822; Play the AI</button>
@@ -1058,7 +1088,7 @@ html[data-theme="dark"] .history-note{border-color:#3A3020}
         <div class="hero-stats">
           <div><strong>7</strong><span>courses</span></div>
           <div><strong id="stat-puzzles">19</strong><span>puzzles</span></div>
-          <div><strong>9</strong><span>theory topics</span></div>
+          <div><strong>8</strong><span>theory topics</span></div>
           <div><strong>4</strong><span>AI levels</span></div>
         </div>
       </div>
@@ -1066,7 +1096,7 @@ html[data-theme="dark"] .history-note{border-color:#3A3020}
         <div class="hero-board-frame">
           <div class="opening-board hero-board" data-fen="r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R"></div>
         </div>
-        <div class="hero-float f2"><i>&#128161;</i><div><strong>Best plan: O-O</strong><span>king is safe</span></div></div>
+        <div class="hero-float f2"><i>&#128161;</i><div><strong>Recommended move: O-O</strong><span>king is safe</span></div></div>
         <div class="hero-float f1"><i>&#10003;</i><div><strong>Excellent move!</strong><span>bishop eyes f7</span></div></div>
       </div>
     </div>
@@ -1115,7 +1145,7 @@ html[data-theme="dark"] .history-note{border-color:#3A3020}
       <h2 class="section-title">Frequently asked <em>questions</em></h2>
       <div class="faq">
         <details open><summary>Do I need to sign up?</summary><p>No. Open the page and start learning: lessons, puzzles and games work without an account.</p></details>
-        <details><summary>How strong is the AI?</summary><p>Approximate Elo strength of the levels: easy ≈800, normal ≈1300, hard ≈1800, “Master” 2500+. At the Master level the AI plays like a strong master and is very hard to beat. At the easy level it makes mistakes on purpose so that beginners enjoy the game. Without internet a simple mode turns on: the opponent is weaker, but you can still play.</p></details>
+        <details><summary>How strong is the AI?</summary><p>We don’t give exact Elo ratings for the levels: strength depends on your device and has not been measured in games against people. At the “Master” level the AI plays like a strong master and is very hard to beat. At the easy level it makes mistakes on purpose so that beginners have a fair game. If the chess program fails to load, a built-in mode turns on: the opponent is weaker and the hints are simpler.</p></details>
         <details><summary>Is it suitable for children?</summary><p>Yes. Lessons are short, with hints and arrows on the board, and the coach explains moves in plain words.</p></details>
         <details><summary>I can’t play at all. Where do I start?</summary><p>With the “King” course in Lessons, then the other pieces in order. After that, try the “Mate in one” puzzles and your first game at the easy level.</p></details>
       </div>
@@ -1126,7 +1156,7 @@ html[data-theme="dark"] .history-note{border-color:#3A3020}
         <div class="elo-promo-text">
           <div class="section-kicker">A five-minute test</div>
           <h2 class="section-title">What is your <em>rating</em>?</h2>
-          <p class="section-lead">Twelve positions, from the first mates in any textbook to combinations by Morphy, Anderssen and Fischer. From your answers we estimate your Elo rating, the same scale used by chess players all over the world.</p>
+          <p class="section-lead">Twelve positions, from the first textbook mates to combinations by Morphy, Anderssen and Fischer. From your answers we estimate your approximate Elo rating. It is a guide for choosing puzzles, not an official rating.</p>
           <div class="elo-promo-actions"><button class="btn-primary" onclick="showPage('elo')">Find out your rating</button><span class="elo-last" id="home-elo-last"></span></div>
         </div>
         <ol class="elo-ladder" aria-label="The Elo rating scale">
@@ -1142,7 +1172,7 @@ html[data-theme="dark"] .history-note{border-color:#3A3020}
     </section>
 
     <section class="cta-band">
-      <div><h2>Your first game <em>in ten minutes</em></h2><p>Take the lesson on the king, solve one puzzle and play the AI at the easy level. The coach will be right there.</p></div>
+      <div><h2>Your first game <em>with a coach by your side</em></h2><p>Take the lessons on the pieces, solve a couple of puzzles and play the AI at the easy level. The coach will suggest moves and warn you about threats.</p></div>
       <button class="btn-primary" onclick="showPage('lessons')">Start the first lesson</button>
     </section>
   </div>
@@ -1303,7 +1333,7 @@ html[data-theme="dark"] .history-note{border-color:#3A3020}
   <div class="sub-section on" id="s-rules">
     <div class="th-block">
       <div class="th-title">The goal</div>
-      <div class="th-text">The goal of chess is to <strong>checkmate</strong> the opponent’s king. Checkmate means the king is under attack (in check) and has nowhere to go. A game can also end in a draw: by stalemate, threefold repetition or when neither side has enough material to mate.</div>
+      <div class="th-text">The goal of chess is to <strong>checkmate</strong> the opponent’s king. Checkmate is a check with no legal defence. A game can also end in a draw: by stalemate, by agreement, by repetition of the position, or when neither side has enough material to mate.</div>
     </div>
     <div class="th-grid2">
       <div class="th-block">
@@ -1326,20 +1356,20 @@ html[data-theme="dark"] .history-note{border-color:#3A3020}
     <div class="th-grid2">
       <div class="th-block">
         <div class="th-title">&#9874; Castling</div>
-        <div class="th-text">A special move: the king moves two squares towards a rook, and the rook jumps over it. Allowed only if the king and rook have not moved, there are no pieces between them, the king is not in check and does not pass through an attacked square.</div>
+        <div class="th-text">A special move: the king moves two squares towards a rook, and the rook jumps over it to the next square. Castling is allowed only if the king and that rook have not moved, there are no pieces between them, the king is not in check, does not pass through an attacked square and does not land in check.</div>
       </div>
       <div class="th-block">
         <div class="th-title">&#9823; Pawn promotion</div>
-        <div class="th-text">When a pawn reaches the last rank (the 8th for White, the 1st for Black), it must become any piece: a queen, rook, bishop or knight. Usually players choose the queen, the strongest piece.</div>
+        <div class="th-text">When a pawn reaches the last rank (the 8th for White, the 1st for Black), it must become a queen, rook, bishop or knight of its own colour. Usually players choose the queen, the strongest piece.</div>
       </div>
     </div>
     <div class="th-block">
       <div class="th-title">&#8760; Stalemate and draws</div>
-      <div class="th-text">A game can end in a draw:<br><br>
+      <div class="th-text">A game can end in a draw. In games against the AI on this site, a draw by repetition or by the 50-move rule is recorded at once, without a claim:<br><br>
       <strong>Stalemate</strong> — a player has no legal move, but their king is not in check. Sometimes it is an unexpected lifeline!<br>
       <strong>Agreed draw</strong> — both players agree.<br>
-      <strong>Threefold repetition</strong> — the same position occurs three times.<br>
-      <strong>The 50-move rule</strong> — 50 moves with no capture and no pawn move.<br>
+      <strong>Threefold repetition</strong> — the same position with the same side to move has occurred three times. In a tournament the draw must be claimed; after the fifth repetition it is automatic.<br>
+      <strong>The 50-move rule</strong> — 50 moves by each side with no capture and no pawn move. A draw can be claimed, and after 75 moves it is automatic.<br>
       <strong>Insufficient material</strong> — neither side has enough to mate (for example, only two kings).</div>
     </div>
   </div>
@@ -1351,7 +1381,7 @@ html[data-theme="dark"] .history-note{border-color:#3A3020}
       <div class="term-card"><div class="term-word">Checkmate</div><div class="term-def">A check there is no escape from. The game is over, and the side whose king is mated loses.</div></div>
       <div class="term-card"><div class="term-word">Stalemate</div><div class="term-def">A position where a player has no legal move but their king is not in check. A draw!</div></div>
       <div class="term-card"><div class="term-word">Castling</div><div class="term-def">A special move of the king and rook. Short castling is written O-O (towards the kingside), long castling O-O-O (towards the queenside).</div></div>
-      <div class="term-card"><div class="term-word">Fork</div><div class="term-def">A tactic where one piece attacks two targets at once. The opponent can save only one.</div></div>
+      <div class="term-card"><div class="term-word">Fork</div><div class="term-def">A tactic where one piece attacks two enemy pieces at once. Often the opponent can save only one.</div></div>
       <div class="term-card"><div class="term-word">Pin</div><div class="term-def">A piece is “pinned” in place: if it moves, it exposes a more valuable piece behind it (usually the king).</div></div>
       <div class="term-card"><div class="term-word">Discovered check</div><div class="term-def">One piece moves away and “uncovers” another piece’s attack on the king. In a double check both pieces give check.</div></div>
       <div class="term-card"><div class="term-word">Gambit</div><div class="term-def">A sacrifice of a pawn (or piece) in the opening for development, initiative or attack. For example, the Queen’s Gambit: 1.d4 d5 2.c4.</div></div>
@@ -1360,12 +1390,12 @@ html[data-theme="dark"] .history-note{border-color:#3A3020}
       <div class="term-card"><div class="term-word">Endgame</div><div class="term-def">The end of the game, with few pieces left. The king becomes an active piece and passed pawns decide the outcome.</div></div>
       <div class="term-card"><div class="term-word">Tempo</div><div class="term-def">A move in chess. To “lose a tempo” is to make a useless move. To “gain a tempo” is to force the opponent to spend a move on defence.</div></div>
       <div class="term-card"><div class="term-word">Initiative</div><div class="term-def">When you keep making threats and your opponent can only defend. The initiative is often worth more than material!</div></div>
-      <div class="term-card"><div class="term-word">Development</div><div class="term-def">Bringing pieces from their starting squares to active ones. In the opening every move should develop a new piece.</div></div>
-      <div class="term-card"><div class="term-word">Centre</div><div class="term-def">The squares e4, e5, d4 and d5 are the strategic heart of the board. Pieces in the centre control twice as many squares as pieces on the edge.</div></div>
+      <div class="term-card"><div class="term-word">Development</div><div class="term-def">Bringing pieces from their starting squares to active ones. In the opening, try to bring a new piece into play with each move unless there is an urgent threat.</div></div>
+      <div class="term-card"><div class="term-word">Centre</div><div class="term-def">The squares e4, e5, d4 and d5 are the strategic heart of the board. Pieces in the centre usually control more squares than pieces on the edge.</div></div>
       <div class="term-card"><div class="term-word">Passed pawn</div><div class="term-def">A pawn with no enemy pawns in front of it on its own file or the neighbouring files. It wants to become a queen!</div></div>
       <div class="term-card"><div class="term-word">Open file</div><div class="term-def">A file with no pawns on it. The best place for rooks: there they are most active and press along the whole line.</div></div>
-      <div class="term-card"><div class="term-word">Promotion</div><div class="term-def">When a pawn reaches the last rank, it turns into any piece. Usually players choose a queen.</div></div>
-      <div class="term-card"><div class="term-word">En passant</div><div class="term-def">If a pawn jumps from the 2nd to the 4th rank past a square attacked by an enemy pawn, the opponent may capture it “in passing”, as if it had moved only one square. Only on the very next move!</div></div>
+      <div class="term-card"><div class="term-word">Promotion</div><div class="term-def">When a pawn reaches the last rank, it becomes a queen, rook, bishop or knight. Usually players choose a queen.</div></div>
+      <div class="term-card"><div class="term-word">En passant</div><div class="term-def">If a pawn moves two squares from its starting square and passes a square attacked by an enemy pawn, it can be captured “in passing”, as if it had moved one square. Only immediately, on the very next move!</div></div>
       <div class="term-card"><div class="term-word">Notation</div><div class="term-def">How moves are written. Piece letters: K — king, Q — queen, R — rook, B — bishop, N — knight; pawns have no letter. e4 — a pawn moved to e4, Nf3 — a knight to f3, Bxc6 — a bishop captures on c6, O-O — castling, + — check, # — checkmate.</div></div>
     </div>
   </div>
@@ -1399,8 +1429,8 @@ html[data-theme="dark"] .history-note{border-color:#3A3020}
         <div class="phase-name">&#9820; Opening — the first 10–15 moves</div>
         <div class="phase-desc">The foundation of the whole game. The opening sets up the structure the middlegame depends on.</div>
         <div class="phase-rules">
-          <div class="pr-item"><span class="pr-icon">&#10003;</span><div><strong>Take the centre.</strong> Place pawns and pieces to control e4, e5, d4 and d5. Central pieces attack twice as many squares.</div></div>
-          <div class="pr-item"><span class="pr-icon">&#10003;</span><div><strong>Develop your pieces.</strong> Every move, a new piece. Don’t move the same piece twice without a real need. The aim: bring out the knights and bishops before castling.</div></div>
+          <div class="pr-item"><span class="pr-icon">&#10003;</span><div><strong>Take the centre.</strong> Place pawns and pieces to control e4, e5, d4 and d5. From the centre, pieces usually control more squares.</div></div>
+          <div class="pr-item"><span class="pr-icon">&#10003;</span><div><strong>Develop your pieces.</strong> Try to bring out a new piece with each move and don’t move the same piece twice without a reason. The aim: bring out the knights and bishops before castling.</div></div>
           <div class="pr-item"><span class="pr-icon">&#10003;</span><div><strong>Castle.</strong> A king in the centre is a target. Castle within the first 10 moves, then bring a rook into play.</div></div>
           <div class="pr-item"><span class="pr-icon">&#10007;</span><div><strong>Don’t bring the queen out early.</strong> The queen is easy to chase with tempo, and you lose developing moves.</div></div>
           <div class="pr-item"><span class="pr-icon">&#10007;</span><div><strong>Don’t make many pawn moves.</strong> Every extra pawn move in the opening is a move your pieces will miss.</div></div>
@@ -1465,7 +1495,7 @@ html[data-theme="dark"] .history-note{border-color:#3A3020}
       <div class="op-card opening-with-image"><div class="op-diagram-wrap"><div class="diagram-caption">Pawn on a4 and the square a4–d1</div><div class="opening-board" data-fen="8/8/8/8/p7/8/8/6K1"></div></div><div class="op-copy"><div class="op-head"><span class="op-moves">The rule of the square</span></div><div class="op-title">The rule of the square</div><div class="op-text">Imagine a square from the pawn to its promotion square. If the king can step into this square on its move, it will catch the pawn. Here the square is a4–d4–d1–a1, and the king on g1 is too far away: with Black to move, the pawn queens.</div></div></div>
     </div>
     <div class="th-grid2" style="margin-top:16px">
-      <div class="th-block"><div class="th-title">The king is a fighting piece</div><div class="th-text">Once the queens are off, the king no longer fears mating attacks. Lead it to the centre and forward to the pawns: in the endgame it is worth about as much as a minor piece.</div></div>
+      <div class="th-block"><div class="th-title">The king is a fighting piece</div><div class="th-text">Once the queens are off, the danger of mate usually becomes much smaller. Bring the king to the centre and forward to the pawns: in the endgame it is worth about as much as a minor piece.</div></div>
       <div class="th-block"><div class="th-title">Rooks behind passed pawns</div><div class="th-text">Place your rook behind your passed pawn: the further the pawn goes, the more active the rook becomes. Hold the opponent’s passed pawn from behind as well.</div></div>
     </div>
   </div>
@@ -1521,14 +1551,14 @@ html[data-theme="dark"] .history-note{border-color:#3A3020}
 <div id="p-history" class="page">
   <div class="page-head" data-glyph="&#9818;"><div class="section-kicker">Fifteen hundred years</div><h1>History <em>of chess</em></h1><p>A short history of the game: only the events that changed chess itself or the way it is played today.</p></div>
   <div class="history-note"><h2 class="elo-h">How we chose <em>the events</em></h2><p>The history of chess holds thousands of names and dates. We kept only those you can see in every game you play: the rules of how the pieces move, the pieces themselves, titles and ratings, and the people whose games are still studied in textbooks. Under each event we say exactly what it changed.</p></div>
-  <section class="piece-origins"><h2 class="section-title">Where the names <em>of the pieces come from</em></h2><p class="section-lead">The pieces came from the Indian army, passed through the Persian court and only then reached Europe and Rus’. That is why they have different names in different languages.</p><div class="origins-grid"><div class="origin-card"><div class="origin-glyph">&#9818;</div><div><div class="origin-name">King <span>from the Persian “shah”</span></div><p>In Persia the king was called “shah”. That is where both check and checkmate come from: “shah mat” means “the king is helpless”. The king moved one square from the very beginning, and its move has barely changed.</p></div></div><div class="origin-card"><div class="origin-glyph">&#9819;</div><div><div class="origin-name">Queen <span>from the Persian “farzin”, counsellor</span></div><p>At first it was the ruler’s counsellor, who moved one square diagonally and was one of the weakest pieces. Around 1475 in Spain it became the strongest. In Europe it is called the queen, while Russian has kept its eastern name, ferz.</p></div></div><div class="origin-card"><div class="origin-glyph">&#9820;</div><div><div class="origin-name">Rook <span>from the war chariot</span></div><p>In India it was a chariot; in Persia it was called “rukh”, which gave the English word “rook”. In Russian it is a “ladya”, a boat, probably because of the piece’s shape. The rook’s move has not changed since ancient times.</p></div></div><div class="origin-card"><div class="origin-glyph">&#9821;</div><div><div class="origin-name">Bishop <span>from the war elephant</span></div><p>In India and Persia the elephant jumped two squares diagonally and was very weak. It became a long-range piece together with the queen in the 15th century. In England it became a bishop, in France a jester, and in Russian it is still an elephant.</p></div></div><div class="origin-card"><div class="origin-glyph">&#9822;</div><div><div class="origin-name">Knight <span>from the cavalry</span></div><p>The only piece that jumps over others. Its L-shaped move is the same as fifteen hundred years ago: of all the pieces, the knight has changed the least.</p></div></div><div class="origin-card"><div class="origin-glyph">&#9823;</div><div><div class="origin-name">Pawn <span>from the infantry</span></div><p>The foot soldiers of the army. The first double step and en passant appeared in Europe in the late Middle Ages to speed up the game. A pawn that reaches the far edge of the board becomes any piece.</p></div></div></div></section>
+  <section class="piece-origins"><h2 class="section-title">Where the names <em>of the pieces come from</em></h2><p class="section-lead">The pieces came from the Indian army, passed through the Persian court and only then reached Europe and Rus’. That is why they have different names in different languages.</p><div class="origins-grid"><div class="origin-card"><div class="origin-glyph">&#9818;</div><div><div class="origin-name">King <span>from the Persian “shah”</span></div><p>In Persia the king was called “shah”. That is where both check and checkmate come from: “shah mat” is usually translated as “the king is helpless”. The king has moved one square from the very beginning, and its move has hardly changed.</p></div></div><div class="origin-card"><div class="origin-glyph">&#9819;</div><div><div class="origin-name">Queen <span>from the Persian “farzin”, counsellor</span></div><p>At first it was the ruler’s counsellor, who moved one square diagonally and was one of the weakest pieces. Around 1475 in Spain it became the strongest. In Europe it is called the queen, while Russian has kept its eastern name, ferz.</p></div></div><div class="origin-card"><div class="origin-glyph">&#9820;</div><div><div class="origin-name">Rook <span>from the war chariot</span></div><p>In India it was a chariot; in Persia it was called “rukh”, which gave the English word “rook”. In Russian it is a “ladya”, a boat, probably because of the piece’s shape. The rook’s move has not changed since ancient times.</p></div></div><div class="origin-card"><div class="origin-glyph">&#9821;</div><div><div class="origin-name">Bishop <span>from the war elephant</span></div><p>In India and Persia the elephant jumped two squares diagonally and was very weak. It became a long-range piece together with the queen in the 15th century. In England it became a bishop, in France a jester, and in Russian it is still an elephant.</p></div></div><div class="origin-card"><div class="origin-glyph">&#9822;</div><div><div class="origin-name">Knight <span>from the cavalry</span></div><p>The only piece that jumps over others. Its L-shaped move is the same as fifteen hundred years ago: of all the pieces, the knight has changed the least.</p></div></div><div class="origin-card"><div class="origin-glyph">&#9823;</div><div><div class="origin-name">Pawn <span>from the infantry</span></div><p>The foot soldiers of the army. The first double step and en passant appeared in Europe in the late Middle Ages to speed up the game. A pawn that reaches the far edge of the board becomes any piece.</p></div></div></div></section>
   <h2 class="section-title" style="margin-top:56px">Timeline</h2>
   <div class="timeline">
     <div class="tl-sec"><span>I</span><h3>The birth of the game</h3><small>6th–15th centuries</small></div>
     <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">6th century</div><div class="tl-era">India</div><div class="tl-title">Chaturanga</div><div class="tl-text">“Chaturanga” means “four divisions of the army”: infantry, cavalry, elephants and chariots. Two armies met on an 8×8 board, and the main piece had to be trapped.</div><div class="tl-why"><b>What changed.</b> The very idea of chess appeared. The four divisions of the army grew into the pawn, knight, bishop and rook.</div></div>
     <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">7th century</div><div class="tl-era">Persia</div><div class="tl-title">Shatranj</div><div class="tl-text">From India the game reached Persia and then the Arab world. Here the words “shah” and “mat” appeared, and masters began to record games and compose problems called mansubat.</div><div class="tl-why"><b>What changed.</b> The first chess problems appeared, very much like the ones you solve in the “Puzzles” section.</div></div>
     <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">10th–12th centuries</div><div class="tl-era">Europe and Rus’</div><div class="tl-title">Chess reaches Europe and Rus’</div><div class="tl-text">Chess reached Europe through Arab Spain and Sicily, and Rus’ from the East along the trade routes. In Veliky Novgorod archaeologists have found dozens of pieces from the 12th–15th centuries.</div><div class="tl-why"><b>What changed.</b> Chess became part of a good education, and Russian kept the eastern names of the pieces.</div></div>
-    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">around 1475</div><div class="tl-era">Valencia</div><div class="tl-title">The queen becomes the strongest piece</div><div class="tl-text">The queen and bishop gained their long-range moves. The first known description of the new rules is the poem “Scachs d’amor” from Valencia. In 1497 Luis Lucena published the first printed chess book in Salamanca.</div><div class="tl-why"><b>What changed.</b> Games became fast and sharp. These are almost the rules we play by today; castling and en passant settled into their final form later.</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">around 1475</div><div class="tl-era">Valencia</div><div class="tl-title">The queen becomes the strongest piece</div><div class="tl-text">The queen and bishop gained their long-range moves. The first known description of the new rules is the poem “Scachs d’amor” from Valencia. Around 1497 Luis Lucena published in Salamanca one of the most important early printed guides to the game, and it has survived to this day.</div><div class="tl-why"><b>What changed.</b> Games became fast and sharp. These are almost the rules we play by today; castling and en passant settled into their final form later.</div></div>
     <div class="tl-sec"><span>II</span><h3>Modern chess</h3><small>18th–19th centuries</small></div>
     <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1749</div><div class="tl-era">London</div><div class="tl-title">Philidor: “Pawns are the soul of chess”</div><div class="tl-text">François-André Philidor, a French composer and the best player of his time, published his book “Analysis of the Game of Chess”.</div><div class="tl-why"><b>What changed.</b> For the first time chess was explained through plans and pawn structure rather than a collection of traps. Philidor’s mate is part of our rating test.</div></div>
     <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1849</div><div class="tl-era">London</div><div class="tl-title">Staunton pieces</div><div class="tl-text">Nathaniel Cooke designed simple, stable pieces, named after the strongest English player of the day, Howard Staunton.</div><div class="tl-why"><b>What changed.</b> A standard design for chess pieces appeared. Such pieces stand on our board and at every official tournament.</div></div>
@@ -1537,15 +1567,15 @@ html[data-theme="dark"] .history-note{border-color:#3A3020}
     <div class="tl-sec"><span>III</span><h3>Sport and titles</h3><small>20th century</small></div>
     <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1924</div><div class="tl-era">Paris</div><div class="tl-title">FIDE is founded</div><div class="tl-text">The International Chess Federation united the national federations. In 1927 the first Chess Olympiad took place, and Vera Menchik became the first women’s world champion.</div><div class="tl-why"><b>What changed.</b> Chess got common rules for all countries, championships and olympiads.</div></div>
     <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1948–1972</div><div class="tl-era">USSR</div><div class="tl-title">The Soviet chess school</div><div class="tl-text">Botvinnik, Smyslov, Tal, Petrosian and Spassky passed the title among themselves for a quarter of a century. Mikhail Botvinnik built a system of training, and Mikhail Tal amazed everyone with daring sacrifices.</div><div class="tl-why"><b>What changed.</b> A school of training appeared: analysing your own games, opening preparation, regular practice. The lessons and game reviews on this site are built on the same principle.</div></div>
-    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1950</div><div class="tl-era">FIDE</div><div class="tl-title">The grandmaster title</div><div class="tl-text">FIDE officially awarded the title of International Grandmaster for the first time, to 27 players at once. In 1978 Nona Gaprindashvili became the first woman grandmaster.</div><div class="tl-why"><b>What changed.</b> A ladder of titles appeared: FIDE Master, International Master, Grandmaster. You can see it on the scale in our test.</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1950</div><div class="tl-era">FIDE</div><div class="tl-title">The grandmaster title</div><div class="tl-text">FIDE officially awarded the title of International Grandmaster for the first time, to 27 players at once. In 1978 Nona Gaprindashvili became the first woman grandmaster.</div><div class="tl-why"><b>What changed.</b> Official international titles appeared. Later the FIDE Master title joined Grandmaster and International Master — you can see this ladder on the scale in our test.</div></div>
     <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1970</div><div class="tl-era">FIDE</div><div class="tl-title">The Elo rating</div><div class="tl-text">FIDE adopted the system of physicist Arpad Elo. Beating a strong opponent earns many points; losing to a weak one costs many.</div><div class="tl-why"><b>What changed.</b> Every player got a number that shows their strength. Our test calculates the same rating.</div></div>
     <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1972</div><div class="tl-era">Reykjavik</div><div class="tl-title">Fischer vs Spassky</div><div class="tl-text">The American Bobby Fischer beat Boris Spassky and became the first champion from outside the USSR in 24 years. His rating of 2785 remained the record for 18 years.</div><div class="tl-why"><b>What changed.</b> For a while chess became the world’s top news, and the number of players grew sharply. <a class="tl-link" href="#" onclick="showTheorySection('games');return false">Study the game</a></div></div>
-    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1985–2000</div><div class="tl-era">Moscow</div><div class="tl-title">Garry Kasparov</div><div class="tl-text">Kasparov became world champion at 22 and held the title for 15 years. His matches with Anatoly Karpov are the longest rivalry in chess history.</div><div class="tl-why"><b>What changed.</b> Opening preparation became scientific work, and the computer became a chess player’s tool.</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1985–2000</div><div class="tl-era">Moscow</div><div class="tl-title">Garry Kasparov</div><div class="tl-text">Kasparov became world champion at 22 and held the title for 15 years. His matches with Anatoly Karpov are one of the most famous rivalries in chess history.</div><div class="tl-why"><b>What changed.</b> Opening preparation became scientific work, and the computer became a chess player’s tool.</div></div>
     <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1991</div><div class="tl-era">Budapest</div><div class="tl-title">Judit Polgár</div><div class="tl-text">Polgár became a grandmaster at 15, breaking Fischer’s record. She was in the world top ten and beat Kasparov, Karpov and Anand.</div><div class="tl-why"><b>What changed.</b> It became clear that chess has no “men’s” or “women’s” strength, only preparation.</div></div>
     <div class="tl-sec"><span>IV</span><h3>Computers and the internet</h3><small>since 1997</small></div>
     <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1997</div><div class="tl-era">New York</div><div class="tl-title">Deep Blue beats Kasparov</div><div class="tl-text">IBM’s computer won the match against the world champion 3½–2½.</div><div class="tl-why"><b>What changed.</b> The computer became stronger than the human. Today anyone can review a game with a program stronger than the world champion. Our AI coach works the same way.</div></div>
     <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2017</div><div class="tl-era">London</div><div class="tl-title">AlphaZero teaches itself</div><div class="tl-text">AlphaZero was given only the rules. After a few hours of playing against itself, it won a match against the strongest chess program of the time without losing a single game.</div><div class="tl-why"><b>What changed.</b> Bold pawn sacrifices for activity came back into fashion, even among world champions.</div></div>
-    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2013–2023</div><div class="tl-era">Norway</div><div class="tl-title">Magnus Carlsen</div><div class="tl-text">Carlsen became world champion at 22, held the title for 10 years and reached a record rating of 2882. In 2023 he chose not to defend his title.</div><div class="tl-why"><b>What changed.</b> Carlsen showed that a small advantage in the endgame can almost always be turned into a win. That made the endgame fashionable again.</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2013–2023</div><div class="tl-era">Norway</div><div class="tl-title">Magnus Carlsen</div><div class="tl-text">Carlsen became world champion at 22, held the title for 10 years and reached a record rating of 2882. In 2023 he chose not to defend his title.</div><div class="tl-why"><b>What changed.</b> Carlsen often won endings that looked equal by creating small problems for his opponent for a long time. That made endgame technique fashionable again.</div></div>
     <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2020</div><div class="tl-era">The internet</div><div class="tl-title">The chess boom</div><div class="tl-text">The series “The Queen’s Gambit” and the pandemic brought millions of new players to chess. Tournaments are now watched online with commentary by grandmasters.</div><div class="tl-why"><b>What changed.</b> Now you can learn chess at any time and for free, as on this site.</div></div>
     <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2024</div><div class="tl-era">Singapore</div><div class="tl-title">Gukesh, the youngest champion</div><div class="tl-text">Eighteen-year-old Dommaraju Gukesh of India beat Ding Liren and became the youngest world champion. The previous record, 22, belonged to Kasparov.</div><div class="tl-why"><b>What changed.</b> A new generation that learned from online games and computer analysis has reached the top.</div></div>
   </div>
@@ -1579,7 +1609,7 @@ html[data-theme="dark"] .history-note{border-color:#3A3020}
         <div>
           <div class="section-kicker" data-i18n="playKicker">Play against the computer</div>
           <h1>A game <em>with the AI coach</em></h1>
-          <p data-i18n="playLead">The AI coach plays with you and teaches: it reviews every move, warns about threats and suggests the best plan.</p>
+          <p data-i18n="playLead">An AI coach plays and teaches you: it reviews every move, warns about threats and recommends a move.</p>
         </div>
         <div class="play-side"><button class="elo-chip" id="elo-chip" onclick="showPage('elo')"></button><div class="engine-badge loading" id="engine-badge"><i></i><span>The AI coach is loading…</span></div>
 </div>
@@ -1618,7 +1648,7 @@ html[data-theme="dark"] .history-note{border-color:#3A3020}
               <option value="easy" data-i18n="easy">Easy</option>
               <option value="normal" selected data-i18n="normal">Normal</option>
               <option value="hard" data-i18n="hard">Hard</option>
-              <option value="master" data-i18n="master">Master · 2500+</option>
+              <option value="master" data-i18n="master">Master</option>
             </select>
 
             <label class="field-label" for="time-select" data-i18n="timeControl">Time control</label>
@@ -1628,6 +1658,7 @@ html[data-theme="dark"] .history-note{border-color:#3A3020}
               <option value="600">10 minutes</option>
               <option value="0" data-i18n="noTimer">No timer</option>
             </select>
+            <p class="settings-note" id="settings-note" hidden>Colour, level and time can be changed between games.</p>
 
             <label class="field-label" for="quality-select" data-i18n="quality" style="display:none">Loading mode</label>
             <select id="quality-select" style="display:none">
@@ -1714,8 +1745,8 @@ var COURSES=[
   {title:'One more move',text:'Good! Now try a diagonal move: take the king from e5 to f6.',fen:'8/8/8/4K3/8/8/8/8 w - - 0 1',hl:['f6'],type:'move',from:'e5',to:'f6',hint:'Diagonal move: click ♔ on e5 → f6',success:'Correct! A diagonal move is also one square.'},
   {title:'The king cannot move into check',text:'An important rule: the king CANNOT step onto a square the opponent attacks. On the board the black rook attacks the e-file. The red squares are forbidden for the king.',fen:'8/8/4r3/8/4K3/8/8/8 w - - 0 1',hl:['d3','d4','d5','f3','f4','f5'],hl2:['e3','e5'],type:'info'},
   {title:'Where can the King go?',text:'Black’s rook on e6 attacks the whole e-file. The king must leave the e-file! Move it to d5.',fen:'8/8/4r3/8/4K3/8/8/8 w - - 0 1',hl:['d5'],hl2:['e3','e5'],type:'move',from:'e4',to:'d5',hint:'Get away from the rook: it controls the whole e-file. Go to d5.',success:'Correct! The king has left the attacked file.'},
-  {title:'Check and mate',text:'“Check” is an attack on the king, and you must defend against it at once. “Checkmate” is a check there is no escape from. That is the end of the game!',fen:'6k1/5ppp/8/8/8/8/5PPP/5RK1 w - - 0 1',hl:['f1'],type:'info'},
-  {title:'Lesson complete!',text:'You have learned all about the king:\n✓ Moves one square in any direction\n✓ Cannot step onto an attacked square\n✓ The goal of the game is to protect your king\n\nGreat work!',fen:'8/8/8/8/4K3/8/8/8 w - - 0 1',hl:[],type:'info',last:true}
+  {title:'Check and mate',text:'“Check” is an attack on the king. You must deal with a check at once. “Checkmate” is a check with no defence: the king has nowhere to go, nothing can block, and the attacking piece cannot be captured. That ends the game!',fen:'6k1/5ppp/8/8/8/8/5PPP/5RK1 w - - 0 1',hl:['f1'],type:'info'},
+  {title:'Lesson complete!',text:'You have learned all about the king:\n✓ Moves 1 square in any direction\n✓ Cannot step onto an attacked square\n✓ Your own king must never stay in check\n✓ The aim of the game is to checkmate the opponent’s king\n\nGreat work!',fen:'8/8/8/8/4K3/8/8/8 w - - 0 1',hl:[],type:'info',last:true}
 ]},
 
 {id:'queen',title:'Queen',icon:'&#9819;',color:'#9B59B6',desc:'The strongest piece — 9 points',steps:[
@@ -1723,9 +1754,9 @@ var COURSES=[
   {title:'The queen moves along files and ranks',text:'Like a rook, the queen can cross a whole rank or file in one move. The green squares show its moves along the rank and file.',fen:'8/8/8/8/3Q4/8/8/8 w - - 0 1',hl:['d1','d2','d3','d5','d6','d7','d8','a4','b4','c4','e4','f4','g4','h4'],type:'info'},
   {title:'The queen moves diagonally',text:'Like a bishop, the queen moves along all four diagonals. That makes it incredibly strong! The diagonal moves are highlighted in green.',fen:'8/8/8/8/3Q4/8/8/8 w - - 0 1',hl:['a1','b2','c3','e5','f6','g7','h8','a7','b6','c5','e3','f2','g1'],type:'info'},
   {title:'Move the queen',text:'The queen is on d1. Move it to d5, right into the centre of the board!',fen:'8/8/8/8/8/8/8/3Q4 w - - 0 1',hl:['d5'],type:'move',from:'d1',to:'d5',hint:'Click ♛ on d1, then d5',success:'Excellent! The queen crossed the whole board in one move!'},
-  {title:'The queen attacks diagonally',text:'Now move the queen from d5 to h5: a move along the rank.',fen:'8/8/8/3Q4/8/8/8/8 w - - 0 1',hl:['h5'],type:'move',from:'d5',to:'h5',hint:'Along the rank: the queen travels along the 5th rank',success:'Correct! The queen controls the whole 5th rank.'},
+  {title:'The queen moves along a rank',text:'Now move the queen from d5 to h5, along the rank.',fen:'8/8/8/3Q4/8/8/8/8 w - - 0 1',hl:['h5'],type:'move',from:'d5',to:'h5',hint:'The queen moves along the 5th rank',success:'Correct! The queen controls the whole 5th rank.'},
   {title:'The queen does not jump',text:'Important: the queen cannot jump over other pieces! It stops in front of them. In this position the white queen cannot reach the black king: the path is blocked by a pawn.',fen:'8/6k1/6p1/8/8/8/8/3Q4 w - - 0 1',hl:['g6'],type:'info'},
-  {title:'Find the best move!',text:'The queen is on d1. Find the move with which the queen checks the king! Hint: there is a diagonal path.',fen:'8/6k1/8/8/8/8/8/3Q4 w - - 0 1',hl:['g4'],type:'move',from:'d1',to:'g4',hint:'From d1 the queen can go to g4, and from there the diagonal hits the king',success:'Great! From g4 the queen threatens along the diagonal.'},
+  {title:'Find the check!',text:'The queen is on d1, the black king on g8. Move the queen so that it gives check. Hint: the queen can travel along a diagonal and attack the king along a file.',fen:'6k1/8/8/8/8/8/8/3Q3K w - - 0 1',hl:['g4'],type:'move',from:'d1',to:'g4',goal:'check',hint:'The queen goes along the d1–g4 diagonal and from there attacks the g8 king along the g-file',success:'Check! The queen arrived along one line and attacks the king along another. Any move that makes the queen attack the king works here.'},
   {title:'Lesson complete!',text:'You have learned about the queen:\n✓ Moves along ranks, files and diagonals\n✓ Any distance in one move\n✓ The strongest piece (9 points)\n✓ Does not jump over pieces',fen:'8/8/8/8/3Q4/8/8/8 w - - 0 1',hl:[],type:'info',last:true}
 ]},
 
@@ -1734,8 +1765,8 @@ var COURSES=[
   {title:'How does the rook move?',text:'The rook moves any number of squares ONLY along ranks and files. Diagonals are not for it! The green squares show all its possible moves.',fen:'8/8/8/8/3R4/8/8/8 w - - 0 1',hl:['a4','b4','c4','e4','f4','g4','h4','d1','d2','d3','d5','d6','d7','d8'],type:'info'},
   {title:'Move the rook',text:'The rook is on a1. Move it to a8, right across the whole board!',fen:'8/8/8/8/8/8/8/R7 w - - 0 1',hl:['a8'],type:'move',from:'a1',to:'a8',hint:'Click the rook on a1, then a8',success:'Excellent! The rook travelled 7 squares in one move!'},
   {title:'The rook does not jump',text:'Like the queen, the rook cannot jump over pieces. In this position the rook on a1 is blocked by the pawn on a4 and cannot go further.',fen:'8/8/8/8/P7/8/8/R7 w - - 0 1',hl:['a2','a3'],type:'info'},
-  {title:'Rooks on open files',text:'The best place for a rook is an open file (one without pawns). There it is most active. Move the rook to the h-file, where there are no pawns!',fen:'8/pppppppp/8/8/8/8/PPPPPPPP/R6R w KQkq - 0 1',hl:['h5'],type:'move',from:'h1',to:'h5',hint:'The rook on h1 goes to h5: an open file!',success:'Correct! The rook on h5 attacks along the whole h-file.'},
-  {title:'Castling',text:'A special move: castling! The king and rook swap sides. The king moves two squares towards the rook, and the rook jumps over it. This tucks the king away in safety.',fen:'4k2r/8/8/8/8/8/8/4K2R w KQkq - 0 1',hl:['g1','f1'],type:'info'},
+  {title:'Rooks on open files',text:'The best place for a rook is an open file with no pawns on it. There it is most active. The h-file is free: move the rook from h1 to h5.',fen:'k7/ppppppp1/8/8/8/8/PPPPPPP1/R3K2R w - - 0 1',hl:['h5'],type:'move',from:'h1',to:'h5',hint:'The h1 rook goes up the open h-file to h5',success:'Correct! The rook on the open h-file controls the whole line.'},
+  {title:'Castling',text:'A special move of the king and rook. In short castling the king goes from e1 to g1 and the rook from h1 to f1, jumping over it. You cannot castle if the king or that rook has moved, if there are pieces between them, or if the king is in check, passes through an attacked square or lands in check.',fen:'4k2r/8/8/8/8/8/8/4K2R w Kk - 0 1',hl:['g1','f1'],type:'info'},
   {title:'Lesson complete!',text:'You have learned about the rook:\n✓ Moves along ranks and files\n✓ Any distance\n✓ Worth 5 points\n✓ Takes part in castling\n✓ Best placed on an open file',fen:'8/8/8/8/3R4/8/8/8 w - - 0 1',hl:[],type:'info',last:true}
 ]},
 
@@ -1743,19 +1774,19 @@ var COURSES=[
   {title:'The Bishop, a diagonal fighter!',text:'The bishop moves only along diagonals. That means it always stays on squares of one colour! Each player has a light-squared and a dark-squared bishop.',fen:'8/8/8/8/3B4/8/8/8 w - - 0 1',hl:['d4'],type:'info'},
   {title:'The bishop’s diagonals',text:'The bishop moves any number of squares along the diagonals. The green squares show ALL the squares it controls from d4. Notice that they are all the same colour!',fen:'8/8/8/8/3B4/8/8/8 w - - 0 1',hl:['a1','b2','c3','e5','f6','g7','h8','a7','b6','c5','e3','f2','g1'],type:'info'},
   {title:'Move the bishop',text:'The bishop is on c1. Bring it out to an active post on g5!',fen:'8/8/8/8/8/8/8/2B5 w - - 0 1',hl:['g5'],type:'move',from:'c1',to:'g5',hint:'The c1–h6 diagonal: click the bishop, then g5',success:'Excellent! The bishop has reached an active post.'},
-  {title:'The bishop does not jump',text:'The bishop cannot jump over other pieces, even along a diagonal. In this position the bishop on c1 is blocked by the pawn on d2.',fen:'8/8/8/8/8/8/3P4/2B5 w - - 0 1',hl:['b2','d2'],hl2:['d2'],type:'info'},
+  {title:'The bishop does not jump',text:'A bishop cannot jump over other pieces. In this position the c1–h6 diagonal is blocked by its own pawn on d2; only the diagonal towards a3 is free.',fen:'8/8/8/8/8/8/3P4/2B5 w - - 0 1',hl:['b2','a3'],hl2:['d2'],type:'info'},
   {title:'Two bishops are a great force!',text:'Having both bishops is a real advantage! They complement each other: one covers the light squares, the other the dark ones. Together they control the whole board.',fen:'8/8/8/8/8/8/8/2BB4 w - - 0 1',hl:['a1','b2','c3','d4','e5','f6','g7','h8','a3','b4','c5','d6','e7','f8','b1','c2','d3','e4','f5','g6','h7','d1','e2','f3','g4','h5'],type:'info'},
-  {title:'Find the check!',text:'The bishop is on a2. Find the move with which the bishop checks the king on e6.',fen:'4k3/8/8/8/8/8/B7/8 w - - 0 1',hl:['c4','d5','e6'],type:'move',from:'a2',to:'d5',hint:'From a2 the bishop strikes along the a2–e6 diagonal. Try d5 or e6.',success:'Correct! The bishop strikes along the long diagonal.'},
+  {title:'Find the check!',text:'The bishop is on a2, the black king on h1. Find the move with which the bishop gives check.',fen:'8/8/8/8/8/8/B7/K6k w - - 0 1',hl:['d5','h1'],type:'move',from:'a2',to:'d5',hint:'The king stands on the long a8–h1 diagonal. Bring the bishop onto it.',success:'Right! From d5 the bishop strikes along the long diagonal all the way to h1.'},
   {title:'Lesson complete!',text:'You have learned about the bishop:\n✓ Moves only diagonally\n✓ Always on squares of one colour\n✓ Does not jump over pieces\n✓ Worth 3 points\n✓ Two bishops together are very strong',fen:'8/8/8/8/3B4/8/8/8 w - - 0 1',hl:[],type:'info',last:true}
 ]},
 
 {id:'knight',title:'Knight',icon:'&#9822;',color:'#3498DB',desc:'The only piece that can jump!',steps:[
   {title:'The Knight is the most unusual piece!',text:'The knight is the only piece that can JUMP over other pieces! That makes it especially dangerous in closed positions. It is worth 3 points.',fen:'8/8/8/8/3N4/8/8/8 w - - 0 1',hl:['d4'],type:'info'},
   {title:'The knight’s move: an “L”',text:'The knight moves in an “L”: 2 squares in one direction and 1 square at a right angle. From the centre of the board it has 8 possible moves: all the green squares!',fen:'8/8/8/8/3N4/8/8/8 w - - 0 1',hl:['c2','e2','b3','f3','b5','f5','c6','e6'],type:'info'},
-  {title:'The knight jumps!',text:'Other pieces cannot block the knight. It simply jumps over them. Move the knight from g1 to f3.',fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKB1R w KQkq - 0 1',hl:['f3'],type:'move',from:'g1',to:'f3',hint:'The knight on g1 jumps over the pawns to f3',success:'Correct! The knight jumped over the g2 pawn. What a leap!'},
-  {title:'A knight on the rim is weaker',text:'A knight in the centre controls 8 squares. On the edge it controls only 4, and in the corner only 2! That is why they say: “A knight on the rim is dim.”',fen:'8/8/8/8/3N4/8/8/8 w - - 0 1',hl:['c2','e2','b3','f3','b5','f5','c6','e6'],type:'info'},
-  {title:'Fork!',text:'A fork is when the knight attacks TWO enemies at once! The opponent can save only one piece. The knight on e5 attacks the rook on c6 and the rook on g6 at the same time: that is a fork!',fen:'2r3r1/8/8/4N3/8/8/8/4K3 w - - 0 1',hl:['c6','g6'],type:'info'},
-  {title:'Make a fork!',text:'Move the knight from g4 to e5: from there it attacks both rooks, on c6 and g6.',fen:'2r3r1/8/8/8/6N1/8/8/4K3 w - - 0 1',hl:['e5'],type:'move',from:'g4',to:'e5',hint:'The knight moves in an “L”: from g4 it can jump to e5.',success:'Excellent! The knight on e5 attacks two rooks at once: a fork.'},
+  {title:'The knight jumps!',text:'Other pieces cannot block the knight. It simply jumps over them. Move the knight from g1 to f3.',fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',hl:['f3'],type:'move',from:'g1',to:'f3',hint:'The knight on g1 jumps over the pawns to f3',success:'Correct! The knight jumped over the g2 pawn. What a leap!'},
+  {title:'A knight on the rim is weaker',text:'A knight in the centre controls 8 squares. On the edge it controls 3 or 4, and in the corner only 2. Here the knight on a4 attacks just 4 squares. Hence the saying: “A knight on the rim is dim.”',fen:'8/8/8/8/N7/8/8/8 w - - 0 1',hl:['b2','c3','c5','b6'],type:'info'},
+  {title:'Fork!',text:'A fork is when a knight attacks two pieces at once. Usually the opponent can save only one. The knight on e5 attacks the rooks on c6 and g6 at the same time.',fen:'7k/8/2r3r1/4N3/8/8/8/4K3 w - - 0 1',hl:['c6','g6'],type:'info'},
+  {title:'Make a fork!',text:'Move the knight from g4 to e5: from there it attacks both rooks, on c6 and g6.',fen:'7k/8/2r3r1/8/6N1/8/8/4K3 w - - 0 1',hl:['e5'],type:'move',from:'g4',to:'e5',hint:'The knight moves in an “L”: from g4 it can jump to e5.',success:'Excellent! The knight on e5 attacks two rooks at once: a fork.'},
   {title:'Lesson complete!',text:'You have learned about the knight:\n✓ Moves in an “L”: 2+1\n✓ The only piece that can jump\n✓ Worth 3 points\n✓ Stronger in the centre, weaker on the edge\n✓ The master of forks!',fen:'8/8/8/8/3N4/8/8/8 w - - 0 1',hl:[],type:'info',last:true}
 ]},
 
@@ -1763,20 +1794,20 @@ var COURSES=[
   {title:'The Pawn is a future queen!',text:'The pawn is the weakest piece (1 point). But it has a dream: to reach the last rank and become a queen! This is called “promotion”.',fen:'8/8/8/8/8/8/4P3/8 w - - 0 1',hl:['e2'],type:'info'},
   {title:'The pawn moves only forward',text:'The pawn moves only forward, never back! From its starting square (the 2nd rank for White) a pawn may move 1 or 2 squares forward.',fen:'8/8/8/8/8/8/4P3/8 w - - 0 1',hl:['e3','e4'],type:'info'},
   {title:'The pawn’s first move: 2 squares!',text:'Make the first pawn move two squares: e2 to e4! This takes the centre from the very first move.',fen:'8/8/8/8/8/8/4P3/8 w - - 0 1',hl:['e4'],type:'move',from:'e2',to:'e4',hint:'The pawn on e2 can jump straight to e4',success:'Excellent! The pawn has taken the central e4 square!'},
-  {title:'The pawn captures diagonally',text:'The pawn moves straight ahead but CAPTURES only diagonally forward! This is a very important difference. The rings show the squares where the e4 pawn can capture an enemy piece.',fen:'3p1p2/8/8/8/4P3/8/8/8 w - - 0 1',hl:[],hl2:['d5','f5'],type:'info'},
-  {title:'Capture the pawn!',text:'The e4 pawn can capture the black pawn on d5! Click the e4 pawn, then the d5 square.',fen:'3p4/8/8/8/4P3/8/8/8 w - - 0 1',hl2:['d5'],type:'move',from:'e4',to:'d5',hint:'The pawn captures diagonally: e4 takes d5',success:'Correct! The pawn captured diagonally.'},
-  {title:'Pawn promotion!',text:'When a white pawn reaches the 8th rank (or a black pawn the 1st), it turns into any piece! Usually players choose a queen. This often decides the game.',fen:'8/4P3/8/8/8/8/8/8 w - - 0 1',hl:['e8'],type:'move',from:'e7',to:'e8',hint:'The pawn on e7 goes to e8 and becomes a queen!',success:'A QUEEN! The pawn has turned into a queen, the most powerful piece!'},
-  {title:'En passant',text:'A special rule! If an enemy pawn has just jumped past a square attacked by your pawn, you may capture it “en passant”, as if it had moved only one square.',fen:'8/8/8/3Pp3/8/8/8/8 w - - 0 1',hl:['e6'],type:'info'},
-  {title:'Lesson complete!',text:'You have learned about the pawn:\n✓ Moves only forward\n✓ Captures diagonally\n✓ From its starting square it may move 2 squares\n✓ On reaching the last rank it is promoted to a queen!\n✓ En passant is a special capture',fen:'8/8/8/8/8/8/4P3/8 w - - 0 1',hl:[],type:'info',last:true}
+  {title:'The pawn captures diagonally',text:'The pawn moves straight ahead but CAPTURES only diagonally forward! This is a very important difference. The rings show the squares where the e4 pawn can capture an enemy piece.',fen:'7k/8/8/3p1p2/4P3/8/8/7K w - - 0 1',hl:[],hl2:['d5','f5'],type:'info'},
+  {title:'Capture the pawn!',text:'The e4 pawn can capture the black pawn on d5! Click the e4 pawn, then the d5 square.',fen:'7k/8/8/3p4/4P3/8/8/7K w - - 0 1',hl2:['d5'],type:'move',from:'e4',to:'d5',hint:'The pawn captures diagonally: e4 takes d5',success:'Correct! The pawn captured diagonally.'},
+  {title:'Pawn promotion!',text:'When a white pawn reaches the 8th rank (or a black pawn the 1st), it becomes a queen, rook, bishop or knight of its own colour. Most often players choose a queen, and that often decides the game.',fen:'8/4P3/8/8/8/8/8/8 w - - 0 1',hl:['e8'],type:'move',from:'e7',to:'e8',hint:'The pawn on e7 goes to e8 and becomes a queen!',success:'A queen! In this lesson the pawn always becomes a queen; in a game you can choose another piece too.'},
+  {title:'En passant',text:'A special rule! If an enemy pawn moves two squares from its starting square and lands next to your pawn, you can capture it “en passant”, as if it had moved only one square. You can do this only on the very next move.',fen:'8/8/8/3Pp3/8/8/8/8 w - - 0 1',hl:['e6'],type:'info'},
+  {title:'Lesson complete!',text:'You have learned about the pawn:\n✓ Moves only forward\n✓ Captures diagonally\n✓ Can move 2 squares from its starting square\n✓ On the last rank becomes a queen, rook, bishop or knight\n✓ En passant is a special capture',fen:'8/8/8/8/8/8/4P3/8 w - - 0 1',hl:[],type:'info',last:true}
 ]},
 
 {id:'tactics',title:'Tactics',icon:'&#9878;',color:'#C0392B',desc:'Forks, pins and other ideas',steps:[
   {title:'What are tactics?',text:'Tactics are concrete tricks that win material or give mate. A good tactician is always on the lookout! Let’s study the main motifs.',fen:'8/8/8/8/8/8/8/8 w - - 0 1',hl:[],type:'info'},
-  {title:'Fork: two attacks at once',text:'A fork is when one piece attacks two enemies at once. The opponent can save only one. The knight on e5 attacks the rook on c6 and the rook on g6: a classic fork!',fen:'2r3r1/8/8/4N3/8/8/8/4K3 w - - 0 1',hl:['c6','g6','e5'],type:'info'},
-  {title:'Fork with the knight',text:'The knight on d3 can fork the king and the queen! Find the right square: from where does the knight attack both Kg8 and Qa6?',fen:'6k1/8/q7/8/8/3N4/8/4K3 w - - 0 1',hl:['c5','b4'],type:'move',from:'d3',to:'b4',hint:'From b4 the knight attacks a6 (the queen) and c6, d5… Try c5: it attacks a6 and e4.',success:'The knight creates a threat! Look for the square from which it hits both.'},
+  {title:'Fork: two attacks at once',text:'A fork is when one piece attacks two at once. Often the opponent can save only one. The knight on e5 attacks the rooks on c6 and g6: a classic fork.',fen:'7k/8/2r3r1/4N3/8/8/8/4K3 w - - 0 1',hl:['c6','g6','e5'],type:'info'},
+  {title:'Fork with the knight',text:'The knight on d3 can attack the king on e6 and the queen on a6 at once. Find that square.',fen:'8/8/q3k3/8/8/3N4/8/4K3 w - - 0 1',hl:['a6','e6'],type:'move',from:'d3',to:'c5',hint:'Look for a square that is exactly one knight move from both a6 and e6.',success:'Fork! The knight on c5 checks the king on e6 and attacks the queen on a6. The king moves away, and the queen is lost.'},
   {title:'Pin: no way out',text:'A pin is when a piece cannot move without exposing a more valuable piece behind it. The bishop on b4 pins the knight on c3: the knight cannot move, or it would expose the king!',fen:'r1bqk2r/ppp2ppp/2n1pn2/3p4/1b1PP3/2N2N2/PPP1BPPP/R1BQK2R w KQkq - 0 6',hl:['b4','c3','e1'],type:'info'},
-  {title:'Discovered check',text:'A discovered check: one piece moves away and uncovers another piece’s attack on the king. A very dangerous trick! White can move the knight AND uncover a check from the rook at the same time.',fen:'4k3/8/4R3/8/8/8/8/4K1N1 w - - 0 1',hl:['f3','h3','e6'],type:'info'},
-  {title:'Double check!',text:'Double check is the most dangerous of all! Two pieces give check at once. The only way out is to move the king (you cannot block or capture both pieces at once).',fen:'4k3/8/4R3/8/8/8/8/4K1N1 w - - 0 1',hl:['e6','e8'],type:'move',from:'g1',to:'f3',hint:'The knight leaves g1 and uncovers a check from the rook along the e-file. Try f3.',success:'Double check! The knight on f3 and the rook on e6 give check at the same time: the king must run!'},
+  {title:'Discovered check',text:'A discovered check: one piece moves away and uncovers another piece’s attack on the king. Here the knight on e4 blocks the rook on e1: as soon as it moves, the rook gives check to the king on e8.',fen:'4k3/8/8/8/4N3/8/8/4R1K1 w - - 0 1',hl:['e4','e1','e8'],type:'info'},
+  {title:'Double check!',text:'A double check is the most dangerous kind. Two pieces give check at once, and the only escape is a king move. Move the knight so that both the rook and the knight give check.',fen:'4k3/8/8/8/4N3/8/8/4R1K1 w - - 0 1',hl:['e1','e8'],type:'move',from:'e4',to:'d6',alt:['e4f6'],hint:'The knight must leave the e-file for a square from which it attacks the king on e8 itself.',success:'Double check! The rook on e1 and the knight attack the king at once; the king can only run.'},
   {title:'Lesson complete!',text:'You have learned the main tactical ideas:\n✓ Fork: attacking two pieces at once\n✓ Pin: a piece cannot move\n✓ Discovered check: a move uncovers an attack\n✓ Double check: two checks at once\n\nNow use them in your games!',fen:'8/8/8/8/8/8/8/8 w - - 0 1',hl:[],type:'info',last:true}
 ]}
 ];
@@ -1889,9 +1920,11 @@ function loadCourse(courseId){
   renderStep();
 }
 
+var lessonKey='',lessonMiss=0,lessonSolved=false,lessonFen=null;
 function renderStep(){
   var step=currentCourse.steps[currentStep];
-  stepDone=(step.type==='info');
+  var key=currentCourse.id+':'+currentStep; if(key!==lessonKey){lessonKey=key;lessonMiss=0;lessonSolved=false;lessonFen=null;}
+  stepDone=(step.type==='info')||lessonSolved;
   selSq=null; legalDests=[];
 
   document.getElementById('step-badge').textContent='Step '+(currentStep+1);
@@ -1902,8 +1935,8 @@ function renderStep(){
 
   var hint=document.getElementById('step-hint');
   var succ=document.getElementById('step-success');
-  succ.style.display='none';
-  if(step.hint&&!stepDone){hint.style.display='flex';document.getElementById('step-hint-text').textContent=step.hint;}
+  succ.style.display=lessonSolved?'flex':'none';
+  if(step.hint&&!stepDone&&lessonMiss){hint.style.display='flex';document.getElementById('step-hint-text').textContent=step.hint;}
   else hint.style.display='none';
 
   var nb=document.getElementById('next-btn');
@@ -1913,9 +1946,9 @@ function renderStep(){
   var pb=document.getElementById('prev-btn');
   pb.disabled=currentStep===0;
 
-  renderBoard(step.fen,step.hl,step.hl2,null,[],step.type==='move');
+  renderBoard(lessonSolved&&lessonFen?lessonFen:step.fen,step.hl,lessonSolved?[]:step.hl2,null,[],step.type==='move'&&!lessonSolved);
 
-  if(step.type==='move'&&step.from&&step.to){
+  if(step.type==='move'&&step.from&&step.to&&lessonMiss&&!lessonSolved){
     drawArrow(step.from,step.to,'rgba(94,138,64,.7)');
   }
 
@@ -1940,19 +1973,19 @@ function onBoardClick(e){
       selSq=sq;
       legalDests=chessPos.moves({square:sq,verbose:true}).map(function(m){return m.to;});
       renderBoard(step.fen,step.hl,step.hl2,selSq,legalDests,true);
-      if(step.type==='move'&&step.from&&step.to)drawArrow(step.from,step.to,'rgba(94,138,64,.7)');
+      if(step.type==='move'&&step.from&&step.to&&lessonMiss)drawArrow(step.from,step.to,'rgba(94,138,64,.7)');
       document.getElementById('board-grid').querySelectorAll('.bsq').forEach(function(cell){cell.addEventListener('click',onBoardClick);});
     }
   } else {
-    if(sq===selSq){selSq=null;legalDests=[];renderBoard(step.fen,step.hl,step.hl2,null,[],true);if(step.from&&step.to)drawArrow(step.from,step.to,'rgba(94,138,64,.7)');document.getElementById('board-grid').querySelectorAll('.bsq').forEach(function(c){c.addEventListener('click',onBoardClick);});return;}
+    if(sq===selSq){selSq=null;legalDests=[];renderBoard(step.fen,step.hl,step.hl2,null,[],true);if(step.from&&step.to&&lessonMiss)drawArrow(step.from,step.to,'rgba(94,138,64,.7)');document.getElementById('board-grid').querySelectorAll('.bsq').forEach(function(c){c.addEventListener('click',onBoardClick);});return;}
     // Try move
     var targetSq=sq;
-    if(selSq===step.from&&(targetSq===step.to)){
+    if((selSq===step.from&&targetSq===step.to)||(step.alt&&step.alt.indexOf(selSq+targetSq)>-1)||(step.goal==='check'&&(function(){var c=new Chess(step.fen);var m=c.move({from:selSq,to:targetSq,promotion:'q'});return !!m&&c.in_check();})())){
       // CORRECT
       var res=chessPos.move({from:selSq,to:targetSq,promotion:'q'});
       if(res){
-        stepDone=true;
-        var newFen=chessPos.fen();
+        stepDone=true; lessonSolved=true;
+        var newFen=chessPos.fen(); lessonFen=newFen;
         renderBoard(newFen,step.hl,[],null,[],false);
         // Flash correct
         var dest=document.querySelector('.bsq[data-sq="'+targetSq+'"]');
@@ -1965,14 +1998,17 @@ function onBoardClick(e){
       }
     } else {
       // WRONG
-      if(legalDests.indexOf(targetSq)>-1){
-        var wrongFlash=document.createElement('div');wrongFlash.className='sq-ov sq-correct';wrongFlash.style.background='rgba(200,50,40,.5)';
-        var destCell=document.querySelector('.bsq[data-sq="'+targetSq+'"]');
-        if(destCell){destCell.appendChild(wrongFlash);setTimeout(function(){if(wrongFlash.parentNode)wrongFlash.parentNode.removeChild(wrongFlash);},500);}
-      }
+      var wasLegal=legalDests.indexOf(targetSq)>-1;
       selSq=null;legalDests=[];
-      renderBoard(step.fen,step.hl,step.hl2,null,[],true);
-      if(step.from&&step.to)drawArrow(step.from,step.to,'rgba(94,138,64,.7)');
+      if(wasLegal){
+        lessonMiss++;
+        renderBoard(step.fen,step.hl,step.hl2,null,[],true);
+        var wrongFlash=document.createElement('div');wrongFlash.className='sq-ov sq-correct';wrongFlash.style.background='rgba(200,50,40,.5)';
+        var destCell=document.querySelector('#board-grid .bsq[data-sq="'+targetSq+'"]');
+        if(destCell){destCell.appendChild(wrongFlash);setTimeout(function(){if(wrongFlash.parentNode)wrongFlash.parentNode.removeChild(wrongFlash);},700);}
+        if(step.hint){var hb=document.getElementById('step-hint');hb.style.display='flex';document.getElementById('step-hint-text').textContent='This move does not solve the task. '+step.hint;}
+      } else renderBoard(step.fen,step.hl,step.hl2,null,[],true);
+      if(step.from&&step.to&&lessonMiss)drawArrow(step.from,step.to,'rgba(94,138,64,.7)');
       document.getElementById('board-grid').querySelectorAll('.bsq').forEach(function(c){c.addEventListener('click',onBoardClick);});
     }
   }
@@ -2059,7 +2095,7 @@ setTimeout(function(){var h=location.hash.slice(1); if(h&&document.getElementByI
 ══════════════════════════════════════════ */
 var DONE_KEY='chess-academy-done';
 function doneList(){try{return JSON.parse(localStorage.getItem(DONE_KEY)||'[]');}catch(e){return [];}}
-function markDone(id){var d=doneList(); if(d.indexOf(id)<0){d.push(id); try{localStorage.setItem(DONE_KEY,JSON.stringify(d));}catch(e){}} renderCourseList(); refreshHomeCourses();}
+function markDone(id){var d=doneList(); if(d.indexOf(id)<0){d.push(id); try{localStorage.setItem(DONE_KEY,JSON.stringify(d));}catch(e){}} try{var pp=profLoad(); profTouch(pp); profSave(pp);}catch(e){} renderCourseList(); refreshHomeCourses();}
 function courseCat(c){return c.id==='tactics'?'tactics':'pieces';}
 var courseFilter='all', courseSort='path';
 function renderCourseList(){
@@ -2109,8 +2145,8 @@ renderCourseList(); refreshHomeCourses();
    PLAY MODE — lightweight chess game, default quality: low
 ══════════════════════════════════════════ */
 var I18N={
-  ru:{playKicker:'Play against the computer',playTitle:'Play chess',playLead:'The AI coach plays with you and teaches: it reviews every move, warns about threats and suggests the best plan.',language:'Language',computer:'Computer',you:'You',statusReady:'Choose your settings and press “Play”.',settings:'Game settings',playAs:'Play as',white:'White',black:'Black',random:'Random',difficulty:'Difficulty',easy:'Easy · ≈800',normal:'Normal · ≈1300',hard:'Hard · ≈1800',master:'Master · 2500+',timeControl:'Time control',noTimer:'No timer',quality:'Loading mode',playBtn:'Play',resetBtn:'Reset',moves:'Moves',yourMove:'Your move.',botMove:'The computer is thinking…',check:'Check!',mateYouWin:'Checkmate! You win.',mateBotWins:'Checkmate. The computer wins.',draw:'Draw.',timeWin:'Your opponent ran out of time. You win.',timeLose:'Your time is up. The computer wins.',illegal:'That move is not allowed.',started:'The game has started.'},
-  en:{playKicker:'Play against the computer',playTitle:'Play chess',playLead:'An AI coach plays and teaches you: it reviews every move, warns about threats and suggests the best plan.',language:'Language',computer:'Computer',you:'You',statusReady:'Choose settings and press “Play”.',settings:'Game settings',playAs:'Play as',white:'White',black:'Black',random:'Random',difficulty:'Difficulty',easy:'Easy · ≈800',normal:'Normal · ≈1300',hard:'Hard · ≈1800',master:'Master · 2500+',timeControl:'Time control',noTimer:'No timer',quality:'Loading mode',playBtn:'Play',resetBtn:'Reset',moves:'Moves',yourMove:'Your move.',botMove:'Computer is thinking…',check:'Check!',mateYouWin:'Checkmate! You win.',mateBotWins:'Checkmate. Computer wins.',draw:'Draw.',timeWin:'Time is up. You win.',timeLose:'Time is up. Computer wins.',illegal:'Illegal move.',started:'Game started.'}
+  ru:{playKicker:'Play against the computer',playTitle:'Play chess',playLead:'An AI coach plays and teaches you: it reviews every move, warns about threats and recommends a move.',language:'Language',computer:'Computer',you:'You',statusReady:'Choose your settings and press “Play”.',settings:'Game settings',playAs:'Play as',white:'White',black:'Black',random:'Random',difficulty:'Difficulty',easy:'Easy',normal:'Normal',hard:'Hard',master:'Master',timeControl:'Time control',noTimer:'No timer',quality:'Loading mode',playBtn:'Play',resetBtn:'Reset',moves:'Moves',yourMove:'Your move.',botMove:'The computer is thinking…',check:'Check!',mateYouWin:'Checkmate! You win.',mateBotWins:'Checkmate. The computer wins.',draw:'Draw.',timeWin:'Your opponent ran out of time. You win.',timeLose:'Your time is up. The computer wins.',illegal:'That move is not allowed.',started:'The game has started.'},
+  en:{playKicker:'Play against the computer',playTitle:'Play chess',playLead:'An AI coach plays and teaches you: it reviews every move, warns about threats and recommends a move.',language:'Language',computer:'Computer',you:'You',statusReady:'Choose settings and press “Play”.',settings:'Game settings',playAs:'Play as',white:'White',black:'Black',random:'Random',difficulty:'Difficulty',easy:'Easy',normal:'Normal',hard:'Hard',master:'Master',timeControl:'Time control',noTimer:'No timer',quality:'Loading mode',playBtn:'Play',resetBtn:'Reset',moves:'Moves',yourMove:'Your move.',botMove:'Computer is thinking…',check:'Check!',mateYouWin:'Checkmate! You win.',mateBotWins:'Checkmate. Computer wins.',draw:'Draw.',timeWin:'Time is up. You win.',timeLose:'Time is up. Computer wins.',illegal:'Illegal move.',started:'Game started.'}
 };
 var lang='en';
 var game=null, humanColor='w', botColor='b', selectedGameSq=null, gameLegal=[], gameActive=false, timerId=null;
@@ -2141,8 +2177,8 @@ function gameSqSize(){
     if(w&&w>120)available=Math.min(available,w-58);
   });
 
-  if(viewport<=380)available=viewport-92;
-  else if(viewport<=640)available=viewport-96;
+  if(viewport<=380)available=Math.min(available,viewport-92);
+  else if(viewport<=640)available=Math.min(available,viewport-96);
   else if(viewport<=980)available=Math.min(available,368);
   else available=Math.min(available,416);
 
@@ -2218,12 +2254,28 @@ function onGameSquareClick(){
   }
   if(sq===selectedGameSq){clearGameSelection();return;}
   if(piece&&piece.color===humanColor){selectGameSquare(sq);return;}
-  window.__fenBeforeHuman=game.fen(); var move=game.move({from:selectedGameSq,to:sq,promotion:'q'});
+  var from=selectedGameSq, isPromo=game.moves({square:from,verbose:true}).some(function(m){return m.to===sq&&m.flags.indexOf('p')>-1;});
+  if(isPromo){pickPromotion(sq,function(pc){humanMove(from,sq,pc);});return;}
+  humanMove(from,sq,'q');
+}
+function humanMove(from,to,pc){
+  if(!canHumanMove())return;
+  window.__fenBeforeHuman=game.fen(); var move=game.move({from:from,to:to,promotion:pc||'q'});
   if(!move){setStatus(t('illegal')); clearGameSelection(); return;}
   clearGameSelection(false); afterMove(move,true); if(!game.game_over())setTimeout(botMove, botDelay());
 }
+function pickPromotion(sq,cb){
+  var old=document.getElementById('promo-pick'); if(old)old.remove();
+  var box=document.createElement('div'); box.id='promo-pick'; box.className='promo-pick'; box.setAttribute('role','dialog'); box.setAttribute('aria-label','Choose a piece');
+  var w=humanColor==='w', names={q:'Queen',r:'Rook',b:'Bishop',n:'Knight'};
+  box.innerHTML='<p>Promote the pawn to…</p>'+['q','r','b','n'].map(function(p){return '<button type="button" data-p="'+p+'" aria-label="'+names[p]+'"><span class="piece '+(w?'pw':'pb')+'">'+PC[w?p.toUpperCase():p]+'</span></button>';}).join('');
+  box.addEventListener('click',function(e){var b=e.target.closest('button'); if(!b)return; box.remove(); cb(b.dataset.p);});
+  box.addEventListener('keydown',function(e){if(e.key==='Escape'){box.remove(); clearGameSelection();}});
+  var wrap=document.querySelector('.game-board-wrap')||document.body; wrap.appendChild(box); var f=box.querySelector('button'); if(f)f.focus();
+}
 function selectGameSquare(sq){selectedGameSq=sq; gameLegal=game.moves({square:sq,verbose:true}).map(function(m){return m.to;}); renderGameBoard();}
 function clearGameSelection(render){selectedGameSq=null; gameLegal=[]; if(render!==false)renderGameBoard();}
+function gameSettingsLock(on){['side-select','difficulty-select','time-select','quality-select'].forEach(function(id){var e=document.getElementById(id);if(e)e.disabled=on;}); var n=document.getElementById('settings-note'); if(n)n.hidden=!on;}
 function startGame(){
   if(typeof Chess==='undefined'){setStatus('The board could not load. Check your internet connection and refresh the page.');return;}
   var side=document.getElementById('side-select').value;
@@ -2232,11 +2284,11 @@ function startGame(){
   game=new Chess(); gameActive=true; selectedGameSq=null; gameLegal=[]; sugFrom=null; sugTo=null;
   var base=parseInt(document.getElementById('time-select').value,10); humanSeconds=base; botSeconds=base; activeClock='w';
   var cc=document.getElementById('coach-card'); if(cc)cc.style.display='none';
-  document.getElementById('move-list').innerHTML=''; window.__resultShown=false; window.__toastFen=null; closeResult(); coachReset(); updateTimers(); startClock(); renderGameBoard(); setStatus(t('started')+' '+t('yourMove')); if(humanColor==='w')updateCoach(false);
+  document.getElementById('move-list').innerHTML=''; window.__resultShown=false; window.__toastFen=null; closeResult(); var pp=document.getElementById('promo-pick'); if(pp)pp.remove(); coachReset(); gameSettingsLock(true); updateTimers(); startClock(); renderGameBoard(); setStatus(t('started')+' '+t('yourMove')); if(humanColor==='w')updateCoach(false);
   if(humanColor==='b')setTimeout(botMove, botDelay());
 }
 function resetGame(){
-  stopClock();
+  stopClock(); gameSettingsLock(false);
   game=(typeof Chess!=='undefined')?new Chess():null;
   gameActive=false; selectedGameSq=null; gameLegal=[]; sugFrom=null; sugTo=null;
   var base=parseInt(document.getElementById('time-select').value,10); humanSeconds=base; botSeconds=base;
@@ -2247,15 +2299,23 @@ function resetGame(){
   updateTimers(); renderGameBoard();
   setStatus(typeof Chess==='undefined'?'The board could not load. Check your internet connection and refresh the page.':t('statusReady'));
 }
-function startClock(){stopClock(); var base=parseInt(document.getElementById('time-select').value,10); if(base===0)return; timerId=setInterval(function(){
+function canMate(color){
+  var b=game.board(),own=[],opp=0; b.forEach(function(r){r.forEach(function(p){if(!p||p.type==='k')return; if(p.color===color)own.push(p.type); else opp++;});});
+  if(!own.length)return false;
+  if(own.length===1&&(own[0]==='b'||own[0]==='n')&&opp===0)return false;
+  return true;
+}
+var clockLast=0;
+function startClock(){stopClock(); var base=parseInt(document.getElementById('time-select').value,10); if(base===0)return; clockLast=Date.now(); timerId=setInterval(function(){
+  var now=Date.now(), dt=(now-clockLast)/1000; clockLast=now;
   if(!gameActive||!game||game.game_over())return;
-  if(game.turn()===humanColor){humanSeconds--;} else {botSeconds--;}
+  if(game.turn()===humanColor){humanSeconds-=dt;} else {botSeconds-=dt;}
   updateTimers();
-  if(humanSeconds<=0){gameActive=false;stopClock();setStatus(t('timeLose'));showResult('loss','time');}
-  if(botSeconds<=0){gameActive=false;stopClock();setStatus(t('timeWin'));showResult('win','time');}
-},1000);}
+  if(humanSeconds<=0){humanSeconds=0;gameActive=false;stopClock();if(canMate(botColor)){setStatus(t('timeLose'));showResult('loss','time');}else{setStatus(t('draw'));showResult('draw','timeout-draw');}}
+  else if(botSeconds<=0){botSeconds=0;gameActive=false;stopClock();if(canMate(humanColor)){setStatus(t('timeWin'));showResult('win','time');}else{setStatus(t('draw'));showResult('draw','timeout-draw');}}
+},250);}
 function stopClock(){if(timerId){clearInterval(timerId);timerId=null;}}
-function fmt(sec){if(sec===0&&parseInt(document.getElementById('time-select').value,10)===0)return '∞'; sec=Math.max(0,sec); var m=Math.floor(sec/60),s=sec%60; return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
+function fmt(sec){if(sec===0&&parseInt(document.getElementById('time-select').value,10)===0)return '∞'; sec=Math.max(0,Math.ceil(sec)); var m=Math.floor(sec/60),s=sec%60; return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
 function updateTimers(){var ht=document.getElementById('human-timer'),bt=document.getElementById('bot-timer'); if(ht)ht.textContent=fmt(humanSeconds); if(bt)bt.textContent=fmt(botSeconds);}
 function afterMove(move,isHumanMove){
   sugFrom=null; sugTo=null; playMoveSound(move,game);
@@ -2482,7 +2542,7 @@ var SF_LEVELS={easy:{skill:1,movetime:150},normal:{skill:6,movetime:350},hard:{s
 function setEngineBadge(state){
   var b=document.getElementById('engine-badge'); if(!b)return;
   b.className='engine-badge '+state;
-  var txt={loading:'The AI coach is loading…',ready:'The AI coach is ready',fallback:'Simple mode: no internet'}[state]||'';
+  var txt={loading:'The AI coach is loading…',ready:'The AI coach is ready',fallback:'Built-in mode: the chess program did not load'}[state]||'';
   var s=b.querySelector('span'); if(s)s.textContent=txt;
 }
 function sfInit(){
@@ -2512,13 +2572,14 @@ function sfLine(line){
     if(m&&line.indexOf('bound')===-1){j.res.type=m[1]; j.res.value=parseInt(m[2],10); j.res.pv=line.split(' pv ')[1].trim().split(' ');}
     var d=line.match(/ depth (\d+)/); if(d)j.res.depth=+d[1];
   } else if(line.indexOf('bestmove')===0){
-    j.res.bestmove=line.split(' ')[1];
+    j.res.bestmove=line.split(' ')[1]; clearTimeout(j.timer);
     SF.cur=null; SF.busy=false; j.resolve(j.res); sfNext();
   }
 }
 function sfNext(){
   if(!SF.ready||SF.busy||!SF.queue.length)return;
   var j=SF.queue.shift(); SF.cur=j; SF.busy=true; j.res={fen:j.fen};
+  j.timer=setTimeout(function(){if(SF.cur!==j)return; try{SF.worker.postMessage('stop');}catch(e){} setTimeout(function(){if(SF.cur!==j)return; SF.cur=null; SF.busy=false; j.resolve(null); sfNext();},1500);},j.movetime+5000);
   SF.worker.postMessage('setoption name Skill Level value '+j.skill);
   SF.worker.postMessage('position fen '+j.fen);
   SF.worker.postMessage('go movetime '+j.movetime);
@@ -2573,8 +2634,9 @@ var VERDICT={
   mistake:{icon:'&#10007;',cls:'danger',title:'Mistake',mark:'?'},
   blunder:{icon:'&#9888;',cls:'danger',title:'Blunder',mark:'??'}
 };
+function coachRecount(){var s={total:0,best:0,good:0,inacc:0,mistake:0,blunder:0};Object.keys(COACH.kinds||{}).forEach(function(k){s.total++;s[COACH.kinds[k]]++;});COACH.stats=s;}
 function coachReset(){
-  COACH.prev=null; COACH.notes={}; COACH.review={}; COACH.token++;
+  COACH.prev=null; COACH.notes={}; COACH.review={}; COACH.kinds={}; COACH.assisted=hintsOn(); COACH.pending=null; COACH.token++;
   var rv=document.getElementById('coach-review'); if(rv)rv.innerHTML='';
   COACH.stats={total:0,best:0,good:0,inacc:0,mistake:0,blunder:0};
   updateEvalBar(null); renderCoachStats();
@@ -2584,7 +2646,7 @@ function renderCoachStats(){
   var s=COACH.stats;
   if(!s.total||(!hintsOn()&&gameActive)){el.innerHTML='';return;}
   var acc=Math.round(100*(s.best+s.good+0.5*s.inacc)/s.total);
-  el.innerHTML='<div><b>'+acc+'%</b><span>accuracy</span></div><div><b>'+(s.best+s.good)+'</b><span>good</span></div><div><b>'+s.inacc+'</b><span>inaccur.</span></div><div><b>'+(s.mistake+s.blunder)+'</b><span>mistakes</span></div>';
+  el.innerHTML='<div><b>'+acc+'%</b><span>move quality</span></div><div><b>'+(s.best+s.good)+'</b><span>good</span></div><div><b>'+s.inacc+'</b><span>inaccur.</span></div><div><b>'+(s.mistake+s.blunder)+'</b><span>mistakes</span></div>';
 }
 function coachLine(el,cls,icon,html){
   html=ruText(html);
@@ -2612,17 +2674,23 @@ function showResult(kind,reason){
   var T={
     win:{icon:'&#127942;',title:reason==='time'?'A win on time!':'Victory! <em>Checkmate</em>',sub:reason==='time'?'Your opponent ran out of time.':'You gave checkmate on move '+moves+'.'},
     loss:{icon:'&#9818;',title:reason==='time'?'Time is up':(reason==='resign'?'Game <em>resigned</em>':'Checkmate. <em>The AI wins</em>'),sub:'Look through the move list: mistakes are marked with ? and ??. That shows where the game went wrong.'},
-    draw:{icon:'&#189;',title:reason==='stalemate'?'Stalemate. <em>Draw</em>':'<em>Draw</em>',sub:reason==='stalemate'?'Your opponent has no moves, but their king is not in check.':'Neither side can win.'}
+    draw:{icon:'&#189;',title:reason==='stalemate'?'Stalemate. <em>Draw</em>':'<em>Draw</em>',sub:reason==='stalemate'?'Your opponent has no moves, but their king is not in check.':(reason==='timeout-draw'?'Time ran out, but the opponent has no pieces left to deliver mate.':'Neither side can win.')}
   }[kind];
   document.getElementById('result-icon').innerHTML=T.icon;
   document.getElementById('result-title').innerHTML=T.title;
   document.getElementById('result-sub').textContent=T.sub;
-  document.getElementById('result-stats').innerHTML=(moves?'<span><b>'+moves+'</b>'+pl(moves,['move','moves','moves'])+'</span>':'')+(acc!=null?'<span><b>'+acc+'%</b>accuracy</span>':'');
-  var eg=eloAfterGame(kind==='win'?1:(kind==='draw'?.5:0));
-  if(eg)document.getElementById('result-stats').innerHTML+='<span><b>'+eg.r+'</b>rating '+(eg.delta>=0?'+':'&#8722;')+Math.abs(eg.delta)+'</span>';
-  profileAddGame(kind,eg);
-  renderReview();
+  document.getElementById('result-stats').innerHTML='';
   ov.className='result-overlay on '+kind;
+  gameSettingsLock(false);
+  var finish=function(){
+    var st=COACH&&COACH.stats, acc2=st&&st.total?Math.round(100*(st.best+st.good+0.5*st.inacc)/st.total):null;
+    document.getElementById('result-stats').innerHTML=(moves?'<span><b>'+moves+'</b>'+pl(moves,['move','moves','moves'])+'</span>':'')+(acc2!=null?'<span><b>'+acc2+'%</b>accuracy</span>':'');
+    var eg=eloAfterGame(kind==='win'?1:(kind==='draw'?.5:0));
+    if(eg)document.getElementById('result-stats').innerHTML+='<span><b>'+eg.r+'</b>rating '+(eg.delta>=0?'+':'&#8722;')+Math.abs(eg.delta)+'</span>';
+    profileAddGame(kind,eg);
+    renderReview();
+  };
+  Promise.race([Promise.resolve(COACH&&COACH.pending),new Promise(function(r){setTimeout(r,2500);})]).then(function(){setTimeout(finish,50);},finish);
   if(kind==='win')fireworks(3);
 }
 function closeResult(){var ov=document.getElementById('result-overlay'); if(ov)ov.className='result-overlay';}
@@ -2656,7 +2724,7 @@ window.fireworks=fireworks;
 /* ══ ТЕСТ РЕЙТИНГА ЭЛО ══ */
 var ELO_KEY='chess-academy-elo';
 var ELO_TEST=[
- {r:500,title:'Queen and king',fen:'2k5/3Q4/2K5/8/8/8/8/8 w - - 0 1',ok:['d7c7','d7e8'],task:'Mate in one move.',best:'Queen to c7 or e8, mate.',story:'Every chess school starts with this mate: the queen comes right up to the king, and your own king protects it.'},
+ {r:500,title:'Queen and king',fen:'2k5/8/2KQ4/8/8/8/8/8 w - - 0 1',ok:['d6c7','d6f8'],task:'Mate in one move.',best:'Qc7 or Qf8, mate.',story:'Every chess school starts with this mate: the queen comes right up to the king, and your own king protects it.'},
  {r:700,title:'The back rank',fen:'6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1',ok:['a1a8'],task:'Mate in one move.',best:'Rook to a8, mate.',story:'The king is locked in by its own pawns. Experienced players make an escape square in advance with h3 or h6.'},
  {r:850,title:'Scholar’s mate',fen:'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4',ok:['h5f7'],task:'Mate in one move.',best:'Queen takes on f7, mate.',story:'The shortest trap for beginners. The weak spot at the start of the game is the f7 pawn: only the king defends it.'},
  {r:1000,title:'Knight fork',fen:'r3N2k/8/8/1q6/8/8/8/4K3 w - - 0 1',ok:['e8c7'],task:'Win material in one move.',best:'Knight to c7: attacking the queen and the rook at once.',story:'The knight is the great master of forks. Its attack cannot be blocked, so one of the two pieces is bound to fall.'},
@@ -2690,7 +2758,7 @@ var ELO_LEVELS=[
 var BOT_ELO={easy:800,normal:1300,hard:1800,master:2500};
 var eloState={i:0,res:[],sel:null,dests:[],answered:false,fen:null,hl:[]};
 function eloLoad(){try{return JSON.parse(localStorage.getItem(ELO_KEY)||'null');}catch(e){return null;}}
-function eloSave(o){var prev=eloLoad(); o.hist=(prev&&prev.hist)||[]; o.hist.push([Date.now(),o.r]); if(o.hist.length>60)o.hist=o.hist.slice(-60); try{localStorage.setItem(ELO_KEY,JSON.stringify(o));}catch(e){} eloRefreshBadges(); if(typeof checkAchievements==='function')setTimeout(checkAchievements,1500);}
+function eloSave(o){var prev=eloLoad(); o.hist=(prev&&prev.hist)||[]; o.hist.push([Date.now(),o.r]); if(o.hist.length>60)o.hist=o.hist.slice(-60); try{localStorage.setItem(ELO_KEY,JSON.stringify(o));}catch(e){} eloRefreshBadges(); if(window.buildPuzzleCards)window.buildPuzzleCards(); if(typeof checkAchievements==='function')setTimeout(checkAchievements,1500);}
 function eloEstimate(res){
   var all=res.concat([{r:1000,ok:1},{r:1000,ok:0}]),best=1000,bestL=-1e9;
   for(var R=200;R<=2800;R+=5){var L=0;for(var i=0;i<all.length;i++){var p=1/(1+Math.pow(10,(all[i].r-R)/400));L+=Math.log(all[i].ok?p:1-p);} if(L>bestL){bestL=L;best=R;}}
@@ -2717,9 +2785,9 @@ function eloIntro(){
   var o=eloLoad();
   document.getElementById('elo-app').innerHTML='<div class="elo-intro"><div class="elo-card">'+
    '<h2 class="elo-h">What is <em>the Elo rating</em></h2>'+
-   '<p>The system was invented by the physicist and chess player Arpad Elo. Since 1970 the International Chess Federation, FIDE, has used it to rate players. The higher the number, the stronger the player: a beginner starts at about 800, a grandmaster plays at 2500.</p>'+
+   '<p>The system was devised by the physicist and chess player Arpad Elo. Since 1970 the International Chess Federation, FIDE, has used it for ratings. The higher the number, the stronger the player: a beginner starts at about 800, and grandmasters are usually rated above 2500. A title and a rating are different things: titles are awarded for tournament results.</p>'+
    '<ul class="elo-rules"><li><b>12</b><span>positions, from easy to hard</span></li><li><b>1</b><span>move in each: click a piece, then a square</span></li><li><b>5</b><span>minutes, no need to hurry</span></li></ul>'+
-   '<p class="elo-note">Don’t know the answer? Press “Skip”: it is more honest than guessing, and the result will be more accurate.</p>'+
+   '<p class="elo-note">Don’t know the answer? Press “Skip”: it is more honest than guessing. If you already know these positions, the result will be higher than your real strength.</p>'+
    '<div class="elo-actions"><button class="btn-primary" onclick="eloStart()">'+(o?'Take the test again':'Start the test')+'</button>'+(o?'<span class="elo-last">Previous result: <b>'+o.r+'</b></span>':'')+'</div>'+
    '</div><div class="elo-card elo-card-scale"><h3 class="elo-h3">The chess world scale</h3>'+eloScaleHtml(o&&o.r)+'</div></div>';
 }
@@ -2784,7 +2852,7 @@ function eloResult(){
   document.getElementById('elo-app').innerHTML='<div class="elo-intro"><div class="elo-card elo-result">'+
    '<div class="elo-big"><small>Your rating</small><b>'+r+'</b><span>'+lv.name+'</span></div>'+
    '<p>'+lv.text+'</p>'+
-   '<p class="elo-note">Solved '+solved+' of '+ELO_TEST.length+'.'+(prev?' Previous result: '+prev.r+'.':'')+' This is an estimate: an official FIDE rating is given only for tournament games. From now on it will change after your games against the AI.</p>'+
+   '<p class="elo-note">Solved '+solved+' of '+ELO_TEST.length+'.'+(prev?' Previous result: '+prev.r+'.':'')+' This is an estimate: an official FIDE rating is given only for tournament games. From now on it will change after games you play against the AI on your own, without hints or takebacks.</p>'+
    '<div class="elo-actions"><button class="btn-primary" onclick="eloPlay(\''+lv.bot+'\')">Play the AI · '+botName+'</button><button class="prev-btn" onclick="eloStart()">Take it again</button></div>'+
    '<ul class="elo-list">'+list+'</ul>'+
    '</div><div class="elo-card elo-card-scale"><h3 class="elo-h3">Where you are on the scale</h3>'+eloScaleHtml(r)+'</div></div>';
@@ -2793,7 +2861,7 @@ function eloResult(){
 }
 window.eloPlay=function(bot){var s=document.getElementById('difficulty-select'); if(s)s.value=bot; showPage('play');};
 function eloAfterGame(score){
-  var o=eloLoad(); if(!o)return null;
+  var o=eloLoad(); if(!o||COACH.assisted)return null;
   var d=document.getElementById('difficulty-select'), opp=BOT_ELO[d?d.value:'normal']||1300;
   var exp=1/(1+Math.pow(10,(opp-o.r)/400)), delta=Math.round(32*(score-exp));
   o.r=Math.max(100,o.r+delta); o.games=(o.games||0)+1; eloSave(o); return {r:o.r,delta:delta};
@@ -2817,7 +2885,7 @@ function setPlayMode(mode,silent){
   if(silent||!game)return;
   sugFrom=null; sugTo=null; renderGameBoard(); renderMoveList(); renderCoachStats();
   if(mode==='solo'){if(gameActive)coachSolo();}
-  else if(gameActive&&game.turn()===humanColor)updateCoach(false);
+  else{if(gameActive)COACH.assisted=true; if(gameActive&&game.turn()===humanColor)updateCoach(false);}
 }
 document.querySelectorAll('.mode-opt').forEach(function(b){b.addEventListener('click',function(){setPlayMode(b.dataset.mode);});});
 (function(){var m='coach';try{m=localStorage.getItem(MODE_KEY)||'coach';}catch(e){} setPlayMode(m,true);
@@ -2851,7 +2919,8 @@ window.undoMove=function(){
   if(!game||!gameActive||!hintsOn()||game.turn()!==humanColor)return;
   var n=game.history().length; if(n<2&&!(n===1&&humanColor==='b'))return;
   var k=humanColor==='b'&&n===1?0:2; if(n<2)return;
-  for(var i=0;i<k;i++){game.undo(); delete COACH.notes[game.history().length]; delete COACH.review[game.history().length];}
+  for(var i=0;i<k;i++){game.undo(); var hl=game.history().length; delete COACH.notes[hl]; delete COACH.review[hl]; if(COACH.kinds)delete COACH.kinds[hl];}
+  coachRecount(); renderCoachStats(); COACH.assisted=true;
   COACH.prev=null; COACH.token++;
   sugFrom=null; sugTo=null; selectedGameSq=null; gameLegal=[];
   renderGameBoard(); renderMoveList(); updateStatus(); updateCoach(false);
@@ -2863,8 +2932,7 @@ window.resignGame=function(){
 };
 window.copyPgn=function(btn){
   if(!game)return; var txt=game.pgn()||'';
-  var done=function(){var o=btn.textContent;btn.textContent='Copied';setTimeout(function(){btn.textContent=o;},1500);};
-  if(navigator.clipboard)navigator.clipboard.writeText(txt).then(done,done); else done();
+  copyText(txt,btn);
 };
 function renderReview(){
   var el=document.getElementById('coach-review'), s=COACH.stats; if(!el)return;
@@ -2878,7 +2946,7 @@ function renderReview(){
   if(!items.length)h+='<p class="review-clean">Not a single mistake. A clean game!</p>';
   else{h+='<p class="review-lead">The key moments of the game, where a stronger move was possible.</p><ol class="review-list">';
     items.forEach(function(r){var no=Math.floor(r.ply/2)+1+(r.ply%2?'...':'.');var mk=VERDICT[r.kind]?VERDICT[r.kind].mark:'';
-      h+='<li class="'+r.kind+'"><span class="rv-move">'+no+' '+ruSan(r.san)+'<sup>'+mk+'</sup></span><span class="rv-text">'+(r.best?'Stronger was <b>'+ruSan(r.best)+'</b>.':'')+' Your chances dropped by '+r.loss+'%.</span></li>';});
+      h+='<li class="'+r.kind+'"><span class="rv-move">'+no+' '+ruSan(r.san)+'<sup>'+mk+'</sup></span><span class="rv-text">'+(r.best?'Stronger was <b>'+ruSan(r.best)+'</b>.':'')+' The estimate of your chances dropped by '+r.loss+' '+pl(r.loss,['point','points','points'])+'.</span></li>';});
     h+='</ol>';}
   el.innerHTML=h+'</div>';
   renderMoveList(); renderCoachStats();
@@ -2910,6 +2978,7 @@ function profileAddGame(kind,eg){
   var p=profLoad(), d=document.getElementById('difficulty-select'), s=COACH.stats;
   p.games.unshift({t:Date.now(),res:kind,lvl:d?d.value:'normal',mode:hintsOn()?'coach':'solo',color:humanColor,moves:game?Math.ceil(game.history().length/2):0,
     acc:s.total?Math.round(100*(s.best+s.good+0.5*s.inacc)/s.total):null,r:eg?eg.r:null,pgn:game?game.pgn():''});
+  p.tot=p.tot||{win:0,loss:0,draw:0}; p.tot[kind]=(p.tot[kind]||0)+1;
   if(p.games.length>50)p.games=p.games.slice(0,50);
   profTouch(p); profSave(p); setTimeout(checkAchievements,2600);
 }
@@ -2946,6 +3015,7 @@ function renderProfile(){
   var app=document.getElementById('profile-app'); if(!app)return;
   var p=profLoad(), o=eloLoad(), lv=o?eloLevel(o.r):null, gm=p.games;
   var w=gm.filter(function(g){return g.res==='win';}).length, dr=gm.filter(function(g){return g.res==='draw';}).length, l=gm.length-w-dr;
+  if(p.tot&&(p.tot.win+p.tot.loss+p.tot.draw)>=gm.length){w=p.tot.win;dr=p.tot.draw;l=p.tot.loss;}
   var total=PUZZLES.reduce(function(n,c){return n+c.problems.length;},0), pz=p.solved.filter(function(x){return x.indexOf('daily')<0;}).length;
   var LV={easy:'Easy',normal:'Normal',hard:'Hard',master:'Master'}, RES={win:'Win',loss:'Loss',draw:'Draw'};
   var initial=p.name?p.name.trim().charAt(0).toUpperCase():'&#9817;';
@@ -2974,7 +3044,12 @@ function renderProfile(){
   var nm=document.getElementById('prof-name');
   nm.addEventListener('input',function(){var q=profLoad();q.name=nm.value.trim();profSave(q);document.querySelector('.prof-avatar').innerHTML=q.name?q.name.charAt(0).toUpperCase():'&#9817;';});
 }
-window.copyGamePgn=function(i,btn){var g=profLoad().games[i]; if(!g)return; var done=function(){var o=btn.textContent;btn.textContent='Copied';setTimeout(function(){btn.textContent=o;},1500);}; if(navigator.clipboard)navigator.clipboard.writeText(g.pgn||'').then(done,done);};
+function copyText(txt,btn){
+  var o=btn.textContent, flash=function(m){btn.textContent=m;setTimeout(function(){btn.textContent=o;},1600);};
+  var manual=function(){flash('Not copied'); window.prompt('Copy the record manually:',txt);};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(function(){flash('Copied');},manual); else manual();
+}
+window.copyGamePgn=function(i,btn){var g=profLoad().games[i]; if(!g)return; copyText(g.pgn||'',btn);};
 var BACKUP_KEYS=[PROFILE_KEY,ELO_KEY,DONE_KEY,MODE_KEY,SOUND_KEY];
 window.exportProgress=function(){
   var data={app:'chess-academy',v:1,saved:new Date().toISOString(),data:{}};
@@ -2984,8 +3059,17 @@ window.exportProgress=function(){
 };
 window.importProgress=function(inp){
   var f=inp.files&&inp.files[0]; if(!f)return; var rd=new FileReader();
-  rd.onload=function(){try{var d=JSON.parse(rd.result); if(d.app!=='chess-academy'||!d.data)throw 0;
-    Object.keys(d.data).forEach(function(k){if(BACKUP_KEYS.indexOf(k)>-1)localStorage.setItem(k,d.data[k]);});
+  rd.onload=function(){try{var d=JSON.parse(rd.result); if(d.app!=='chess-academy'||!d.data||typeof d.data!=='object')throw 0;
+    var keys=Object.keys(d.data).filter(function(k){return BACKUP_KEYS.indexOf(k)>-1;}); if(!keys.length)throw 0;
+    keys.forEach(function(k){var v=d.data[k]; if(typeof v!=='string')throw 0;
+      if(k===MODE_KEY){if(v!=='coach'&&v!=='solo')throw 0;return;}
+      if(k===SOUND_KEY)return;
+      var j=JSON.parse(v);
+      if(k===PROFILE_KEY&&(typeof j!=='object'||!j||(j.games&&!Array.isArray(j.games))||(j.solved&&!Array.isArray(j.solved))||(j.days&&!Array.isArray(j.days))))throw 0;
+      if(k===ELO_KEY&&j!==null&&(typeof j.r!=='number'||!isFinite(j.r)))throw 0;
+      if(k===DONE_KEY&&!Array.isArray(j))throw 0;});
+    var backup={}; BACKUP_KEYS.forEach(function(k){var v=localStorage.getItem(k); if(v!=null)backup[k]=v;}); try{localStorage.setItem('chess-academy-backup',JSON.stringify(backup));}catch(e){}
+    keys.forEach(function(k){localStorage.setItem(k,d.data[k]);});
     showToast('good','&#10003;','Progress loaded','Your profile, rating and completed lessons have been restored.'); renderProfile(); profBadge(); eloRefreshBadges(); renderCourseList(); refreshHomeCourses();
   }catch(e){showToast('danger','&#9888;','Wrong file','Choose a file saved with the “Save progress to a file” button.');}};
   rd.readAsText(f);
@@ -3016,7 +3100,7 @@ function renderDaily(){
 }
 window.openDaily=function(){var d=dailyPick(); loadPuzzleSet(d.set); pzIdx=d.idx; renderPuzzle(); window.scrollTo(0,0);};
 
-(function(){var p=profLoad(); profTouch(p); profSave(p);})();
+
 setTimeout(function(){renderDaily();},0); profBadge();
 window.renderProfile=renderProfile; window.renderDailyW=renderDaily;
 
@@ -3077,14 +3161,15 @@ function updateCoach(afterHumanMove){
   var hist=game.history({verbose:true}), lastMove=afterHumanMove?hist[hist.length-1]:null, ply=hist.length-1;
   var fenBefore=window.__fenBeforeHuman||null;
   if(afterHumanMove&&!solo){coachLine(mainEl,'muted','&#8987;','The coach is rating the move <strong>'+lastMove.san+'</strong>…'); coachHide(sugEl); coachHide(warnEl);}
-  else if(!game.game_over()&&hintsOn()){coachLine(sugEl,'muted','&#8987;','The coach is looking for the best plan…');}
-  sfAsk(fen,{skill:20,movetime:900}).then(function(res){
+  else if(!game.game_over()&&hintsOn()){coachLine(sugEl,'muted','&#8987;','The coach is looking for a recommended move…');}
+  COACH.pending=sfAsk(fen,{skill:20,movetime:900}).then(function(res){
+    if(token!==COACH.token)return;
     if(!res){updateCoachLocal(afterHumanMove);return;}
     if(!game)return;
     var cpW=sfScoreFor(res,'w'), cpH=sfScoreFor(res,humanColor);
     if(game.game_over()){cpW=game.in_checkmate()?(game.turn()==='w'?-10000:10000):0; cpH=humanColor==='w'?cpW:-cpW;}
-    if(!afterHumanMove){COACH.prev={fen:fen,cp:cpH,best:res.bestmove};}
     if(token!==COACH.token)return;
+    if(!afterHumanMove){COACH.prev={fen:fen,cp:cpH,best:res.bestmove};}
     if(!solo)updateEvalBar(cpW);
     if(afterHumanMove){
       var prev=COACH.prev&&COACH.prev.fen===fenBefore?COACH.prev:null;
@@ -3097,15 +3182,15 @@ function updateCoach(afterHumanMove){
         kind=isBest||game.in_checkmate()?'best':(wpLoss<12?'good':(wpLoss<22?'inacc':(wpLoss<33?'mistake':'blunder')));
         if(!isBest&&prev.cp>=700&&cpH>=500)kind='good';           /* и так выигрываешь */
         if(!isBest&&prev.cp<=-900&&cpH<=-900&&kind!=='good')kind='inacc'; /* и так проигрываешь */
-        COACH.stats.total++; COACH.stats[kind]++;
+        COACH.kinds[ply]=kind; coachRecount();
         COACH.notes[ply]=VERDICT[kind].mark; renderMoveList(); renderCoachStats();
         var v=VERDICT[kind], html='<strong>'+v.title+'</strong> · '+lastMove.san+'. ';
-        if(kind==='best')html+=game.in_checkmate()?'Checkmate! A great game.':'There was no stronger move.';
+        if(kind==='best')html+=game.in_checkmate()?'Checkmate! A great game.':'This is the best move by the coach’s calculation.';
         else if(kind==='good')html+='The position is fine.';
         else{
           var before=new Chess(fenBefore), bm=uciToMove(before,prev.best);
           COACH.review[ply]={san:lastMove.san,kind:kind,best:bm?bm.san:null,loss:Math.round(wpLoss)};
-          html+='Your chances of winning dropped by '+Math.round(wpLoss)+'%. ';
+          html+='The estimate of your chances dropped by '+Math.round(wpLoss)+' '+pl(Math.round(wpLoss),['point','points','points'])+' out of 100. ';
           if(bm)html+='Stronger was <strong>'+bm.san+'</strong> — '+explainBestMove(bm,before,humanColor);
         }
         if(!solo)coachLine(mainEl,v.cls,v.icon,html);
@@ -3127,7 +3212,7 @@ function updateCoach(afterHumanMove){
     if(warn2)coachLine(warnEl,'danger','&#9888;',warn2); else coachHide(warnEl);
     var bm2=uciToMove(game,res.bestmove);
     if(bm2&&hintsOn()){
-      coachLine(sugEl,'best','&#128161;','Best plan: <strong>'+bm2.san+'</strong> — '+explainBestMove(bm2,game,humanColor));
+      coachLine(sugEl,'best','&#128161;','Recommended move: <strong>'+bm2.san+'</strong> — '+explainBestMove(bm2,game,humanColor));
       sugFrom=bm2.from; sugTo=bm2.to; renderGameBoard();
     } else coachHide(sugEl);
   });
@@ -3171,14 +3256,14 @@ function explainBestMove(mv,chess,playerColor){
   chess.move(mv); var mate=chess.in_checkmate(), chk=chess.in_check(), evalAfter=evaluatePosition(chess,playerColor); chess.undo();
   var cv=mv.captured?(PV[mv.captured]||0):0,pv=PV[mv.piece]||0;
   if(mate)return'it is checkmate: the game ends at once.';
-  if(mv.captured&&cv>=pv)return'wins material: '+NOMN[mv.captured]+' is worth at least as much as your piece.';
-  if(mv.captured)return'takes a piece and keeps the initiative.';
-  if(chk)return'a check forces your opponent to defend, and you gain a tempo.';
+  if(mv.captured&&cv>=pv)return'takes material: '+NOMN[mv.captured]+' is worth at least as much as your piece. Check for a recapture.';
+  if(mv.captured)return'takes an enemy piece.';
+  if(chk)return'it gives check: the opponent has to defend the king.';
   if(mv.flags.indexOf('k')>-1||mv.flags.indexOf('q')>-1)return'castling tucks the king away and brings a rook into play.';
   if((mv.piece==='n'||mv.piece==='b')&&chess.history().length<10)return'development: fewer pieces are asleep on the back rank.';
   if(mv.piece==='p'&&isCenter(mv.to))return'a move to the centre gives your pieces more room.';
   if(evalAfter>180)return'after this move the position is clearly better by the coach’s evaluation.';
-  return'the most reliable move: it leaves no pieces hanging and improves the position.';
+  return'by the coach’s calculation this move is stronger than the others.';
 }
 function analyzeHumanMove(move){
   var moved=pieceAt(game,move.to);
@@ -3215,7 +3300,7 @@ function updateCoachLocal(afterHumanMove){
   if(bm){
     var explain=explainBestMove(bm,game,humanColor);
     sugEl.style.cssText='display:flex;margin-top:'+(warn2?'8px':'0')+';padding:8px 11px;background:#EAF4E4;border:1px solid #B4D0A8;border-radius:9px;font-size:12.5px;color:#1E4A2A;line-height:1.65;gap:7px;align-items:flex-start';
-    sugEl.innerHTML='<span style="flex-shrink:0">&#128161;</span><span>Best plan: <strong style="color:#2E5A1A">'+ruSan(bm.san)+'</strong> — '+explain+'</span>';
+    sugEl.innerHTML='<span style="flex-shrink:0">&#128161;</span><span>Recommended move: <strong style="color:#2E5A1A">'+ruSan(bm.san)+'</strong> — '+explain+'</span>';
     sugFrom=bm.from; sugTo=bm.to; renderGameBoard();
   } else {sugEl.style.display='none';}
 }
@@ -3257,7 +3342,7 @@ function initPlay(){
   var resetBtn=document.getElementById('reset-game'); if(resetBtn)resetBtn.addEventListener('click',resetGame);
   var langSel=document.getElementById('lang-select'); if(langSel)langSel.addEventListener('change',function(){lang=this.value;applyLang();});
   var timeSel=document.getElementById('time-select'); if(timeSel)timeSel.addEventListener('change',function(){if(!gameActive)resetGame();});
-  window.addEventListener('resize',function(){if(currentCourse)renderStep(); renderGameBoard(); if(pzCourse)renderPuzzle();});
+  
   resetGame();
   applyLang(); renderGameBoard();
 }
@@ -3267,13 +3352,13 @@ initPlay();
 ══════════════════════════════════════════ */
 var PUZZLES=[
 {id:'mate1',title:'Mate in 1',icon:'&#9812;',desc:'Find the move after which the king cannot escape',problems:[
-  {title:'Queen protected by the king',text:'White to move. Mate in one.',fen:'2k5/3Q4/2K5/8/8/8/8/8 w - - 0 1',from:'d7',to:'c7',hint:'The queen must stand next to the king, protected by the white king.',success:'Qc7# — the queen cannot be taken because the white king on c6 defends c7.'},
+  {title:'Queen protected by the king',text:'White to move. Mate in one.',fen:'2k5/8/2KQ4/8/8/8/8/8 w - - 0 1',from:'d6',to:'c7',hint:'The queen must stand next to the king, protected by the white king.',success:'Qc7# — the queen cannot be taken because the white king on c6 defends c7.'},
   {title:'The queen closes the corner',text:'White to move. Mate in one.',fen:'7k/8/6QK/8/8/8/8/8 w - - 0 1',from:'g6',to:'g7',hint:'The queen must go to g7: the white king on h6 defends that square.',success:'Qg7# — the king on h8 cannot take the queen and has no safe squares.'},
   {title:'Mate in the corner',text:'White to move. Mate in one.',fen:'8/8/8/8/8/6Q1/8/5K1k w - - 0 1',from:'g3',to:'g1',hint:'The queen goes to the first rank, next to the king but protected by its own king.',success:'Qg1# — the queen controls h2 and g2, and the white king defends g1.'}
 ]},
 {id:'fork',title:'Double attack',icon:'&#9822;',desc:'Attack two targets at once',problems:[
   {title:'Knight fork: king and rook',text:'White to move. Find a knight move that attacks two pieces at once.',fen:'r7/8/8/3k4/2N5/8/8/4K3 w - - 0 1',from:'c4',to:'b6',hint:'The knight on c4 can jump to b6.',success:'Nb6+! The knight attacks the king on d5 and the rook on a8.'},
-  {title:'Pawn fork',text:'White to move. A pawn can attack two pieces.',fen:'8/8/8/1r1b4/8/2P5/8/4K3 w - - 0 1',from:'c3',to:'c4',hint:'The pawn moves forward and starts striking along two diagonals.',success:'c4! The pawn attacks the rook on b5 and the bishop on d5.'},
+  {title:'Pawn fork',text:'White to move. A pawn can attack two pieces.',fen:'7k/8/8/1r1b4/8/2P5/8/4K3 w - - 0 1',from:'c3',to:'c4',hint:'The pawn moves forward and starts striking along two diagonals.',success:'c4! The pawn attacks the rook on b5 and the bishop on d5.'},
   {title:'Fork: queen and rook',text:'White to move. Find the knight fork.',fen:'r3N2k/8/8/1q6/8/8/8/4K3 w - - 0 1',from:'e8',to:'c7',hint:'From c7 the knight hits both a8 and b5.',success:'Nc7! The knight attacks the rook on a8 and the queen on b5.'}
 ]},
 {id:'pin',title:'Pin',icon:'&#9821;',desc:'Exploit a piece that cannot move',problems:[
@@ -3282,9 +3367,9 @@ var PUZZLES=[
   {title:'The bishop removes the defender',text:'White to move. A knight blocks an important diagonal.',fen:'3qk3/8/5n2/6B1/8/8/8/4K3 w - - 0 1',from:'g5',to:'f6',hint:'The bishop on g5 can take the knight on f6.',success:'Bxf6! A pinned piece is an easy target.'}
 ]},
 {id:'discovery',title:'Discovered check',icon:'&#9814;',desc:'Move a piece off the line of attack',problems:[
-  {title:'The knight uncovers the rook',text:'White to move. A knight move uncovers a check from the rook.',fen:'7k/8/8/8/8/7N/8/6KR w - - 0 1',from:'h3',to:'f4',hint:'The knight on h3 stands on the rook’s h1 line. Move it away.',success:'Nf4+! The knight moved away, and the rook on h1 gives check along the h-file.'},
+  {title:'The knight uncovers the rook',text:'White to move. A knight move uncovers a check from the rook.',fen:'7k/8/8/8/8/7N/8/6KR w - - 0 1',from:'h3',to:'f4',goal:'check',hint:'The knight on h3 stands in the rook’s line on h1. Move it off the h-file.',success:'Check! The knight left the h-file, and the rook on h1 attacks the king. Any knight move worked: f4, f2 or g5.'},
   {title:'The knight opens the bishop’s diagonal',text:'White to move. Clear the a1–h8 diagonal.',fen:'7k/8/8/8/8/2N5/8/B6K w - - 0 1',from:'c3',to:'d5',hint:'The knight on c3 stands on the a1 bishop’s diagonal.',success:'Nd5+! The knight left the diagonal, and the bishop on a1 gives check.'},
-  {title:'Double check',text:'White to move. Find a move that uncovers the rook and gives check itself.',fen:'4k3/8/8/8/4N3/8/8/4R1K1 w - - 0 1',from:'e4',to:'d6',hint:'The knight on e4 blocks the e-file. Jump to a square from which the knight attacks the king too.',success:'Nd6+! The knight attacks the king on e8, and the rook on e1 gives a discovered check.'}
+  {title:'Double check',text:'White to move. Find a move that uncovers the rook and gives check itself.',fen:'4k3/8/8/8/4N3/8/8/4R1K1 w - - 0 1',from:'e4',to:'d6',alt:['e4f6'],hint:'The knight on e4 blocks the e-file. Jump to a square from which the knight attacks the king too.',success:'Nd6+! The knight attacks the king on e8, and the rook on e1 gives a discovered check.'}
 ]},
 {id:'backrank',title:'Back-rank mate',icon:'&#9820;',desc:'The king is locked in by its own pawns',problems:[
   {title:'The rook breaks into the 8th rank',text:'White to move. Mate in one.',fen:'6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1',from:'a1',to:'a8',hint:'The pawns on f7, g7 and h7 keep the king from escaping. Find an open line to the 8th rank.',success:'Ra8# — the king is locked in by its own pawns.'},
@@ -3348,7 +3433,7 @@ function pzLineUci(m){return m.from+m.to;}
 var pzCourse=null, pzIdx=0, pzSolved=false, pzSelSq=null, pzLegal=[], pzFen=null, pzLeft=1, pzBusy=false, pzFlip=false, pzStep=0;
 function pzMateIn(ch,n){var ms=ch.moves({verbose:true});for(var i=0;i<ms.length;i++){ch.move(ms[i]);var ok=ch.in_checkmate()||(n>1&&pzForces(ch,n-1));ch.undo();if(ok)return ms[i];}return null;}
 function pzForces(ch,n){if(ch.game_over())return ch.in_checkmate();var rs=ch.moves({verbose:true});for(var j=0;j<rs.length;j++){ch.move(rs[j]);var ok=!!pzMateIn(ch,n);ch.undo();if(!ok)return false;}return true;}
-function pzCorrect(p,ch,from,to){if(p.line)return (from+to)===p.line[pzStep].slice(0,4)||ch.in_checkmate(); if(!p.mate)return (from===p.from&&to===p.to)||ch.in_checkmate();return ch.in_checkmate()||(pzLeft>1&&pzForces(ch,pzLeft-1));}
+function pzCorrect(p,ch,from,to){if(p.alt&&p.alt.indexOf(from+to)>-1)return true; if(p.goal==='check'&&!p.mate)return ch.in_check()||ch.in_checkmate(); if(p.line)return (from+to)===p.line[pzStep].slice(0,4)||ch.in_checkmate(); if(!p.mate)return (from===p.from&&to===p.to)||ch.in_checkmate();return ch.in_checkmate()||(pzLeft>1&&pzForces(ch,pzLeft-1));}
 function pzHintMove(p){if(p.line){var u=p.line[pzStep];return {from:u.slice(0,2),to:u.slice(2,4)};} if(!p.mate||pzLeft===p.mate)return {from:p.from,to:p.to};var m=pzMateIn(new Chess(pzFen),pzLeft);return m||{from:p.from,to:p.to};}
 
 function loadPuzzleSet(id){
@@ -3362,9 +3447,10 @@ function loadPuzzleSet(id){
   renderPuzzle();
 }
 
+var pzSession=0;
 function renderPuzzle(){
   var p=pzCourse.problems[pzIdx];
-  pzSolved=false; pzSelSq=null; pzLegal=[]; pzFen=p.fen; pzLeft=p.mate||1; pzBusy=false; pzStep=0; pzFlip=p.fen.split(' ')[1]==='b';
+  pzSession++; pzSolved=false; pzSelSq=null; pzLegal=[]; pzFen=p.fen; pzLeft=p.mate||1; pzBusy=false; pzStep=0; pzLastMove=null; pzFlip=p.fen.split(' ')[1]==='b';
   document.getElementById('pz-title').textContent=pzCourse.title;
   document.getElementById('pz-badge').textContent='Puzzle '+(pzIdx+1)+(p.rating?' · rating '+p.rating:'');
   document.getElementById('pz-task-title').textContent=p.title;
@@ -3430,6 +3516,8 @@ function renderPzBoard(fen,hl,hl2,selSq,legalDests,movable){
   }
 }
 
+function pzRedraw(){if(!pzCourse||!pzFen)return; var last=pzLastMove||(pzStep===0?pzCourse.problems[pzIdx].last:null); renderPzBoard(pzFen,last||null,null,null,[],!pzSolved);}
+var pzLastMove=null;
 function drawPzArrow(fromSq,toSq,color){
   var svg=document.getElementById('pz-board-svg');
   if(!svg)return;
@@ -3485,11 +3573,12 @@ function onPzClick(){
       pzSelSq=null;pzLegal=[];pzBusy=true;
       renderPzBoard(chessPos.fen(),[mv.from,mv.to],null,null,[],false);
       var sbL=document.getElementById('pz-success-box'); sbL.textContent='✓ Correct: '+ruSan(mv.san)+'. Your opponent replies…'; sbL.style.display='block';
-      var u=p.line[pzStep+1];
+      var u=p.line[pzStep+1], ses=pzSession;
       setTimeout(function(){
+        if(ses!==pzSession)return;
         var rp=chessPos.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});
         pzFen=chessPos.fen(); pzStep+=2; pzBusy=false;
-        renderPzBoard(pzFen,[rp.from,rp.to],null,null,[],true);
+        pzLastMove=[rp.from,rp.to]; renderPzBoard(pzFen,pzLastMove,null,null,[],true);
         sbL.textContent='Your opponent replied '+ruSan(rp.san)+'. Your move.';
       },750);
       return;
@@ -3499,9 +3588,10 @@ function onPzClick(){
       renderPzBoard(chessPos.fen(),[mv.from,mv.to],null,null,[],false);
       var sb0=document.getElementById('pz-success-box'); sb0.textContent='✓ Correct: '+ruSan(mv.san)+'. Your opponent replies…'; sb0.style.display='block';
       var rs=chessPos.moves({verbose:true}); rs.sort(function(a,b){return (b.captured?1:0)-(a.captured?1:0);});
-      var reply=rs[0];
+      var reply=rs[0], ses2=pzSession;
       setTimeout(function(){
-        chessPos.move(reply); pzFen=chessPos.fen(); pzLeft--; pzBusy=false;
+        if(ses2!==pzSession)return;
+        chessPos.move(reply); pzFen=chessPos.fen(); pzLeft--; pzBusy=false; pzLastMove=[reply.from,reply.to];
         renderPzBoard(pzFen,[reply.from,reply.to],null,null,[],true);
         sb0.textContent='Your opponent replied '+ruSan(reply.san)+'. Now give mate!';
       },750);
@@ -3511,7 +3601,7 @@ function onPzClick(){
     pzSolved=true;
     fireworks(chessPos.in_checkmate()?2:1);
     profileSolve(pzCourse.id+':'+pzIdx);
-    renderPzBoard(chessPos.fen(),[],[],null,[],false);
+    pzFen=chessPos.fen(); pzLastMove=[mv.from,mv.to]; renderPzBoard(pzFen,pzLastMove,[],null,[],false);
     /* Flash green on dest */
     var destCell=document.querySelector('#pz-board-grid .bsq[data-sq="'+sq+'"]');
     if(destCell){var fl3=document.createElement('div');fl3.className='sq-ov sq-correct';fl3.style.background='rgba(94,200,64,.6)';destCell.appendChild(fl3);}
@@ -3562,11 +3652,13 @@ document.getElementById('pz-back-btn').addEventListener('click',function(){
 
 /* Build puzzle category cards */
 var pzGrid=document.getElementById('puzzle-cats');
+function buildPuzzleCards(){
 var lzGrid=document.getElementById('puzzle-levels'), myElo=(eloLoad()||{}).r;
+if(lzGrid)lzGrid.innerHTML=''; pzGrid.innerHTML='';
 PUZZLES.forEach(function(cat){
   var card=document.createElement('div');card.className='course-card';
   card.innerHTML='<div class="cc-icon">'+cat.icon+'</div><div><div class="cc-title">'+cat.title+'</div><div class="cc-desc">'+cat.desc+'</div></div><div class="cc-steps">'+cat.problems.length+' '+pl(cat.problems.length,['puzzle','puzzles','puzzles'])+'</div><div class="cc-start"><span style="font-size:12px;color:#766B5A">Solve</span><span class="cc-arrow">&#8594;</span></div>';
-  card.addEventListener('click',function(){loadPuzzleSet(cat.id);});
+  card.addEventListener('click',function(){loadPuzzleSet(cat.id);}); card.tabIndex=0; card.setAttribute('role','button'); card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();loadPuzzleSet(cat.id);}});
   if(cat.lichess&&lzGrid){
     var sv=profLoad().solved.filter(function(x){return x.indexOf(cat.id+':')===0;}).length;
     var meta=document.createElement('div');meta.className='lz-meta';meta.textContent='Puzzle rating '+cat.band[0]+'–'+cat.band[1]+(sv?' · solved '+sv:'');card.querySelector('.cc-desc').appendChild(meta);
@@ -3574,6 +3666,8 @@ PUZZLES.forEach(function(cat){
     lzGrid.appendChild(card);
   } else pzGrid.appendChild(card);
 });
+}
+buildPuzzleCards(); window.buildPuzzleCards=buildPuzzleCards;
 (function(){var sp=document.getElementById('stat-puzzles'); if(sp)sp.textContent=PUZZLES.reduce(function(n,c){return n+c.problems.length;},0);})();
 
 
@@ -3701,7 +3795,7 @@ function gvPlay(){
 window.showPage=showPage;
 window.addEventListener('resize',function(){
   if(currentCourse&&document.getElementById('lesson-page').classList.contains('on'))renderStep();
-  if(pzCourse&&document.getElementById('puzzle-page').style.display==='block')renderPuzzle();
+  if(pzCourse&&document.getElementById('puzzle-page').style.display==='block')pzRedraw();
   if(game)renderGameBoard();
 });
 })();
